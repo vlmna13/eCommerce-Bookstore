@@ -1,7 +1,7 @@
 export default {
-  base: "./",
+  base: './',
   build: {
-    assetsDir: "",
+    assetsDir: '',
     minify: false,
   },
 };
