@@ -4,4 +4,9 @@ export default {
     assetsDir: '',
     minify: false,
   },
+  test: {
+    coverage: {
+      include: ['src/**/*.{ts,js}'],
+    },
+  },
 };

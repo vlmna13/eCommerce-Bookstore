@@ -12,13 +12,15 @@
     "prepare": "husky install",
     "stylelint": "stylelint **/*.css",
     "commitlint": "commitlint --edit",
-    "test": "vitest"
+    "test": "vitest",
+    "test:coverage": "vitest --coverage"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
     "@eslint/js": "^9.21.0",
     "@types/node": "^22.15.3",
+    "@vitest/coverage-v8": "^3.1.2",
     "eslint": "^9.21.0",
     "eslint-config-prettier": "^10.1.2",
     "eslint-plugin-unicorn": "^59.0.0",
