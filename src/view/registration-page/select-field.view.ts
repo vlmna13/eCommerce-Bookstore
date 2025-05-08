@@ -1,6 +1,7 @@
 import BaseComponent from '../../shared/base-component';
 
 export class SelectFieldView extends BaseComponent<'div'> {
+  private selectView: BaseComponent<'select'>;
   constructor(label: string, options: string[]) {
     super({
       tag: 'div',
@@ -13,7 +14,7 @@ export class SelectFieldView extends BaseComponent<'div'> {
       content: label,
     });
 
-    const selectView = new BaseComponent<'select'>({
+    this.selectView = new BaseComponent<'select'>({
       tag: 'select',
       className: ['form-select'],
     });
@@ -24,9 +25,19 @@ export class SelectFieldView extends BaseComponent<'div'> {
         className: [],
         content: option,
       });
-      selectView.getNode().append(optionView.getNode());
+      this.selectView.getNode().append(optionView.getNode());
     });
 
-    this.getNode().append(labelView.getNode(), selectView.getNode());
+    this.getNode().append(labelView.getNode(), this.selectView.getNode());
+  }
+
+  public onInput(callback: (value: string) => void): void {
+    this.selectView.getNode().addEventListener('change', () => {
+      callback(this.selectView.getNode().value);
+    });
+  }
+
+  public getSelectNode(): HTMLSelectElement {
+    return this.selectView.getNode();
   }
 }

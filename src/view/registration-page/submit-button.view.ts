@@ -1,11 +1,11 @@
 import BaseComponent from '../../shared/base-component';
 
 export class SubmitButtonView extends BaseComponent<'button'> {
-  constructor(label: string) {
+  constructor() {
     super({
       tag: 'button',
       className: ['form-submit'],
-      content: label,
+      content: 'Register',
     });
 
     this.getNode().type = 'submit';
