@@ -1,0 +1,65 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 70px;
+
+  background-image: url("/header/header-background.svg");
+  background-repeat: no-repeat;
+  background-position: right;
+}
+
+.login-btn,
+.registration-btn,
+.bag {
+  cursor: pointer;
+
+  padding: 8px 20px;
+  border: 1px solid #fff0dd;
+  border-radius: 30px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+
+  background: #f5f6f8;
+
+  transition: 0.4s;
+}
+
+.navigation-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 20px;
+}
+
+.logo {
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+
+  margin: 0 20px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.logo-part {
+  font-weight: 400;
+  transition: 0.4s;
+}
+
+.bag {
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.login-btn:hover,
+.registration-btn:hover,
+.bag:hover {
+  background-color: #fff0dd;
+}

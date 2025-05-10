@@ -52,6 +52,7 @@ export default [
             props: true,
             Props: true,
             btn: true,
+            Btn: true,
           },
         },
       ],
