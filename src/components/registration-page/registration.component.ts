@@ -38,4 +38,37 @@ export default class RegistrationModel {
       ? null
       : VALIDATION_REGISTRATION_PAGE.BIRTH_DATE;
   }
+  public static validateStreet(street: string): string | null {
+    return street.trim().length > 0
+      ? null
+      : VALIDATION_REGISTRATION_PAGE.STREET;
+  }
+
+  public static validateCity(city: string): string | null {
+    return RegistrationModel.nameRegex.test(city)
+      ? null
+      : VALIDATION_REGISTRATION_PAGE.CITY;
+  }
+
+  public static validatePostalCode(
+    postalCode: string,
+    country: string
+  ): string | null {
+    const regex = RegistrationModel.postalCodeRegex[country];
+    if (!regex) {
+      return `${VALIDATION_REGISTRATION_PAGE.POSTAL_CODE_UNSUPPORTED}${country}`;
+    }
+    return regex.test(postalCode)
+      ? null
+      : `${VALIDATION_REGISTRATION_PAGE.POSTAL_CODE_INVALID}${country}`;
+  }
+
+  public static validateCountry(
+    country: string,
+    validCountries: string[]
+  ): string | null {
+    return validCountries.includes(country)
+      ? null
+      : VALIDATION_REGISTRATION_PAGE.COUNTRY;
+  }
 }
