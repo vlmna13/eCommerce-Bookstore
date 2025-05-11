@@ -39,7 +39,7 @@ export class ToggleCheckboxComponent extends BaseComponent<'div'> {
   }
 
   public setLabelText(text: string): void {
-    this.label.getNode().textContent = text;
-    this.label.getNode().prepend(this.checkbox.getNode());
+    const labelNode = this.label.getNode();
+    labelNode.lastChild!.textContent = text;
   }
 }
