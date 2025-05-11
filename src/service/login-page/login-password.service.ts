@@ -52,9 +52,6 @@ export class PasswordValidationService {
     if (inputNode instanceof HTMLInputElement) {
       inputNode.setAttribute('type', isChecked ? 'text' : 'password');
     }
-    this.passwordInput.toggleCheckbox.setLabelText(
-      isChecked ? 'Hide password' : 'Show password'
-    );
   }
 
   private setError(message: string): void {
