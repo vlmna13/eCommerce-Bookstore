@@ -7,5 +7,4 @@ export enum VALIDATION_REGISTRATION_PAGE {
   CITY = 'City must contain only letters',
   POSTAL_CODE_UNSUPPORTED = 'Postal code validation is not supported for ',
   POSTAL_CODE_INVALID = 'Invalid postal code format for ',
-  COUNTRY = 'Invalid country selected',
 }

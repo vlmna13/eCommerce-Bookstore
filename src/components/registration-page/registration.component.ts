@@ -62,13 +62,4 @@ export default class RegistrationModel {
       ? null
       : `${VALIDATION_REGISTRATION_PAGE.POSTAL_CODE_INVALID}${country}`;
   }
-
-  public static validateCountry(
-    country: string,
-    validCountries: string[]
-  ): string | null {
-    return validCountries.includes(country)
-      ? null
-      : VALIDATION_REGISTRATION_PAGE.COUNTRY;
-  }
 }
