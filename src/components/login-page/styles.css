@@ -1,0 +1,13 @@
+.input-error {
+  border: 1px solid red;
+  background-color: #ffe6e6;
+}
+
+.login-error {
+  min-height: 16px;
+  margin-top: 5px;
+
+  font-size: 12px;
+  line-height: 16px;
+  color: red;
+}
