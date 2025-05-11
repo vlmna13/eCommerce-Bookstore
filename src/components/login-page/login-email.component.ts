@@ -2,8 +2,9 @@ import BaseComponent from '../../shared/base-component';
 import { LoginErrorComponent } from './login-error.component';
 
 export class LoginEmailComponent extends BaseComponent<'div'> {
-  private emailInput: BaseComponent<'input'>;
-  private error: LoginErrorComponent;
+  public emailInput: BaseComponent<'input'>;
+  public error: LoginErrorComponent;
+
   constructor(parentNode: HTMLElement) {
     super({
       parentNode,
@@ -24,15 +25,5 @@ export class LoginEmailComponent extends BaseComponent<'div'> {
 
   public getValue(): string {
     return this.emailInput.getNode().value.trim();
-  }
-
-  public setErrorMessage(message: string): void {
-    this.error.setErrorMessage(message);
-    this.emailInput.getNode().classList.add('input-error');
-  }
-
-  public clearErrorMessage(): void {
-    this.error.clearErrorMessage();
-    this.emailInput.getNode().classList.remove('input-error');
   }
 }
