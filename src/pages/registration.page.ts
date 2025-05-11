@@ -1,3 +1,4 @@
+import RegistrationService from '../service/registration-page/registration.service';
 import RegistrationContainerView from '../view/registration-page/registration-container';
 
 export default class RegistrationPage {
@@ -5,6 +6,7 @@ export default class RegistrationPage {
 
   constructor() {
     this.registrationContainerView = new RegistrationContainerView();
+    new RegistrationService(this.registrationContainerView.getFormView());
   }
 
   public showPage(): void {
