@@ -2,7 +2,6 @@ import BaseComponent from '../../shared/base-component';
 import { InputFieldView } from './input-field.view';
 import { SelectFieldView } from './select-field.view';
 import { SubmitButtonView } from './submit-button.view';
-import './registration-form.css';
 export default class RegistrationFormView extends BaseComponent<'form'> {
   public fields: {
     email: InputFieldView;
@@ -17,9 +16,8 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
   };
   private validCountries = ['Belarus', 'Russia', 'Ukraine', 'Poland'];
 
-  constructor(_parentNode: HTMLElement) {
+  constructor() {
     super({
-      parentNode: _parentNode,
       tag: 'form',
       className: ['registration-form'],
     });
