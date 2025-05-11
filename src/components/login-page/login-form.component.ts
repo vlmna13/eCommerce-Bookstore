@@ -16,13 +16,10 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       tag: 'form',
       className: ['login-form'],
     });
-
-    // Создаём компоненты
     this.emailInput = new LoginEmailComponent(this.getNode());
     this.passwordInput = new LoginPasswordComponent(this.getNode());
     this.loginButton = new LoginButtonComponent(this.getNode());
 
-    // Создаём сервис для валидации
     this.validationService = new LoginValidationService(
       this.emailInput,
       this.passwordInput,
