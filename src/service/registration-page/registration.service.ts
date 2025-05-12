@@ -64,6 +64,12 @@ export default class RegistrationService {
         this.view.setFieldError(field, error);
       });
     });
+
+    this.view.fields.country.onInput((value) => {
+      const postalCode = this.view.fields.postalCode.getInputNode().value;
+      const error = this.model.validatePostalCode(postalCode, value);
+      this.view.setFieldError('postalCode', error);
+    });
   }
 
   private isFormValid(): boolean {
