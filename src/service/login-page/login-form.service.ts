@@ -1,40 +1,43 @@
-import '../../components/login-page/styles.css';
-
+import type { InputFieldView } from '../../shared/input-field.view';
 import { EmailValidationService } from './login-email.service';
 import { PasswordValidationService } from './login-password.service';
 import type { LoginButtonComponent } from '../../components/login-page/login-button.component';
-import type { LoginEmailComponent } from '../../components/login-page/login-email.component';
-import type { LoginPasswordComponent } from '../../components/login-page/login-password.component';
+import '../../components/login-page/login-form.css';
 
-export class LoginValidationService {
-  private emailValidation: EmailValidationService;
-  private passwordValidation: PasswordValidationService;
+export class LoginFormService {
+  private emailValidationService: EmailValidationService;
+  private passwordValidationService: PasswordValidationService;
   private loginButton: LoginButtonComponent;
 
+  private isEmailValid = false;
+  private isPasswordValid = false;
+
   constructor(
-    emailInput: LoginEmailComponent,
-    passwordInput: LoginPasswordComponent,
+    emailInput: InputFieldView,
+    passwordInput: InputFieldView,
     loginButton: LoginButtonComponent
   ) {
-    this.emailValidation = new EmailValidationService(emailInput);
-    this.passwordValidation = new PasswordValidationService(passwordInput);
+    this.emailValidationService = new EmailValidationService(emailInput);
+    this.passwordValidationService = new PasswordValidationService(
+      passwordInput
+    );
     this.loginButton = loginButton;
+    emailInput.onInput(() => {
+      this.isEmailValid = this.emailValidationService.validateEmail();
+      this.updateButtonState();
+    });
 
-    emailInput.getNode().addEventListener('input', this.validateForm);
-    passwordInput.getNode().addEventListener('input', this.validateForm);
-    passwordInput.toggleCheckbox.getNode().addEventListener('change', () => {
-      this.passwordValidation.togglePasswordVisibility();
+    passwordInput.onInput(() => {
+      this.isPasswordValid = this.passwordValidationService.validatePassword();
+      this.updateButtonState();
     });
   }
 
-  private validateForm = (): void => {
-    const isEmailValid = this.emailValidation.validateEmail();
-    const isPasswordValid = this.passwordValidation.validatePassword();
-
-    if (isEmailValid && isPasswordValid) {
+  private updateButtonState(): void {
+    if (this.isEmailValid && this.isPasswordValid) {
       this.loginButton.enable();
     } else {
       this.loginButton.disable();
     }
-  };
+  }
 }

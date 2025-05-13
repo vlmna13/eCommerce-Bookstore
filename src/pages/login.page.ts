@@ -1,6 +1,6 @@
 import BaseComponent from '../shared/base-component';
 import { LoginFormComponent } from '../components/login-page/login-form.component';
-
+import '../components/login-page/login-form.css';
 export class LoginPageComponent extends BaseComponent<'main'> {
   constructor() {
     super({
@@ -12,9 +12,5 @@ export class LoginPageComponent extends BaseComponent<'main'> {
 
   public showPage(): void {
     document.body.append(this.getNode());
-  }
-
-  public destroyPage(): void {
-    this.getNode().remove();
   }
 }
