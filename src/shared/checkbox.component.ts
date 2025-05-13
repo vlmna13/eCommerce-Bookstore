@@ -1,4 +1,4 @@
-import BaseComponent from '../../shared/base-component';
+import BaseComponent from './base-component';
 
 export class ToggleCheckboxComponent extends BaseComponent<'div'> {
   private checkbox: BaseComponent<'input'>;
@@ -40,6 +40,8 @@ export class ToggleCheckboxComponent extends BaseComponent<'div'> {
 
   public setLabelText(text: string): void {
     const labelNode = this.label.getNode();
-    labelNode.lastChild!.textContent = text;
+    if (labelNode.lastChild) {
+      labelNode.lastChild.textContent = text;
+    }
   }
 }

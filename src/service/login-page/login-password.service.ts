@@ -1,6 +1,20 @@
 import { LoginErrorHandlingService } from '../../service/login-page/login-error.service.ts';
 import type { LoginPasswordComponent } from '../../components/login-page/login-password.component';
 
+const DIGIT_REGEX = /[0-9]/;
+const CAPITAL_LETTER_REGEX = /[A-Z]/;
+const ENGLISH_LAYOUT_REGEX = /^[A-Za-z0-9!@#$%^&*]+$/;
+const MIN_PASSWORD_LENGTH = 8;
+
+export enum PasswordValidationErrors {
+  EMPTY_PASSWORD = 'The password cannot be empty.',
+  INVALID_LAYOUT = 'The password must be in English layout.',
+  MIN_LENGTH = 'The password must be at least 8 characters long.',
+  MISSING_CAPITAL_LETTER = 'The password must contain at least one capital letter.',
+  MISSING_DIGIT = 'The password must contain at least one digit.',
+  MISSING_SPECIAL_CHAR = 'The password must contain at least one special character (!@#$%^&*).',
+}
+
 export class PasswordValidationService {
   private passwordInput: LoginPasswordComponent;
 
@@ -10,7 +24,7 @@ export class PasswordValidationService {
 
   public validatePassword(): boolean {
     const password = this.passwordInput.getValue().trim();
-    if (!/^[A-Za-z0-9!@#$%^&*]+$/.test(password)) {
+    if (!ENGLISH_LAYOUT_REGEX.test(password)) {
       this.setError('The password must be in English layout.');
       return false;
     }
@@ -20,25 +34,18 @@ export class PasswordValidationService {
       return false;
     }
 
-    if (password.length < 8) {
+    if (password.length < MIN_PASSWORD_LENGTH) {
       this.setError('The password must be at least 8 characters long.');
       return false;
     }
 
-    if (!/[A-Z]/.test(password)) {
+    if (!CAPITAL_LETTER_REGEX.test(password)) {
       this.setError('The password must contain at least one capital letter.');
       return false;
     }
 
-    if (!/[0-9]/.test(password)) {
+    if (!DIGIT_REGEX.test(password)) {
       this.setError('The password must contain at least one digit.');
-      return false;
-    }
-
-    if (!/[!@#$%^&*]/.test(password)) {
-      this.setError(
-        'The password must contain at least one special character (!@#$%^&*).'
-      );
       return false;
     }
 

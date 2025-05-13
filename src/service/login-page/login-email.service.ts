@@ -1,18 +1,18 @@
 import { LoginErrorHandlingService } from '../../service/login-page/login-error.service.ts';
 import type { LoginEmailComponent } from '../../components/login-page/login-email.component';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export class EmailValidationService {
   private emailInput: LoginEmailComponent;
 
   constructor(emailInput: LoginEmailComponent) {
     this.emailInput = emailInput;
   }
-
   public validateEmail(): boolean {
     const email = this.emailInput.getValue().trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!/^[A-Za-z0-9@._-]+$/.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
       this.setError('The email must be in English layout.');
       return false;
     }
@@ -33,7 +33,7 @@ export class EmailValidationService {
       return false;
     }
 
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
       this.setError('Invalid email format.');
       return false;
     }

@@ -1,5 +1,5 @@
 import BaseComponent from '../../shared/base-component';
-import { ToggleCheckboxComponent } from './login-checkbox.component';
+import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 import { LoginErrorComponent } from './login-error.component';
 
 export class LoginPasswordComponent extends BaseComponent<'div'> {
@@ -26,9 +26,7 @@ export class LoginPasswordComponent extends BaseComponent<'div'> {
     this.toggleCheckbox = new ToggleCheckboxComponent(
       this.getNode(),
       'Show password',
-      () => {
-        // логика переключения видимости будет делегирована в сервис
-      }
+      () => {}
     );
   }
 
