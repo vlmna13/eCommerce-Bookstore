@@ -1,4 +1,4 @@
-import BaseComponent from '../../shared/base-component';
+import BaseComponent from './base-component';
 
 export class InputFieldView extends BaseComponent<'div'> {
   private inputView: BaseComponent<'input'>;
