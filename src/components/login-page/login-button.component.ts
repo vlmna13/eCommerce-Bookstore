@@ -9,7 +9,7 @@ export class LoginButtonComponent extends BaseComponent<'button'> {
       content: 'Login',
     });
 
-    this.getNode().setAttribute('type', 'button');
+    this.getNode().setAttribute('type', 'submit');
     this.disable();
   }
 
