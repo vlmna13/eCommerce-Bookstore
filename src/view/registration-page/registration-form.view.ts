@@ -1,5 +1,5 @@
 import BaseComponent from '../../shared/base-component';
-import { InputFieldView } from './input-field.view';
+import { InputFieldView } from '../../shared/input-field.view';
 import { SelectFieldView } from './select-field.view';
 import { SubmitButtonView } from './submit-button.view';
 export default class RegistrationFormView extends BaseComponent<'form'> {

@@ -1,6 +1,6 @@
 import RegistrationDataComponent from '../../components/registration-page/registration-data.component';
 import RegistrationComponent from '../../components/registration-page/registration.component';
-import { InputFieldView } from '../../view/registration-page/input-field.view';
+import { InputFieldView } from '../../shared/input-field.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
 
 export default class RegistrationService {
