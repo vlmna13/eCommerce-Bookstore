@@ -1,57 +1,37 @@
-import { LoginErrorHandlingService } from '../../service/login-page/login-error.service.ts';
-import type { LoginEmailComponent } from '../../components/login-page/login-email.component';
+import type { InputFieldView } from '../../shared/input-field.view';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export class EmailValidationService {
-  private emailInput: LoginEmailComponent;
+  private emailInput: InputFieldView;
 
-  constructor(emailInput: LoginEmailComponent) {
+  constructor(emailInput: InputFieldView) {
     this.emailInput = emailInput;
+    this.emailInput.onInput(() => {
+      this.validateEmail();
+    });
   }
+
   public validateEmail(): boolean {
-    const email = this.emailInput.getValue().trim();
+    const email = this.emailInput.getInputNode().value.trim();
 
     if (!EMAIL_REGEX.test(email)) {
-      this.setError('The email must be in English layout.');
-      return false;
-    }
-
-    if (!email) {
-      this.setError('The email cannot be empty');
+      this.emailInput.setError('The email must be in English layout.');
       return false;
     }
 
     if (!email.includes('@')) {
-      this.setError("The email must contain the '@' symbol.");
+      this.emailInput.setError("The email must contain the '@' symbol.");
       return false;
     }
 
     const domain = email.split('@')[1];
     if (!domain || !domain.includes('.')) {
-      this.setError('The email must contain a domain name.');
+      this.emailInput.setError('The email must contain a domain name.');
       return false;
     }
 
-    if (!EMAIL_REGEX.test(email)) {
-      this.setError('Invalid email format.');
-      return false;
-    }
-    this.clearError();
+    this.emailInput.setError(null);
     return true;
-  }
-
-  private setError(message: string): void {
-    LoginErrorHandlingService.setErrorMessage(
-      this.emailInput.emailInput,
-      this.emailInput.error,
-      message
-    );
-  }
-  private clearError(): void {
-    LoginErrorHandlingService.clearErrorMessage(
-      this.emailInput.emailInput,
-      this.emailInput.error
-    );
   }
 }
