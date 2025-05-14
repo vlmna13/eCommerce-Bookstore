@@ -1,3 +1,7 @@
+import AppRouter from './shared/app-router';
+
 export default class App {
-  constructor() {}
+  constructor() {
+    new AppRouter();
+  }
 }
