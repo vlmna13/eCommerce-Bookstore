@@ -8,3 +8,10 @@ export enum VALIDATION_REGISTRATION_PAGE {
   POSTAL_CODE_UNSUPPORTED = 'Postal code validation is not supported for ',
   POSTAL_CODE_INVALID = 'Invalid postal code format for ',
 }
+
+export enum APP_ROUTES {
+  main = 'main',
+  login = 'login',
+  registration = 'registration',
+  error = '404',
+}
