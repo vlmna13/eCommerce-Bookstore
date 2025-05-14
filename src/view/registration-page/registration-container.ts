@@ -18,13 +18,16 @@ export default class RegistrationContainerView extends BaseComponent<'section'> 
       linkText: 'Login here!',
       linkHref: '/login',
     });
-
     this.registrationFormView = new RegistrationFormView();
     this.render();
   }
 
   public getFormView(): RegistrationFormView {
     return this.registrationFormView;
+  }
+
+  public getHeaderView(): FormHeaderView {
+    return this.registrationHeader;
   }
 
   private render(): void {
