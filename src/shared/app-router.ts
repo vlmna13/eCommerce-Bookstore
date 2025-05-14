@@ -1,24 +1,55 @@
-// import type { APP_ROUTES } from './enums';
+import ErrorPage from '../pages/error.page';
+import { LoginPageComponent as LoginPage } from '../pages/login.page';
+import MainPage from '../pages/main.page';
+import RegistrationPage from '../pages/registration.page';
+import type { APP_ROUTES } from './enum';
 
-// type Routes = {
-//   '/404': ErrorPage;
-//   '/main': MainPage;
-// };
+type Routes = {
+  '/main': MainPage;
+  '/login': LoginPage;
+  '/registration': RegistrationPage;
+  '/404': ErrorPage;
+};
+
+type RouteKey = '/main' | '/login' | '/registration';
+
+type Pages = MainPage | LoginPage | RegistrationPage | ErrorPage;
 
 export default class AppRouter {
-  // private static currentPage: ErrorPage | MainPage | undefined;
-  // private static routes: Routes = {
-  //   '/404': new ErrorPage(),
-  //   '/main': new MainPage(),
-  // };
-  // constructor() {
-  //   window.addEventListener('load', () => AppRouter.route());
-  // }
-  // public static routeTo(route: APP_ROUTES): void {
-  //   globalThis.location.hash = `/${route}`;
-  // }
-  // private static route(): void {
-  //   const hash = globalThis.location.hash.slice(1);
-  //   const route = this.routes[hash] || this.routes['/404'];
-  // }
+  private static currentPage: Pages | undefined;
+  private static routes: Routes = {
+    '/main': new MainPage(),
+    '/login': new LoginPage(),
+    '/registration': new RegistrationPage(),
+    '/404': new ErrorPage(),
+  };
+
+  constructor() {
+    window.addEventListener('load', () => AppRouter.route());
+
+    globalThis.addEventListener('hashchange', () => {
+      AppRouter.route();
+    });
+  }
+
+  public static routeTo(route: APP_ROUTES): void {
+    globalThis.location.hash = `/${route}`;
+  }
+
+  private static route(): void {
+    const hash = globalThis.location.hash.slice(1);
+    const route = AppRouter.isRouteKey(hash)
+      ? this.routes[hash]
+      : this.routes['/404'];
+
+    if (this.currentPage) {
+      this.currentPage.destroy();
+    }
+    this.currentPage = route;
+    this.currentPage.showPage();
+  }
+
+  private static isRouteKey(hashKey: string): hashKey is RouteKey {
+    return ['/main', '/login', '/registration'].includes(hashKey);
+  }
 }
