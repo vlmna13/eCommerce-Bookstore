@@ -4,12 +4,15 @@ import { InputFieldView } from '../../shared/input-field.view';
 import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 import { LoginFormService } from '../../service/login-page/login-form.service';
 import './login-form.css';
+import { FormHeaderView } from '../../shared/form-header.view';
+import RegistrationLinkService from '../../service/login-page/registration-link.service';
 
 export class LoginFormComponent extends BaseComponent<'form'> {
   private emailInput: InputFieldView;
   private passwordInput: InputFieldView;
   private loginButton: LoginButtonComponent;
   private toggleCheckbox: ToggleCheckboxComponent;
+  private loginHeader: FormHeaderView;
 
   constructor(parentNode: HTMLElement) {
     super({
@@ -17,6 +20,14 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       tag: 'form',
       className: ['login-form'],
     });
+
+    this.loginHeader = new FormHeaderView({
+      title: 'Sign in',
+      subtitle: 'If you don’t have an account register you can ',
+      linkText: 'Register here!',
+      linkHref: 'registration',
+    });
+    this.getNode().append(this.loginHeader.getNode());
 
     this.emailInput = new InputFieldView('Email', 'Enter your email', 'email');
     this.getNode().append(this.emailInput.getNode());
@@ -36,6 +47,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
     this.getNode().append(this.toggleCheckbox.getNode());
     this.loginButton = new LoginButtonComponent(this.getNode());
     new LoginFormService(this.emailInput, this.passwordInput, this.loginButton);
+    new RegistrationLinkService(this.loginHeader);
     this.getNode().addEventListener('submit', this.handleSubmit);
   }
 

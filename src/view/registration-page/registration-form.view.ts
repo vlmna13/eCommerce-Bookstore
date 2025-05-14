@@ -1,4 +1,5 @@
 import BaseComponent from '../../shared/base-component';
+import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 import { InputFieldView } from '../../shared/input-field.view';
 import { SelectFieldView } from './select-field.view';
 import { SubmitButtonView } from './submit-button.view';
@@ -62,6 +63,15 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     Object.values(this.fields).forEach((field) => {
       this.getNode().append(field.getNode());
     });
+
+    const defaultAddressCheckbox = new ToggleCheckboxComponent(
+      this.getNode(),
+      'Set as default address',
+      () => {
+        console.log('Checkbox state:', defaultAddressCheckbox.isChecked());
+      }
+    );
+    this.getNode().append(defaultAddressCheckbox.getNode());
 
     const submitButton = new SubmitButtonView();
     this.getNode().append(submitButton.getNode());
