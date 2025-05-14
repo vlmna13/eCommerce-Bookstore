@@ -16,7 +16,7 @@ export default class RegistrationContainerView extends BaseComponent<'section'> 
       title: 'Sign up',
       subtitle: 'If you already have an account you can ',
       linkText: 'Login here!',
-      linkHref: '/login',
+      linkHref: 'login',
     });
     this.registrationFormView = new RegistrationFormView();
     this.render();
