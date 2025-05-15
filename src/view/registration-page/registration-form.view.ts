@@ -3,6 +3,7 @@ import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 import { InputFieldView } from '../../shared/input-field.view';
 import { SelectFieldView } from './select-field.view';
 import { SubmitButtonView } from './submit-button.view';
+
 export default class RegistrationFormView extends BaseComponent<'form'> {
   public fields: {
     email: InputFieldView;
@@ -14,7 +15,13 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     city: InputFieldView;
     postalCode: InputFieldView;
     country: SelectFieldView;
+    additionalStreet: InputFieldView;
+    additionalCity: InputFieldView;
+    additionalPostalCode: InputFieldView;
+    additionalCountry: SelectFieldView;
   };
+  public defaultAddressCheckbox: ToggleCheckboxComponent;
+
   private validCountries = ['Belarus', 'Russia', 'Ukraine', 'Poland'];
 
   constructor() {
@@ -45,7 +52,39 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
         'text'
       ),
       country: new SelectFieldView('Country', this.validCountries),
+      additionalStreet: new InputFieldView(
+        'Additional Street',
+        'Enter your street',
+        'text'
+      ),
+      additionalCity: new InputFieldView(
+        'Additional City',
+        'Enter your city',
+        'text'
+      ),
+      additionalPostalCode: new InputFieldView(
+        'Additional Postal Code',
+        'Enter your postal code',
+        'text'
+      ),
+      additionalCountry: new SelectFieldView(
+        'Additional Country',
+        this.validCountries
+      ),
     };
+
+    this.fields.additionalStreet.getNode().style.display = 'none';
+    this.fields.additionalCity.getNode().style.display = 'none';
+    this.fields.additionalPostalCode.getNode().style.display = 'none';
+    this.fields.additionalCountry.getNode().style.display = 'none';
+
+    this.defaultAddressCheckbox = new ToggleCheckboxComponent(
+      this.getNode(),
+      'Set address for bill and delivery',
+      () => {}
+    );
+    this.defaultAddressCheckbox.getCheckboxNode().checked = true;
+
     this.render();
   }
 
@@ -59,19 +98,26 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     }
   }
 
+  public showAdditionalFields(): void {
+    this.fields.additionalStreet.getNode().style.display = 'block';
+    this.fields.additionalCity.getNode().style.display = 'block';
+    this.fields.additionalPostalCode.getNode().style.display = 'block';
+    this.fields.additionalCountry.getNode().style.display = 'block';
+  }
+
+  public hideAdditionalFields(): void {
+    this.fields.additionalStreet.getNode().style.display = 'none';
+    this.fields.additionalCity.getNode().style.display = 'none';
+    this.fields.additionalPostalCode.getNode().style.display = 'none';
+    this.fields.additionalCountry.getNode().style.display = 'none';
+  }
+
   private render(): void {
     Object.values(this.fields).forEach((field) => {
       this.getNode().append(field.getNode());
     });
 
-    const defaultAddressCheckbox = new ToggleCheckboxComponent(
-      this.getNode(),
-      'Set as default address',
-      () => {
-        console.log('Checkbox state:', defaultAddressCheckbox.isChecked());
-      }
-    );
-    this.getNode().append(defaultAddressCheckbox.getNode());
+    this.getNode().append(this.defaultAddressCheckbox.getNode());
 
     const submitButton = new SubmitButtonView();
     this.getNode().append(submitButton.getNode());
