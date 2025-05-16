@@ -84,7 +84,7 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
 
     this.defaultAddressCheckbox = new ToggleCheckboxComponent(
       this.getNode(),
-      'Set address for bill and delivery',
+      'Billing and shipping addresses are the same',
       () => {}
     );
     this.defaultAddressCheckbox.getCheckboxNode().checked = true;
@@ -103,10 +103,10 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
   }
 
   public showAdditionalFields(): void {
-    this.fields.additionalStreet.getNode().style.display = 'block';
-    this.fields.additionalCity.getNode().style.display = 'block';
-    this.fields.additionalPostalCode.getNode().style.display = 'block';
-    this.fields.additionalCountry.getNode().style.display = 'block';
+    this.fields.additionalStreet.getNode().style.display = 'flex';
+    this.fields.additionalCity.getNode().style.display = 'flex';
+    this.fields.additionalPostalCode.getNode().style.display = 'flex';
+    this.fields.additionalCountry.getNode().style.display = 'flex';
   }
 
   public hideAdditionalFields(): void {
