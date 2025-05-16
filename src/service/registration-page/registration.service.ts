@@ -1,5 +1,9 @@
 import RegistrationDataComponent from '../../components/registration-page/registration-data.component';
 import RegistrationComponent from '../../components/registration-page/registration.component';
+import AppRouter from '../../shared/app-router';
+import { registerUser } from '../../shared/commerce-tools/client-methods';
+import User from '../../shared/commerce-tools/user';
+import { APP_ROUTES } from '../../shared/enum';
 import { InputFieldView } from '../../shared/input-field.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
 
@@ -19,10 +23,14 @@ export default class RegistrationService {
     this.view = formView;
     this.initialize();
   }
-
   private initialize(): void {
     this.addInputListeners();
-    this.view.getNode().addEventListener('submit', this.handleSubmit);
+    this.view.getNode().addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.handleSubmit(event).catch((error) => {
+        console.error('Error in handleSubmit:', error);
+      });
+    });
     this.view.defaultAddressCheckbox
       .getCheckboxNode()
       .addEventListener('change', () => {
@@ -126,21 +134,6 @@ export default class RegistrationService {
 
     return configs;
   }
-
-  private handleSubmit = (event: Event): void => {
-    event.preventDefault();
-    if (!this.isFormValid()) {
-      console.log('Form is invalid. Please correct the errors.');
-      return;
-    }
-    const isDefaultAddress = this.view.defaultAddressCheckbox.isChecked();
-    const formData = RegistrationDataComponent.getFormData(
-      this.view.fields,
-      isDefaultAddress
-    );
-    console.log('Request:', formData);
-  };
-
   private isFormValid(): boolean {
     const fieldConfigs = this.getFieldConfigs();
     const isDefaultAddress = this.view.defaultAddressCheckbox.isChecked();
@@ -171,4 +164,69 @@ export default class RegistrationService {
 
     return true;
   }
+
+  private handleSubmit = async (event: Event): Promise<void> => {
+    event.preventDefault();
+    console.log('Form submitted');
+
+    if (!this.isFormValid()) {
+      console.log('Form is invalid. Please correct the errors.');
+      return;
+    }
+
+    const isDefaultAddress = this.view.defaultAddressCheckbox.isChecked();
+    const formData = RegistrationDataComponent.getFormData(
+      this.view.fields,
+      isDefaultAddress
+    );
+
+    try {
+      const response = await registerUser({
+        email: formData.email,
+        password: formData.password,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        dateOfBirth: formData.dateOfBirth,
+        addresses: formData.address.map((address) => ({
+          streetName: address.street,
+          city: address.city,
+          postalCode: address.postalCode,
+          country: address.country,
+        })),
+        defaultShippingAddress: formData.defaultShippingAddress,
+        defaultBillingAddress: formData.defaultBillingAddress,
+      });
+
+      if (!response || !response.body || !response.body.customer) {
+        throw new Error('Invalid response from server');
+      }
+      const user = User.getInstance();
+      user.createUser({
+        email: response.body.customer.email,
+        firstName: response.body.customer.firstName || '',
+        lastName: response.body.customer.lastName || '',
+        id: response.body.customer.id,
+        isEmailVerified: response.body.customer.isEmailVerified,
+        password: formData.password,
+        version: response.body.customer.version,
+        createdAt: response.body.customer.createdAt,
+        lastModifiedAt: response.body.customer.lastModifiedAt,
+        authenticationMode: response.body.customer.authenticationMode,
+        stores: response.body.customer.stores.map((store) => store.key || ''),
+        addresses: response.body.customer.addresses.map((address) => ({
+          streetName: address.streetName || '',
+          city: address.city || '',
+          postalCode: address.postalCode || '',
+          country: address.country || '',
+        })),
+      });
+      AppRouter.routeTo(APP_ROUTES.main);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error('Error during user registration:', error.message);
+      } else {
+        console.error('Unknown error during user registration:', error);
+      }
+    }
+  };
 }
