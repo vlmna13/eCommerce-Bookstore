@@ -44,31 +44,35 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
       ),
       lastName: new InputFieldView('Last Name', 'Enter your last name', 'text'),
       dateOfBirth: new InputFieldView('Date of Birth', 'YYYY-MM-DD', 'date'),
-      street: new InputFieldView('Street', 'Enter your street', 'text'),
-      city: new InputFieldView('City', 'Enter your city', 'text'),
+      street: new InputFieldView(
+        'Delivery Street',
+        'Enter your street',
+        'text'
+      ),
+      city: new InputFieldView('Delivery City', 'Enter your city', 'text'),
       postalCode: new InputFieldView(
-        'Postal Code',
+        'Delivery Postal Code',
         'Enter your postal code',
         'text'
       ),
-      country: new SelectFieldView('Country', this.validCountries),
+      country: new SelectFieldView('Delivery Country', this.validCountries),
       additionalStreet: new InputFieldView(
-        'Additional Street',
+        'Billling Street',
         'Enter your street',
         'text'
       ),
       additionalCity: new InputFieldView(
-        'Additional City',
+        'Billling City',
         'Enter your city',
         'text'
       ),
       additionalPostalCode: new InputFieldView(
-        'Additional Postal Code',
+        'Billling Postal Code',
         'Enter your postal code',
         'text'
       ),
       additionalCountry: new SelectFieldView(
-        'Additional Country',
+        'Billling Country',
         this.validCountries
       ),
     };
