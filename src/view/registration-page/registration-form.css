@@ -63,6 +63,13 @@
   color: red;
 }
 
+.server-error-message {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: red;
+  text-align: center;
+}
+
 .form-submit {
   cursor: pointer;
 
