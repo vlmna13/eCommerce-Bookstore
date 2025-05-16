@@ -22,4 +22,6 @@ export type RegistrationFormData = {
   lastName: string;
   dateOfBirth: string;
   address: Address[];
+  defaultShippingAddress: number; // Индекс адреса доставки
+  defaultBillingAddress: number; // Индекс адреса для выставления счёта
 };
