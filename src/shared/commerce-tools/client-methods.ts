@@ -1,0 +1,83 @@
+import { CommerceToolsClient } from './client-builder';
+import {
+  type ClientResponse,
+  type CustomerSignInResult,
+  createApiBuilderFromCtpClient,
+} from '@commercetools/platform-sdk';
+
+export const registerUser = async (userData: {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+  addresses: {
+    streetName: string;
+    city: string;
+    postalCode: string;
+    country: string;
+  }[];
+  defaultShippingAddress: number;
+  defaultBillingAddress: number;
+}): Promise<ClientResponse<CustomerSignInResult>> => {
+  try {
+    const body = {
+      email: userData.email,
+      password: userData.password,
+      firstName: userData.firstName,
+      lastName: userData.lastName,
+      dateOfBirth: userData.dateOfBirth,
+      addresses: userData.addresses,
+      defaultShippingAddress: userData.defaultShippingAddress,
+      defaultBillingAddress: userData.defaultBillingAddress,
+    };
+
+    console.log('Request body:', JSON.stringify(body, null, 2));
+
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
+    const response = await apiRoot.me().signup().post({ body }).execute();
+
+    console.log('User registered successfully:', response.body);
+    commerceToolsClient.createAuthorizedClient(
+      userData.email,
+      userData.password
+    );
+    return response;
+  } catch (error) {
+    console.error('Error during user registration or token retrieval:', error);
+    throw error;
+  }
+};
+
+export const loginUser = async (userData: {
+  email: string;
+  password: string;
+}): Promise<ClientResponse<CustomerSignInResult>> => {
+  try {
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
+    const response = await apiRoot
+      .me()
+      .login()
+      .post({
+        body: {
+          email: userData.email,
+          password: userData.password,
+        },
+      })
+      .execute();
+
+    console.log('User login successful!', response.body);
+    return response;
+  } catch (error) {
+    console.error('Error during user login:', error);
+    throw new Error('An error occurred during login. Please try again later.');
+  }
+};

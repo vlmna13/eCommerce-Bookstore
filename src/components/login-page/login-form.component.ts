@@ -6,6 +6,10 @@ import { LoginFormService } from '../../service/login-page/login-form.service';
 import './login-form.css';
 import { FormHeaderView } from '../../shared/form-header.view';
 import RegistrationLinkService from '../../service/login-page/registration-link.service';
+import { APP_ROUTES } from '../../shared/enum';
+import AppRouter from '../../shared/app-router';
+import { loginUser } from '../../shared/commerce-tools/client-methods';
+import User from '../../shared/commerce-tools/user';
 
 export class LoginFormComponent extends BaseComponent<'form'> {
   private emailInput: InputFieldView;
@@ -48,7 +52,9 @@ export class LoginFormComponent extends BaseComponent<'form'> {
     this.loginButton = new LoginButtonComponent(this.getNode());
     new LoginFormService(this.emailInput, this.passwordInput, this.loginButton);
     new RegistrationLinkService(this.loginHeader);
-    this.getNode().addEventListener('submit', this.handleSubmit);
+    this.getNode().addEventListener('submit', (event) => {
+      void this.handleSubmit(event);
+    });
   }
 
   private togglePasswordVisibility(): void {
@@ -57,13 +63,44 @@ export class LoginFormComponent extends BaseComponent<'form'> {
     passwordInputNode.setAttribute('type', isChecked ? 'text' : 'password');
   }
 
-  private handleSubmit = (event: Event): void => {
+  private handleSubmit = async (event: Event): Promise<void> => {
     event.preventDefault();
 
     const email = this.emailInput.getInputNode().value.trim();
     const password = this.passwordInput.getInputNode().value.trim();
 
-    console.log('Sending login request:', { email, password });
-    // Реализация отправки запроса
+    try {
+      const response = await loginUser({ email, password });
+
+      if (!response || !response.body || !response.body.customer) {
+        throw new Error('Invalid response from server');
+      }
+      const user = User.getInstance();
+      user.createUser({
+        email: response.body.customer.email,
+        firstName: response.body.customer.firstName || '',
+        lastName: response.body.customer.lastName || '',
+        id: response.body.customer.id || '',
+        isEmailVerified: response.body.customer.isEmailVerified || false,
+        password: '', // Пароль не сохраняем
+        version: response.body.customer.version || 1,
+        createdAt: response.body.customer.createdAt || '',
+        lastModifiedAt: response.body.customer.lastModifiedAt || '',
+        authenticationMode:
+          response.body.customer.authenticationMode || 'Password',
+        stores: response.body.customer.stores.map((store) => store.key || ''),
+        addresses: response.body.customer.addresses.map((address) => ({
+          streetName: address.streetName || '',
+          city: address.city || '',
+          postalCode: address.postalCode || '',
+          country: address.country || '',
+        })),
+      });
+
+      console.log('User login successful!');
+      AppRouter.routeTo(APP_ROUTES.main);
+    } catch (error) {
+      console.error('Error during user login:', error);
+    }
   };
 }
