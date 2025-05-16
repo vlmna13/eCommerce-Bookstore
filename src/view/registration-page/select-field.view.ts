@@ -1,5 +1,12 @@
 import BaseComponent from '../../shared/base-component';
 
+const COUNTRY_CODES: Record<string, string> = {
+  Belarus: 'BY',
+  Russia: 'RU',
+  Poland: 'PL',
+  Ukraine: 'UA',
+};
+
 export class SelectFieldView extends BaseComponent<'div'> {
   private selectView: BaseComponent<'select'>;
   constructor(label: string, options: string[]) {
@@ -33,7 +40,9 @@ export class SelectFieldView extends BaseComponent<'div'> {
 
   public onInput(callback: (value: string) => void): void {
     this.selectView.getNode().addEventListener('change', () => {
-      callback(this.selectView.getNode().value);
+      const selectedCountry = this.selectView.getNode().value;
+      const countryCode = COUNTRY_CODES[selectedCountry] || '';
+      callback(countryCode);
     });
   }
 
