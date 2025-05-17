@@ -32,7 +32,6 @@ export default class NavigationView extends BaseComponent<'nav'> {
     this.logoutBtn = new LogoutBtnComponent();
 
     this.render();
-    this.toggleBtnsForAuthorizedUser(true);
   }
 
   public static getInstance(): NavigationView {

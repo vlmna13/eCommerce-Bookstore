@@ -58,12 +58,18 @@
 }
 
 .bag {
+  order: 3;
   padding: 8px;
   border-radius: 10px;
 }
 
 .profile-icon {
+  order: 2;
   padding: 8px;
+}
+
+.logout-btn {
+  order: 1;
 }
 
 .login-btn:hover,
@@ -78,4 +84,27 @@
 
 .hidden {
   display: none;
+}
+
+@media only screen and (width <= 720px) {
+  .navigation-bar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin: 10px 20px;
+  }
+}
+
+@media only screen and (width <= 701px) {
+  .navigation-bar {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .login-btn,
+  .registration-btn,
+  .catalog-btn,
+  .logout-btn,
+  .about-us-btn {
+    flex-basis: 100%;
+  }
 }
