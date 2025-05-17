@@ -167,12 +167,12 @@ export default class RegistrationService {
 
   private handleSubmit = async (event: Event): Promise<void> => {
     event.preventDefault();
-    console.log('Form submitted');
 
     if (!this.isFormValid()) {
       console.log('Form is invalid. Please correct the errors.');
       return;
     }
+    console.log('Form submitted');
 
     const isDefaultAddress = this.view.defaultAddressCheckbox.isChecked();
     const formData = RegistrationDataComponent.getFormData(
@@ -222,11 +222,32 @@ export default class RegistrationService {
       });
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.error('Error during user registration:', error.message);
-      } else {
-        console.error('Unknown error during user registration:', error);
-      }
+      this.handleRegistrationError(error);
     }
   };
+
+  private handleRegistrationError(error: unknown): void {
+    if (error instanceof Error) {
+      console.error('Error during user registration:', error.message);
+      if (error.message.includes('email already exists')) {
+        this.view.setFieldError(
+          'email',
+          'An account with this email already exists. Please log in or use another email.'
+        );
+      } else if (error.message.includes('validation')) {
+        this.view.serverErrorView.setServerError(
+          'Invalid input detected. Please check your data and try again.'
+        );
+      } else {
+        this.view.serverErrorView.setServerError(
+          'Something went wrong during registration. Please try again later.'
+        );
+      }
+    } else {
+      console.error('Unknown error during user registration:', error);
+      this.view.serverErrorView.setServerError(
+        'An unexpected error occurred. Please try again later.'
+      );
+    }
+  }
 }
