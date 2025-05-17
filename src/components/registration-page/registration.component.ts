@@ -1,7 +1,7 @@
 import { VALIDATION_REGISTRATION_PAGE } from '../../shared/enum';
 
 export default class RegistrationComponent {
-  private emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  private emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   private passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
   private nameRegex = /^[a-zA-Zа-яА-ЯёЁ]+$/;
   private postalCodeRegex: Record<string, RegExp> = {
