@@ -31,6 +31,7 @@ export default class NavigationView extends BaseComponent<'nav'> {
     this.profileBtn = new ProfileBtnComponent();
     this.logoutBtn = new LogoutBtnComponent();
 
+    NavigationView.instance = this;
     this.render();
   }
 

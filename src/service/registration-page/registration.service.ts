@@ -5,6 +5,7 @@ import { registerUser } from '../../shared/commerce-tools/client-methods';
 import User from '../../shared/commerce-tools/user';
 import { APP_ROUTES } from '../../shared/enum';
 import { InputFieldView } from '../../shared/input-field.view';
+import NavigationView from '../../view/main/header/navigation.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
 
 export const COUNTRYS_CODE = {
@@ -220,6 +221,7 @@ export default class RegistrationService {
           country: address.country || '',
         })),
       });
+      NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error: unknown) {
       if (error instanceof Error) {
