@@ -47,8 +47,16 @@ export default class RegistrationService {
         fieldInstance.onInput((value) => {
           const error = validator(value);
           this.view.setFieldError(field, error);
+          this.updateButtonState();
         });
       }
+    });
+
+    this.view.fields.country.onInput((value) => {
+      const postalCode = this.view.fields.postalCode.getInputNode().value;
+      const error = this.model.validatePostalCode(postalCode, value);
+      this.view.setFieldError('postalCode', error);
+      this.updateButtonState();
     });
   }
 
@@ -163,6 +171,14 @@ export default class RegistrationService {
     }
 
     return true;
+  }
+
+  private updateButtonState(): void {
+    if (this.isFormValid()) {
+      this.view.submitButton.enable();
+    } else {
+      this.view.submitButton.disable();
+    }
   }
 
   private handleSubmit = async (event: Event): Promise<void> => {
