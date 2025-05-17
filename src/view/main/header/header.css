@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
 
-  height: 70px;
+  min-height: 70px;
 
   background-image: url('/header/header-background.svg');
   background-repeat: no-repeat;
@@ -14,7 +14,9 @@
 .registration-btn,
 .bag,
 .about-us-btn,
-.catalog-btn {
+.catalog-btn,
+.logout-btn,
+.profile-icon {
   cursor: pointer;
 
   padding: 8px 20px;
@@ -60,11 +62,17 @@
   border-radius: 10px;
 }
 
+.profile-icon {
+  padding: 8px;
+}
+
 .login-btn:hover,
 .registration-btn:hover,
 .bag:hover,
 .about-us-btn:hover,
-.catalog-btn:hover {
+.catalog-btn:hover,
+.logout-btn:hover,
+.profile-icon:hover {
   background-color: #fff0dd;
 }
 

@@ -33,4 +33,12 @@ export default class ProfileBtnView {
   public destroy(): void {
     this.node.remove();
   }
+
+  public show(): void {
+    this.getNode().classList.remove('hidden');
+  }
+
+  public hide(): void {
+    this.getNode().classList.add('hidden');
+  }
 }
