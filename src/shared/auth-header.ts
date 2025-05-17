@@ -1,5 +1,5 @@
-import LogoComponent from '../../components/main/header/logo.component';
-import BaseComponent from '../../shared/base-component';
+import LogoComponent from '../components/main/header/logo.component';
+import BaseComponent from './base-component';
 
 export default class HeaderView extends BaseComponent<'header'> {
   private logo: LogoComponent;
