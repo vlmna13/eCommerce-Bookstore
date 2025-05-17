@@ -120,13 +120,12 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
   }
 
   private render(): void {
-    this.getNode().append(this.serverErrorView.getNode());
-
     Object.values(this.fields).forEach((field) => {
       this.getNode().append(field.getNode());
     });
 
     this.getNode().append(this.defaultAddressCheckbox.getNode());
+    this.getNode().append(this.serverErrorView.getNode());
     this.getNode().append(this.submitButton.getNode());
   }
 }

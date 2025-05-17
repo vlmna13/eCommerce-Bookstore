@@ -237,7 +237,7 @@ export default class RegistrationService {
         })),
       });
       AppRouter.routeTo(APP_ROUTES.main);
-    } catch (error: unknown) {
+    } catch (error) {
       this.handleRegistrationError(error);
     }
   };
@@ -254,15 +254,10 @@ export default class RegistrationService {
         this.view.serverErrorView.setServerError(
           'Invalid input detected. Please check your data and try again.'
         );
-      } else {
-        this.view.serverErrorView.setServerError(
-          'Something went wrong during registration. Please try again later.'
-        );
       }
     } else {
-      console.error('Unknown error during user registration:', error);
       this.view.serverErrorView.setServerError(
-        'An unexpected error occurred. Please try again later.'
+        'Something went wrong during registration. Please try again later.'
       );
     }
   }
