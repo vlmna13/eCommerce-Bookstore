@@ -2,7 +2,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   min-height: 100vh;
+  padding: 10px;
 }
 
 .login-form {
@@ -119,4 +121,8 @@
 .form-link,
 .form-subtitle {
   font-family: Rubik, sans-serif;
+}
+
+.registration-header {
+  padding-top: 10px;
 }
