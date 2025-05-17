@@ -9,5 +9,14 @@ export class SubmitButtonView extends BaseComponent<'button'> {
     });
 
     this.getNode().type = 'submit';
+    this.getNode().disabled = true;
+  }
+
+  public enable(): void {
+    this.getNode().disabled = false;
+  }
+
+  public disable(): void {
+    this.getNode().disabled = true;
   }
 }

@@ -1,6 +1,7 @@
 import BaseComponent from '../../shared/base-component';
 import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 import { InputFieldView } from '../../shared/input-field.view';
+import { ServerErrorView } from './registration-server-error.view';
 import { SelectFieldView } from './select-field.view';
 import { SubmitButtonView } from './submit-button.view';
 
@@ -21,7 +22,8 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     additionalCountry: SelectFieldView;
   };
   public defaultAddressCheckbox: ToggleCheckboxComponent;
-
+  public serverErrorView: ServerErrorView;
+  public submitButton: SubmitButtonView;
   private validCountries = ['Belarus', 'Russia', 'Ukraine', 'Poland'];
 
   constructor() {
@@ -88,7 +90,8 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
       () => {}
     );
     this.defaultAddressCheckbox.getCheckboxNode().checked = true;
-
+    this.serverErrorView = new ServerErrorView();
+    this.submitButton = new SubmitButtonView();
     this.render();
   }
 
@@ -122,8 +125,7 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     });
 
     this.getNode().append(this.defaultAddressCheckbox.getNode());
-
-    const submitButton = new SubmitButtonView();
-    this.getNode().append(submitButton.getNode());
+    this.getNode().append(this.serverErrorView.getNode());
+    this.getNode().append(this.submitButton.getNode());
   }
 }

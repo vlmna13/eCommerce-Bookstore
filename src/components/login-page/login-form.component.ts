@@ -100,7 +100,21 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       console.log('User login successful!');
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {
-      console.error('Error during user login:', error);
+      this.handleLoginError(error);
     }
   };
+
+  private handleLoginError(error: unknown): void {
+    if (error instanceof Error) {
+      if (error.message.includes('invalid')) {
+        this.passwordInput.setError(
+          'Invalid email or password. Please try again.'
+        );
+      } else {
+        this.passwordInput.setError(
+          'Something went wrong during login. Please try again later.'
+        );
+      }
+    }
+  }
 }
