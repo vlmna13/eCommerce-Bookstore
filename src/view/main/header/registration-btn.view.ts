@@ -8,4 +8,12 @@ export default class RegistrationBtnView extends BaseComponent<'button'> {
       content: 'Register',
     });
   }
+
+  public show(): void {
+    this.getNode().classList.remove('hidden');
+  }
+
+  public hide(): void {
+    this.getNode().classList.add('hidden');
+  }
 }
