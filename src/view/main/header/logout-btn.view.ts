@@ -7,8 +7,6 @@ export default class LogoutBtnView extends BaseComponent<'button'> {
       className: ['logout-btn'],
       content: 'Logout',
     });
-
-    this.getNode().classList.add('hidden');
   }
 
   public show(): void {

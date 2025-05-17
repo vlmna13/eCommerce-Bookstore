@@ -7,7 +7,7 @@ export default class ProfileBtnView {
     this.node.setAttribute('width', '24');
     this.node.setAttribute('fill', 'currentColor');
     this.node.setAttribute('viewBox', '0 0 16 16');
-    this.node.classList.add('profile-icon', 'hidden');
+    this.node.classList.add('profile-icon');
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', 'M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0');

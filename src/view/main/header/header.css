@@ -34,9 +34,11 @@
 
 .navigation-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  margin: 0 20px;
+
+  margin: 10px 20px;
 }
 
 .logo {
@@ -86,11 +88,15 @@
   display: none;
 }
 
+@media only screen and (width <= 870px) {
+  .navigation-bar {
+    justify-content: flex-end;
+  }
+}
+
 @media only screen and (width <= 720px) {
   .navigation-bar {
-    flex-wrap: wrap;
     justify-content: flex-end;
-    margin: 10px 20px;
   }
 }
 
