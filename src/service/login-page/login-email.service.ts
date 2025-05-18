@@ -1,6 +1,6 @@
 import type { InputFieldView } from '../../shared/input-field.view';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ENGLISH_LAYOUT_REGEX = /^[A-Za-z0-9!@#$%^&*().]+$/;
 
 export class EmailValidationService {
   private emailInput: InputFieldView;
@@ -14,9 +14,16 @@ export class EmailValidationService {
 
   public validateEmail(): boolean {
     const email = this.emailInput.getInputNode().value.trim();
-
-    if (!EMAIL_REGEX.test(email)) {
-      this.emailInput.setError('The email must be in English layout.');
+    if (!email) {
+      this.emailInput.setError('Email address cannot be empty.');
+      return false;
+    }
+    if (email.includes(' ')) {
+      this.emailInput.setError('The email must not contain spaces.');
+      return false;
+    }
+    if (!ENGLISH_LAYOUT_REGEX.test(email)) {
+      this.emailInput.setError('The email must be written in English.');
       return false;
     }
 
@@ -24,13 +31,17 @@ export class EmailValidationService {
       this.emailInput.setError("The email must contain the '@' symbol.");
       return false;
     }
-
     const domain = email.split('@')[1];
-    if (!domain || !domain.includes('.')) {
-      this.emailInput.setError('The email must contain a domain name.');
+    if (
+      !domain ||
+      !domain.includes('.') ||
+      domain.split('.').pop()?.length === 0
+    ) {
+      this.emailInput.setError(
+        'The email must contain a valid domain name (e.g., example.com).'
+      );
       return false;
     }
-
     this.emailInput.setError(null);
     return true;
   }
