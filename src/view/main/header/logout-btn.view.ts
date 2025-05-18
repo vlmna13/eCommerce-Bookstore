@@ -4,7 +4,7 @@ export default class LogoutBtnView extends BaseComponent<'button'> {
   constructor() {
     super({
       tag: 'button',
-      className: ['logout-btn'],
+      className: ['logout-btn', 'hidden'],
       content: 'Logout',
     });
   }
