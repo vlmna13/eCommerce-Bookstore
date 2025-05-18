@@ -1,3 +1,4 @@
+import { isErrorResponse } from '../is-error-response';
 import { CommerceToolsClient } from './client-builder';
 import {
   type ClientResponse,
@@ -47,9 +48,22 @@ export const registerUser = async (userData: {
       userData.password
     );
     return response;
-  } catch (error) {
-    console.error('Error during user registration or token retrieval:', error);
-    throw error;
+  } catch (error: unknown) {
+    if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
+      const emailExistsError = error.body.errors.find(
+        (error) => error.code === 'DuplicateField' && error.field === 'email'
+      );
+      if (emailExistsError) {
+        throw new Error('email already exists');
+      }
+      const validationError = error.body.errors.find(
+        (error) => error.code === 'InvalidField'
+      );
+      if (validationError) {
+        throw new Error('validation error');
+      }
+    }
+    throw new Error('server error');
   }
 };
 
@@ -76,8 +90,17 @@ export const loginUser = async (userData: {
 
     console.log('User login successful!', response.body);
     return response;
-  } catch (error) {
-    console.error('Error during user login:', error);
-    throw new Error('An error occurred during login. Please try again later.');
+  } catch (error: unknown) {
+    if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
+      const invalidCredentialsError = error.body.errors.find(
+        (error) => error.code === 'InvalidCredentials'
+      );
+      if (invalidCredentialsError) {
+        throw new Error('invalid email or password');
+      }
+    }
+    throw new Error(
+      'Something went wrong during login. Please try again later.'
+    );
   }
 };
