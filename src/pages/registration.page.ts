@@ -1,7 +1,7 @@
 import LoginLinkService from '../service/registration-page/login-link.service';
 import RegistrationService from '../service/registration-page/registration.service';
 import RegistrationContainerView from '../view/registration-page/registration-container';
-import HeaderView from '../view/registration-page/registration-header';
+import HeaderView from '../shared/auth-header';
 
 export default class RegistrationPage {
   private registrationContainerView: RegistrationContainerView;

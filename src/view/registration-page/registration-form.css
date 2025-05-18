@@ -3,6 +3,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
+  padding: 10px;
 }
 
 .registration-form {
@@ -122,4 +124,8 @@
 
 .toggle-checkbox {
   cursor: pointer;
+}
+
+.registration-header {
+  padding-top: 10px;
 }

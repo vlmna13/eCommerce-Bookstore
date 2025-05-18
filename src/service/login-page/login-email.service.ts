@@ -1,6 +1,6 @@
 import type { InputFieldView } from '../../shared/input-field.view';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ENGLISH_LAYOUT_REGEX = /^[A-Za-z0-9!@#$%^&*]+$/;
 
 export class EmailValidationService {
   private emailInput: InputFieldView;
@@ -15,7 +15,7 @@ export class EmailValidationService {
   public validateEmail(): boolean {
     const email = this.emailInput.getInputNode().value.trim();
 
-    if (!EMAIL_REGEX.test(email)) {
+    if (!ENGLISH_LAYOUT_REGEX.test(email)) {
       this.emailInput.setError('The email must be in English layout.');
       return false;
     }
