@@ -35,6 +35,7 @@
 .welcome-msg {
   font-family: Rubik, sans-serif;
   font-size: 1.5rem;
+  font-weight: 600;
   color: #f5f6f8;
 
   -webkit-text-stroke-color: black;
@@ -119,7 +120,13 @@
   .registration-btn,
   .catalog-btn,
   .logout-btn,
-  .about-us-btn {
+  .about-us-btn,
+  .welcome-msg {
     flex-basis: 100%;
+  }
+
+  .welcome-msg {
+    order: -1;
+    text-align: end;
   }
 }
