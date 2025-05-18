@@ -13,8 +13,8 @@ export default class LogoutBtnService {
         User.getInstance().clearUser();
         TokenStoreManage.getInstance().removeTokenInfo();
         CommerceToolsClient.getInstance().createAnonymousClient();
-        NavigationView.getInstance().toggleBtnsForAuthorizedUser(false);
         AppRouter.routeTo(APP_ROUTES.login);
+        NavigationView.getInstance().toggleBtnsForAuthorizedUser(false);
       } else {
         console.log('You are not authorized');
       }
