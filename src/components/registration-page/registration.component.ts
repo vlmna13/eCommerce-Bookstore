@@ -19,7 +19,15 @@ export default class RegistrationComponent {
       : VALIDATION_REGISTRATION_PAGE.EMAIL;
   }
 
+  // public validatePassword(password: string): string | null {
+  //   return this.passwordRegex.test(password)
+  //     ? null
+  //     : VALIDATION_REGISTRATION_PAGE.PASSWORD;
+  // }
   public validatePassword(password: string): string | null {
+    if (password.startsWith(' ') || password.endsWith(' ')) {
+      return 'Password cannot start or end with a space.';
+    }
     return this.passwordRegex.test(password)
       ? null
       : VALIDATION_REGISTRATION_PAGE.PASSWORD;
@@ -55,7 +63,7 @@ export default class RegistrationComponent {
   ): string | null {
     const regex = this.postalCodeRegex[country];
     if (!regex) {
-      return `${VALIDATION_REGISTRATION_PAGE.POSTAL_CODE_UNSUPPORTED}${country}`;
+      return null;
     }
     return regex.test(postalCode)
       ? null

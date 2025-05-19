@@ -5,6 +5,7 @@ import { registerUser } from '../../shared/commerce-tools/client-methods';
 import User from '../../shared/commerce-tools/user';
 import { APP_ROUTES } from '../../shared/enum';
 import { InputFieldView } from '../../shared/input-field.view';
+import NavigationView from '../../view/main/header/navigation.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
 
 export const COUNTRYS_CODE = {
@@ -58,15 +59,37 @@ export default class RegistrationService {
       this.view.setFieldError('postalCode', error);
       this.updateButtonState();
     });
+    this.view.fields.additionalCountry.onInput((value) => {
+      const additionalPostalCode =
+        this.view.fields.additionalPostalCode.getInputNode().value;
+      const error = this.model.validatePostalCode(additionalPostalCode, value);
+      this.view.setFieldError('additionalPostalCode', error);
+      this.updateButtonState();
+    });
   }
 
   private toggleAdditionalAddressFields(): void {
     const isChecked = this.view.defaultAddressCheckbox.isChecked();
-
+    const additionalFields: Array<
+      | 'additionalStreet'
+      | 'additionalCity'
+      | 'additionalPostalCode'
+      | 'additionalCountry'
+    > = [
+      'additionalStreet',
+      'additionalCity',
+      'additionalPostalCode',
+      'additionalCountry',
+    ];
     if (isChecked) {
       this.view.hideAdditionalFields();
+      additionalFields.forEach((field) => {
+        this.view.setFieldError(field, null);
+      });
+      this.updateButtonState();
     } else {
       this.view.showAdditionalFields();
+      this.updateButtonState();
     }
   }
 
@@ -236,6 +259,7 @@ export default class RegistrationService {
           country: address.country || '',
         })),
       });
+      NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {
       this.handleRegistrationError(error);
