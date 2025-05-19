@@ -18,12 +18,16 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* Testing */
+    "types": ["vitest/globals"]
   },
   "include": [
     "src",
     "vite.config.ts",
     "eslint.config.ts",
-    "commitlint.config.ts"
+    "commitlint.config.ts",
+    "vitest.config.ts"
   ]
 }
