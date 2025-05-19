@@ -1,13 +1,8 @@
 import type { InputFieldView } from '../../shared/input-field.view';
 
-const DIGIT_REGEX = /[0-9]/;
-const CAPITAL_LETTER_REGEX = /[A-Z]/;
-const MIN_PASSWORD_LENGTH = 8;
-const ENGLISH_LAYOUT_REGEX = /^[A-Za-z0-9!@#$%^&*]+$/;
-
 export class PasswordValidationService {
   private passwordInput: InputFieldView;
-
+  private passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
   constructor(passwordInput: InputFieldView) {
     this.passwordInput = passwordInput;
     this.passwordInput.onInput(() => {
@@ -16,29 +11,18 @@ export class PasswordValidationService {
   }
 
   public validatePassword(): boolean {
-    const password = this.passwordInput.getInputNode().value.trim();
-
-    if (!ENGLISH_LAYOUT_REGEX.test(password)) {
-      this.passwordInput.setError('The password must be in English layout.');
-      return false;
+    const password = this.passwordInput.getInputNode().value;
+    if (password.startsWith(' ') || password.endsWith(' ')) {
+      {
+        this.passwordInput.setError(
+          'Password cannot start or end with a space.'
+        );
+        return false;
+      }
     }
-    if (password.length < MIN_PASSWORD_LENGTH) {
+    if (!this.passwordRegex.test(password)) {
       this.passwordInput.setError(
-        'The password must be at least 8 characters long.'
-      );
-      return false;
-    }
-
-    if (!CAPITAL_LETTER_REGEX.test(password)) {
-      this.passwordInput.setError(
-        'The password must contain at least one capital letter.'
-      );
-      return false;
-    }
-
-    if (!DIGIT_REGEX.test(password)) {
-      this.passwordInput.setError(
-        'The password must contain at least one digit.'
+        'The password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, and one digit.'
       );
       return false;
     }
