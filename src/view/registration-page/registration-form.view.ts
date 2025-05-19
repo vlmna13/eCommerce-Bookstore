@@ -22,6 +22,7 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
     additionalCountry: SelectFieldView;
   };
   public defaultAddressCheckbox: ToggleCheckboxComponent;
+  public passwordVisibilityCheckbox: ToggleCheckboxComponent; // Новый чекбокс
   public serverErrorView: ServerErrorView;
   public submitButton: SubmitButtonView;
   private validCountries = ['Belarus', 'Russia', 'Ukraine', 'Poland'];
@@ -88,6 +89,15 @@ export default class RegistrationFormView extends BaseComponent<'form'> {
       this.getNode(),
       'Billing and shipping addresses are the same',
       () => {}
+    );
+    this.passwordVisibilityCheckbox = new ToggleCheckboxComponent(
+      this.fields.password.getNode(),
+      'Show password',
+      () => {
+        const passwordInput = this.fields.password.getInputNode();
+        passwordInput.type =
+          passwordInput.type === 'password' ? 'text' : 'password';
+      }
     );
     this.defaultAddressCheckbox.getCheckboxNode().checked = true;
     this.serverErrorView = new ServerErrorView();
