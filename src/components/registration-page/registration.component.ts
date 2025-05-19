@@ -55,7 +55,7 @@ export default class RegistrationComponent {
   ): string | null {
     const regex = this.postalCodeRegex[country];
     if (!regex) {
-      return `${VALIDATION_REGISTRATION_PAGE.POSTAL_CODE_UNSUPPORTED}${country}`;
+      return null;
     }
     return regex.test(postalCode)
       ? null

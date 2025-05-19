@@ -59,15 +59,37 @@ export default class RegistrationService {
       this.view.setFieldError('postalCode', error);
       this.updateButtonState();
     });
+    this.view.fields.additionalCountry.onInput((value) => {
+      const additionalPostalCode =
+        this.view.fields.additionalPostalCode.getInputNode().value;
+      const error = this.model.validatePostalCode(additionalPostalCode, value);
+      this.view.setFieldError('additionalPostalCode', error);
+      this.updateButtonState();
+    });
   }
 
   private toggleAdditionalAddressFields(): void {
     const isChecked = this.view.defaultAddressCheckbox.isChecked();
-
+    const additionalFields: Array<
+      | 'additionalStreet'
+      | 'additionalCity'
+      | 'additionalPostalCode'
+      | 'additionalCountry'
+    > = [
+      'additionalStreet',
+      'additionalCity',
+      'additionalPostalCode',
+      'additionalCountry',
+    ];
     if (isChecked) {
       this.view.hideAdditionalFields();
+      additionalFields.forEach((field) => {
+        this.view.setFieldError(field, null);
+      });
+      this.updateButtonState();
     } else {
       this.view.showAdditionalFields();
+      this.updateButtonState();
     }
   }
 
