@@ -6,10 +6,12 @@ import LogoutBtnComponent from '../../../components/main/header/logout-btn.compo
 import ProfileBtnComponent from '../../../components/main/header/profile-btn.component';
 import RegistrationBtnComponent from '../../../components/main/header/registration-btn.component';
 import BaseComponent from '../../../shared/base-component';
+import WelcomeMessageView from './welcome-message.view';
 
 export default class NavigationView extends BaseComponent<'nav'> {
   private static instance: NavigationView;
   public loginBtn: LoginBtnComponent;
+  public welcomeMessage: WelcomeMessageView;
   private registrationBtn: RegistrationBtnComponent;
   private bag: BagComponent;
   private catalogBtn: CatalogBtnComponent;
@@ -30,6 +32,7 @@ export default class NavigationView extends BaseComponent<'nav'> {
     this.aboutUsBtn = new AboutUsBtnComponent();
     this.profileBtn = new ProfileBtnComponent();
     this.logoutBtn = new LogoutBtnComponent();
+    this.welcomeMessage = new WelcomeMessageView();
 
     NavigationView.instance = this;
     this.render();
@@ -49,6 +52,7 @@ export default class NavigationView extends BaseComponent<'nav'> {
       this.registrationBtn.registrationBtnView.hide();
       this.profileBtn.profileBtnView.show();
       this.logoutBtn.logoutBtnView.show();
+      this.welcomeMessage.show();
     }
 
     if (!isAuthorized) {
@@ -56,6 +60,7 @@ export default class NavigationView extends BaseComponent<'nav'> {
       this.registrationBtn.registrationBtnView.show();
       this.profileBtn.profileBtnView.hide();
       this.logoutBtn.logoutBtnView.hide();
+      this.welcomeMessage.hide();
     }
   }
 
@@ -67,5 +72,6 @@ export default class NavigationView extends BaseComponent<'nav'> {
     this.getNode().append(this.catalogBtn.catalogBtnView.getNode());
     this.getNode().append(this.aboutUsBtn.aboutUsBtnView.getNode());
     this.getNode().append(this.bag.bagView.getNode());
+    this.getNode().append(this.welcomeMessage.getNode());
   }
 }

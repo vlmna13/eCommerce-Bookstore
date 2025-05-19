@@ -32,6 +32,16 @@
   transition: 0.4s;
 }
 
+.welcome-msg {
+  font-family: Rubik, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f5f6f8;
+
+  -webkit-text-stroke-color: black;
+  -webkit-text-stroke-width: 0.5px;
+}
+
 .navigation-bar {
   display: flex;
   flex-wrap: wrap;
@@ -110,7 +120,13 @@
   .registration-btn,
   .catalog-btn,
   .logout-btn,
-  .about-us-btn {
+  .about-us-btn,
+  .welcome-msg {
     flex-basis: 100%;
+  }
+
+  .welcome-msg {
+    order: -1;
+    text-align: end;
   }
 }
