@@ -3,7 +3,6 @@ import { CommerceToolsClient } from './client-builder';
 import {
   type ClientResponse,
   type CustomerSignInResult,
-  createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
 
 export const registerUser = async (userData: {
@@ -32,17 +31,9 @@ export const registerUser = async (userData: {
       defaultShippingAddress: userData.defaultShippingAddress,
       defaultBillingAddress: userData.defaultBillingAddress,
     };
-
-    console.log('Request body:', JSON.stringify(body, null, 2));
-
     const commerceToolsClient = CommerceToolsClient.getInstance();
-    const client = commerceToolsClient.getClient();
-    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
-      projectKey: 'bookworms',
-    });
+    const apiRoot = commerceToolsClient.getApiRoot();
     const response = await apiRoot.me().signup().post({ body }).execute();
-
-    console.log('User registered successfully:', response.body);
     commerceToolsClient.createAuthorizedClient(
       userData.email,
       userData.password
@@ -73,10 +64,11 @@ export const loginUser = async (userData: {
 }): Promise<ClientResponse<CustomerSignInResult>> => {
   try {
     const commerceToolsClient = CommerceToolsClient.getInstance();
-    const client = commerceToolsClient.getClient();
-    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
-      projectKey: 'bookworms',
-    });
+    commerceToolsClient.createAuthorizedClient(
+      userData.email,
+      userData.password
+    );
+    const apiRoot = commerceToolsClient.getApiRoot();
     const response = await apiRoot
       .me()
       .login()
@@ -87,8 +79,6 @@ export const loginUser = async (userData: {
         },
       })
       .execute();
-
-    console.log('User login successful!', response.body);
     return response;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
