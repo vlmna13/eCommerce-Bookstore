@@ -18,7 +18,7 @@ export default class RegistrationDataComponent {
       street: fields.street.getInputNode().value,
       city: fields.city.getInputNode().value,
       postalCode: fields.postalCode.getInputNode().value,
-      country: this.getCountryCode(fields.country.getSelectNode().value), // Преобразуем название страны в код
+      country: this.getCountryCode(fields.country.getSelectNode().value),
     };
 
     let additionalAddress = null;
@@ -38,7 +38,7 @@ export default class RegistrationDataComponent {
               postalCode: fields.additionalPostalCode.getInputNode().value,
               country: this.getCountryCode(
                 fields.additionalCountry.getSelectNode().value
-              ), // Преобразуем название страны в код
+              ),
             }
           : null;
     }

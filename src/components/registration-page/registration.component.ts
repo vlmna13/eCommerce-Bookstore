@@ -19,11 +19,6 @@ export default class RegistrationComponent {
       : VALIDATION_REGISTRATION_PAGE.EMAIL;
   }
 
-  // public validatePassword(password: string): string | null {
-  //   return this.passwordRegex.test(password)
-  //     ? null
-  //     : VALIDATION_REGISTRATION_PAGE.PASSWORD;
-  // }
   public validatePassword(password: string): string | null {
     if (password.startsWith(' ') || password.endsWith(' ')) {
       return 'Password cannot start or end with a space.';
