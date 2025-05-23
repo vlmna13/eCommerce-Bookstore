@@ -24,6 +24,10 @@ export default class MainPage {
     this.mainPage.destroy();
   }
 
+  public rerenderHeader(): void {
+    this.mainPage.getNode().prepend(this.header.getNode());
+  }
+
   private render(): void {
     this.mainPage.getNode().append(this.header.getNode());
   }

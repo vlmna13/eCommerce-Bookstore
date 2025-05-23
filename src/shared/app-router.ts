@@ -2,6 +2,8 @@ import ErrorPage from '../pages/error.page';
 import { LoginPageComponent as LoginPage } from '../pages/login.page';
 import MainPage from '../pages/main.page';
 import RegistrationPage from '../pages/registration.page';
+import UserProfilePage from '../pages/user-profile.page';
+import HeaderView from '../view/main/header/header.view';
 import User from './commerce-tools/user';
 import type { APP_ROUTES } from './enum';
 
@@ -9,24 +11,34 @@ type Routes = {
   '/main': MainPage;
   '/login': LoginPage;
   '/registration': RegistrationPage;
+  '/user': UserProfilePage;
   '/404': ErrorPage;
 };
 
-type RouteKey = '/main' | '/login' | '/registration';
+type RouteKey = '/main' | '/login' | '/registration' | '/user';
 
-type Pages = MainPage | LoginPage | RegistrationPage | ErrorPage;
+type Pages =
+  | MainPage
+  | LoginPage
+  | RegistrationPage
+  | ErrorPage
+  | UserProfilePage;
 
 export default class AppRouter {
-  private static currentPage: Pages | undefined;
+  private static currentPage: Pages;
   private static routes: Routes = {
     '/main': new MainPage(),
     '/login': new LoginPage(),
     '/registration': new RegistrationPage(),
+    '/user': new UserProfilePage(),
     '/404': new ErrorPage(),
   };
 
   constructor() {
-    window.addEventListener('load', () => AppRouter.route());
+    window.addEventListener('load', () => {
+      AppRouter.route();
+      HeaderView.showOnPageChange();
+    });
 
     globalThis.addEventListener('hashchange', () => {
       AppRouter.route();
@@ -35,6 +47,10 @@ export default class AppRouter {
 
   public static routeTo(route: APP_ROUTES): void {
     globalThis.location.hash = `/${route}`;
+  }
+
+  public static getCurrentRoute(hash: RouteKey): Pages {
+    return this.routes[hash];
   }
 
   private static route(): void {
@@ -64,6 +80,6 @@ export default class AppRouter {
   }
 
   private static isRouteKey(hashKey: string): hashKey is RouteKey {
-    return ['/main', '/login', '/registration'].includes(hashKey);
+    return ['/main', '/login', '/registration', '/user'].includes(hashKey);
   }
 }
