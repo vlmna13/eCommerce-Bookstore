@@ -14,10 +14,6 @@ import {
   CTP_API_URL,
   CTP_SCOPES,
 } from './api';
-import {
-  type ByProjectKeyRequestBuilder,
-  createApiBuilderFromCtpClient,
-} from '@commercetools/platform-sdk';
 
 export class CommerceToolsClient {
   private static instance: CommerceToolsClient;
@@ -30,13 +26,6 @@ export class CommerceToolsClient {
       CommerceToolsClient.instance = new CommerceToolsClient();
     }
     return CommerceToolsClient.instance;
-  }
-
-  public getApiRoot(): ByProjectKeyRequestBuilder {
-    const client = this.getClient();
-    return createApiBuilderFromCtpClient(client).withProjectKey({
-      projectKey: CTP_PROJECT_KEY,
-    });
   }
 
   public createAnonymousClient(): void {

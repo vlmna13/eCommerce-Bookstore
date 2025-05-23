@@ -8,13 +8,6 @@ import { InputFieldView } from '../../shared/input-field.view';
 import NavigationView from '../../view/main/header/navigation.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
 
-export const COUNTRYS_CODE = {
-  Belarus: 'BY',
-  Ukraine: 'UA',
-  Poland: 'PL',
-  Russia: 'RU',
-};
-
 export default class RegistrationService {
   private model: RegistrationComponent;
   private view: RegistrationFormView;

@@ -3,6 +3,7 @@ import { CommerceToolsClient } from './client-builder';
 import {
   type ClientResponse,
   type CustomerSignInResult,
+  createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
 
 export const registerUser = async (userData: {
@@ -31,8 +32,12 @@ export const registerUser = async (userData: {
       defaultShippingAddress: userData.defaultShippingAddress,
       defaultBillingAddress: userData.defaultBillingAddress,
     };
+
     const commerceToolsClient = CommerceToolsClient.getInstance();
-    const apiRoot = commerceToolsClient.getApiRoot();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
     const response = await apiRoot.me().signup().post({ body }).execute();
     commerceToolsClient.createAuthorizedClient(
       userData.email,
@@ -64,11 +69,10 @@ export const loginUser = async (userData: {
 }): Promise<ClientResponse<CustomerSignInResult>> => {
   try {
     const commerceToolsClient = CommerceToolsClient.getInstance();
-    commerceToolsClient.createAuthorizedClient(
-      userData.email,
-      userData.password
-    );
-    const apiRoot = commerceToolsClient.getApiRoot();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
     const response = await apiRoot
       .me()
       .login()
