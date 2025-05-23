@@ -1,9 +1,9 @@
-import ProductContainerView from '../view/product-page/product-container.view';
+import ProductMainView from '../view/product-page/product-main-container.view';
 
 export default class ProductPage {
-  private productContainerView: ProductContainerView;
+  private productContainerView: ProductMainView;
   constructor() {
-    this.productContainerView = new ProductContainerView();
+    this.productContainerView = new ProductMainView();
   }
 
   public showPage(): void {
