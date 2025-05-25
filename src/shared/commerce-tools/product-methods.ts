@@ -8,8 +8,6 @@ export const fetchProductById = async (
   try {
     const commerceToolsClient = CommerceToolsClient.getInstance();
     const client = commerceToolsClient.getClient();
-    console.log(client);
-
     const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
       projectKey: 'bookworms',
     });

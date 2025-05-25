@@ -1,4 +1,6 @@
-type ProductData = {
+import { fetchProductById } from '../../shared/commerce-tools/product-methods';
+
+export type ProductData = {
   title: string;
   author: string;
   year: string;
@@ -8,22 +10,52 @@ type ProductData = {
   price: number;
   discountPrice: number;
 };
+
+type Attribute = {
+  name: string;
+  value: string | number;
+};
 export default class DetailedProductDataComponent {
-  public static getProductData(): ProductData {
-    return {
-      title: 'Awesome Product',
-      author: 'Author: Awesome author',
-      year: 'Year of publication: Awesome year of publication',
-      numberPages: 'Number of pages: Awesome number of pages',
-      description: 'This is an awesome product.',
-      images: [
-        'https://www.amd.by/image/cachewebp/catalog/products_new/4181/2340165/6683f3c78d131-500x500.webp',
-        'https://www.amd.by/image/cachewebp/catalog/products_new/4181/2340418/6683f0d5d651f-500x500.webp',
-        'https://www.amd.by/image/cachewebp/catalog/products_new/4181/2341224/6683e96a71a18-500x500.webp',
-        'https://www.amd.by/image/cachewebp/catalog/products_new/4181/2340187/6683f385e72ad-500x500.webp',
-      ],
-      price: 100,
-      discountPrice: 80,
-    };
+  public static async getProduct(
+    productId: string
+  ): Promise<ProductData | undefined> {
+    const product = await fetchProductById(productId);
+    if (product) {
+      console.log('Product data:', product);
+      const title = product.name['en-US'];
+      const description = product.description?.['en-US'];
+      const attributes: Attribute[] | undefined =
+        product.masterVariant.attributes;
+      const year = attributes?.find(
+        (attribute) => attribute.name === 'year'
+      )?.value;
+      const author = attributes?.find(
+        (attribute) => attribute.name === 'author'
+      )?.value;
+      const numberPages = attributes?.find(
+        (attribute) => attribute.name === 'pages'
+      )?.value;
+      let price = product.masterVariant.prices?.[0]?.value.centAmount;
+      let discountPrice = 0;
+      if (price) {
+        price = price / 100;
+        discountPrice = price * 0.84;
+      }
+      const images = product.masterVariant.images?.map((image) => image.url);
+      return description && images && price
+        ? {
+            title,
+            author: `Author: ${author}`,
+            year: `Year of publication: ${year}`,
+            numberPages: `Number of pages: ${numberPages}`,
+            description: `Description: ${description}`,
+            images,
+            price,
+            discountPrice,
+          }
+        : undefined;
+    } else {
+      console.log('Failed to fetch product data.');
+    }
   }
 }
