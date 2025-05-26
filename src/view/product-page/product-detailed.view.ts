@@ -3,10 +3,11 @@ import { ProductTitleView } from './product-title.view';
 import { ProductDescriptionView } from './product-description.view';
 import { ProductPriceView } from './product-price.view';
 import './product-page.css';
-import DetailedProductDataComponent from '../../components/product-detailed/product-detailed-data.component';
+import type { ProductData } from '../../components/product-detailed/product-detailed-data.component';
 import { ProductNumberPagesView } from './product-number-pages.view';
 import { ProductAuthorView } from './product-author.view';
 import { ProductYearView } from './product-year.view';
+import './product-page.css';
 
 export default class ProductDetailedView extends BaseComponent<'div'> {
   private titleView: ProductTitleView;
@@ -16,30 +17,19 @@ export default class ProductDetailedView extends BaseComponent<'div'> {
   private descriptionView: ProductDescriptionView;
   private priceView: ProductPriceView;
 
-  constructor() {
+  constructor(productData: ProductData) {
     super({
       tag: 'div',
       className: ['detailed-product'],
     });
-
-    this.titleView = new ProductTitleView(
-      DetailedProductDataComponent.getProductData().title
-    );
-    this.authorView = new ProductAuthorView(
-      DetailedProductDataComponent.getProductData().author
-    );
-    this.yearView = new ProductYearView(
-      DetailedProductDataComponent.getProductData().year
-    );
-    this.numberPagesView = new ProductNumberPagesView(
-      DetailedProductDataComponent.getProductData().numberPages
-    );
-    this.descriptionView = new ProductDescriptionView(
-      DetailedProductDataComponent.getProductData().description
-    );
+    this.titleView = new ProductTitleView(productData.title);
+    this.authorView = new ProductAuthorView(productData.author);
+    this.yearView = new ProductYearView(productData.year);
+    this.numberPagesView = new ProductNumberPagesView(productData.numberPages);
+    this.descriptionView = new ProductDescriptionView(productData.description);
     this.priceView = new ProductPriceView(
-      DetailedProductDataComponent.getProductData().price,
-      DetailedProductDataComponent.getProductData().discountPrice
+      productData.price,
+      productData.discountPrice
     );
 
     this.render();
