@@ -9,7 +9,10 @@ export default class CategoriesView extends BaseComponent<'div'> {
 
   constructor(
     title: TitleComponent,
-    onCategoryChange: (subcategories: Category[]) => void
+    onCategoryChange: (
+      subcategories: Category[],
+      selectedCategory?: Category
+    ) => void
   ) {
     super({
       tag: 'div',

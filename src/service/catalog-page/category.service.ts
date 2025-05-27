@@ -5,11 +5,17 @@ import type { Category } from '@commercetools/platform-sdk';
 
 export default class CategoryService {
   private title: TitleComponent;
-  private onCategoryChange: (subcategories: Category[]) => void;
+  private onCategoryChange: (
+    subcategories: Category[],
+    selectedCategory: Category
+  ) => void;
 
   constructor(
     title: TitleComponent,
-    onCategoryChange: (subcategories: Category[]) => void
+    onCategoryChange: (
+      subcategories: Category[],
+      selectedCategory: Category
+    ) => void
   ) {
     this.title = title;
     this.onCategoryChange = onCategoryChange;
@@ -27,7 +33,6 @@ export default class CategoryService {
     const subcategories = allCategories.filter(
       (cat) => cat.parent && cat.parent.id === category.id
     );
-    console.log('Subcategories:', subcategories);
-    this.onCategoryChange(subcategories);
+    this.onCategoryChange(subcategories, category);
   }
 }

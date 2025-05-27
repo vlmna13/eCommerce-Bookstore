@@ -1,18 +1,18 @@
 import { getAllCategories } from '../shared/commerce-tools/client-methods';
-import CatalogWiew from '../view/catalog/catalog.view';
+import CatalogView from '../view/catalog/catalog.view';
 
 export default class CatalogComponent {
-  private view: CatalogWiew;
-
+  private view?: CatalogView;
   constructor() {
-    this.view = new CatalogWiew();
     getAllCategories()
       .then((categories) => {
         const rootCategories = categories.filter(
           (category) => !category.parent
         );
         console.log('Root Categories:', rootCategories);
+        this.view = new CatalogView(rootCategories); // <-- передаём rootCategories!
         this.view.setCategories(rootCategories);
+        this.render();
       })
       .catch((error) => {
         console.error('Ошибка при получении категорий:', error);
@@ -20,6 +20,8 @@ export default class CatalogComponent {
   }
 
   public render(): void {
-    document.body.append(this.view.getNode());
+    if (this.view) {
+      document.body.append(this.view.getNode());
+    }
   }
 }
