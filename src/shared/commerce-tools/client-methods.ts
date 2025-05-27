@@ -1,6 +1,7 @@
 import { isErrorResponse } from '../is-error-response';
 import { CommerceToolsClient } from './client-builder';
 import {
+  type Category,
   type ClientResponse,
   type CustomerSignInResult,
   createApiBuilderFromCtpClient,
@@ -103,4 +104,15 @@ export const loginUser = async (userData: {
       'Something went wrong during login. Please try again later.'
     );
   }
+};
+
+export const getAllCategories = async (): Promise<Category[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot.categories().get().execute();
+  return response.body.results;
 };
