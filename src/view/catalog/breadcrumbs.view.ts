@@ -23,7 +23,11 @@ export default class BreadcrumbsView extends BaseComponent<'nav'> {
       });
 
       if (crumb.onClick) {
-        crumbComponent.getNode().addEventListener('click', crumb.onClick);
+        crumbComponent.getNode().addEventListener('click', () => {
+          console.log('Native click event for crumb:', crumb.label);
+          crumb.onClick?.();
+        });
+        console.log(`Added click handler for crumb: ${crumb.label}`);
       }
 
       node.append(crumbComponent.getNode());

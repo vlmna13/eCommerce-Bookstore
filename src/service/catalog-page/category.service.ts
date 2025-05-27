@@ -33,6 +33,16 @@ export default class CategoryService {
     const subcategories = allCategories.filter(
       (cat) => cat.parent && cat.parent.id === category.id
     );
+    const slugs: string[] = [];
+    let current: Category | undefined = category;
+    while (current) {
+      slugs.unshift(current.slug['en-US']);
+      current = allCategories.find((cat) => cat.id === current?.parent?.id);
+    }
+    const newHash = `/catalog/books${slugs.length > 0 ? '/' + slugs.join('/') : ''}`;
+    if (globalThis.location.hash !== `#${newHash}`) {
+      globalThis.location.hash = newHash;
+    }
     this.onCategoryChange(subcategories, category);
   }
 }
