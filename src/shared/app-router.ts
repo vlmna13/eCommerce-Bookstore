@@ -43,11 +43,42 @@ export default class AppRouter {
     globalThis.location.hash = `/${route}`;
   }
 
+  // private static async route(): Promise<void> {
+  //   const hash = globalThis.location.hash.slice(1);
+  //   const route = AppRouter.isRouteKey(hash)
+  //     ? this.routes[hash]
+  //     : this.routes['/404'];
+
+  //   if (
+  //     (User.getInstance().isAuthenticated() &&
+  //       Object.is(route, this.routes['/login'])) ||
+  //     (User.getInstance().isAuthenticated() &&
+  //       Object.is(route, this.routes['/registration']))
+  //   ) {
+  //     history.back();
+  //     console.log(
+  //       'Logout from current user to proceed on Login/Registration page'
+  //     );
+  //     return;
+  //   }
+
+  //   if (this.currentPage) {
+  //     this.currentPage.destroy();
+  //   }
+  //   this.currentPage = route;
+  //   await this.currentPage.showPage();
+  // }
+
   private static async route(): Promise<void> {
     const hash = globalThis.location.hash.slice(1);
-    const route = AppRouter.isRouteKey(hash)
-      ? this.routes[hash]
-      : this.routes['/404'];
+
+    // Новый блок: если hash начинается с /catalog, всегда открываем каталог
+    const isCatalog = hash.startsWith('/catalog');
+    const route = isCatalog
+      ? this.routes['/catalog']
+      : AppRouter.isRouteKey(hash)
+        ? this.routes[hash]
+        : this.routes['/404'];
 
     if (
       (User.getInstance().isAuthenticated() &&
