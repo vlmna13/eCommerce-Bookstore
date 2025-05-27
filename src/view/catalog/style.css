@@ -18,7 +18,8 @@
 .category-wrapper {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 30px;
+  justify-content: center;
 }
 
 .category {
@@ -33,5 +34,20 @@
 }
 
 .category:hover {
-  color: red;
+  color: #ff971d;
+}
+
+.breadcrumbs,
+.breadcrumb-link {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #bbb;
+}
+
+.breadcrumb-link {
+  cursor: pointer;
+}
+
+.breadcrumb-link:hover {
+  color: #ff971d;
 }
