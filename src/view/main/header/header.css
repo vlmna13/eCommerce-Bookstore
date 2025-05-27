@@ -16,7 +16,8 @@
 .about-us-btn,
 .catalog-btn,
 .logout-btn,
-.profile-icon {
+.profile-icon,
+.btn {
   cursor: pointer;
 
   padding: 8px 20px;
