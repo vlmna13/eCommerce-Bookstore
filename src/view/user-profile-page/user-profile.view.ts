@@ -39,5 +39,6 @@ export default class UserProfileView extends BaseComponent<'main'> {
       customerData.addresses,
       customerData.defaultShippingAddressId || 'not set'
     );
+    this.addressesInfo.updateAllAddresses(customerData.addresses);
   }
 }
