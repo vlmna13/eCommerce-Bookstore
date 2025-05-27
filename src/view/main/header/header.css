@@ -90,7 +90,8 @@
 .about-us-btn:hover,
 .catalog-btn:hover,
 .logout-btn:hover,
-.profile-icon:hover {
+.profile-icon:hover,
+.btn:hover {
   background-color: #fff0dd;
 }
 

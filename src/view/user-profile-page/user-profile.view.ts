@@ -3,9 +3,11 @@ import { type Customer } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
 import PersonalInfoView from './personal-info.view';
 import AddressesInfoView from './addresses-info.view';
+import EditInfoBtnComponent from '../../components/user-profile-page/edit-info-btn.component';
 
 export default class UserProfileView extends BaseComponent<'main'> {
   public static instance: UserProfileView;
+  public editBtn: EditInfoBtnComponent;
   private personalInfo: PersonalInfoView;
   private addressesInfo: AddressesInfoView;
 
@@ -21,6 +23,7 @@ export default class UserProfileView extends BaseComponent<'main'> {
 
     this.personalInfo = new PersonalInfoView(this.getNode());
     this.addressesInfo = new AddressesInfoView(this.getNode());
+    this.editBtn = new EditInfoBtnComponent(this.getNode());
   }
 
   public static getInstance(): UserProfileView {

@@ -1,8 +1,9 @@
 import BaseComponent from '../../shared/base-component';
 
 export default class EditInfoBtnView extends BaseComponent<'button'> {
-  constructor() {
+  constructor(parent: HTMLElement) {
     super({
+      parentNode: parent,
       tag: 'button',
       className: ['edit-btn', 'btn'],
       content: 'Edit',
