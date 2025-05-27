@@ -19,5 +19,6 @@ export const fetchProductById = async (
     return response.body;
   } catch (error) {
     console.error('Error fetching product:', error);
+    return undefined;
   }
 };
