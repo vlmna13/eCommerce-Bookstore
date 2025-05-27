@@ -4,17 +4,24 @@ import MainPage from '../pages/main.page';
 import RegistrationPage from '../pages/registration.page';
 import User from './commerce-tools/user';
 import type { APP_ROUTES } from './enum';
+import CatalogComponent from '../pages/catalog.page';
 
 type Routes = {
   '/main': MainPage;
   '/login': LoginPage;
   '/registration': RegistrationPage;
+  '/catalog': CatalogComponent;
   '/404': ErrorPage;
 };
 
-type RouteKey = '/main' | '/login' | '/registration';
+type RouteKey = '/main' | '/login' | '/registration' | '/catalog';
 
-type Pages = MainPage | LoginPage | RegistrationPage | ErrorPage;
+type Pages =
+  | MainPage
+  | LoginPage
+  | RegistrationPage
+  | ErrorPage
+  | CatalogComponent;
 
 export default class AppRouter {
   private static currentPage: Pages | undefined;
@@ -22,22 +29,21 @@ export default class AppRouter {
     '/main': new MainPage(),
     '/login': new LoginPage(),
     '/registration': new RegistrationPage(),
+    '/catalog': new CatalogComponent(),
     '/404': new ErrorPage(),
   };
 
   constructor() {
-    window.addEventListener('load', () => AppRouter.route());
+    window.addEventListener('load', () => void AppRouter.route());
 
-    globalThis.addEventListener('hashchange', () => {
-      AppRouter.route();
-    });
+    globalThis.addEventListener('hashchange', () => void AppRouter.route());
   }
 
   public static routeTo(route: APP_ROUTES): void {
     globalThis.location.hash = `/${route}`;
   }
 
-  private static route(): void {
+  private static async route(): Promise<void> {
     const hash = globalThis.location.hash.slice(1);
     const route = AppRouter.isRouteKey(hash)
       ? this.routes[hash]
@@ -60,10 +66,10 @@ export default class AppRouter {
       this.currentPage.destroy();
     }
     this.currentPage = route;
-    this.currentPage.showPage();
+    await this.currentPage.showPage();
   }
 
   private static isRouteKey(hashKey: string): hashKey is RouteKey {
-    return ['/main', '/login', '/registration'].includes(hashKey);
+    return ['/main', '/login', '/registration', '/catalog'].includes(hashKey);
   }
 }

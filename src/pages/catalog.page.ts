@@ -24,4 +24,8 @@ export default class CatalogComponent {
       document.body.append(this.view.getNode());
     }
   }
+
+  public destroy(): void {
+    this.view?.destroy();
+  }
 }
