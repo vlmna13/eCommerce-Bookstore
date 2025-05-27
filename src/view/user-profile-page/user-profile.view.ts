@@ -4,10 +4,12 @@ import BaseComponent from '../../shared/base-component';
 import PersonalInfoView from './personal-info.view';
 import AddressesInfoView from './addresses-info.view';
 import EditInfoBtnComponent from '../../components/user-profile-page/edit-info-btn.component';
+import EditModalContainerView from './edit-profile-modal/edit-modal-container.view';
 
 export default class UserProfileView extends BaseComponent<'main'> {
   public static instance: UserProfileView;
   public editBtn: EditInfoBtnComponent;
+  private editModal: EditModalContainerView;
   private personalInfo: PersonalInfoView;
   private addressesInfo: AddressesInfoView;
 
@@ -21,9 +23,10 @@ export default class UserProfileView extends BaseComponent<'main'> {
       UserProfileView.instance = this;
     }
 
+    this.editModal = new EditModalContainerView();
     this.personalInfo = new PersonalInfoView(this.getNode());
     this.addressesInfo = new AddressesInfoView(this.getNode());
-    this.editBtn = new EditInfoBtnComponent(this.getNode());
+    this.editBtn = new EditInfoBtnComponent(this.getNode(), this.editModal);
   }
 
   public static getInstance(): UserProfileView {
