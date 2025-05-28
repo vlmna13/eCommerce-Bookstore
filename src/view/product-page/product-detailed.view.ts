@@ -28,8 +28,8 @@ export default class ProductDetailedView extends BaseComponent<'div'> {
     this.numberPagesView = new ProductNumberPagesView(productData.numberPages);
     this.descriptionView = new ProductDescriptionView(productData.description);
     this.priceView = new ProductPriceView(
-      productData.price,
-      productData.discountPrice
+      productData.price ?? 0,
+      productData.discountPrice ?? 0
     );
 
     this.render();

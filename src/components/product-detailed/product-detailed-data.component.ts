@@ -7,8 +7,8 @@ export type ProductData = {
   numberPages: string;
   description: string;
   images: string[];
-  price: number;
-  discountPrice: number;
+  price: number | undefined;
+  discountPrice: number | undefined;
 };
 
 type Attribute = {
@@ -37,13 +37,16 @@ export default class DetailedProductDataComponent {
           (attribute) => attribute.name === 'pages'
         )?.value;
         let price = product.masterVariant.prices?.[0]?.value.centAmount;
-        let discountPrice = 0;
+        let discountPrice =
+          product.masterVariant.prices?.[0]?.discounted?.value.centAmount;
         if (price) {
           price = price / 100;
-          discountPrice = price * 0.84;
+        }
+        if (discountPrice) {
+          discountPrice = discountPrice / 100;
         }
         const images = product.masterVariant.images?.map((image) => image.url);
-        return description && images && price
+        return description && images
           ? {
               title,
               author: `Author: ${author}`,
@@ -51,8 +54,8 @@ export default class DetailedProductDataComponent {
               numberPages: `Number of pages: ${numberPages}`,
               description: `Description: ${description}`,
               images,
-              price,
-              discountPrice,
+              price: price || undefined,
+              discountPrice: discountPrice || undefined,
             }
           : undefined;
       }
