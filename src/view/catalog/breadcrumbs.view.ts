@@ -1,19 +1,18 @@
 import BaseComponent from '../../shared/base-component';
-import './style.css';
+
+export type Breadcrumb = {
+  label: string;
+  onClick?: () => void;
+};
 
 export default class BreadcrumbsView extends BaseComponent<'nav'> {
   constructor() {
-    super({
-      tag: 'nav',
-      className: ['breadcrumbs'],
-    });
+    super({ tag: 'nav', className: ['breadcrumbs'] });
   }
 
-  public setCrumbs(crumbs: { label: string; onClick?: () => void }[]): void {
+  public setCrumbs(crumbs: Breadcrumb[]): void {
     const node = this.getNode();
-    while (node.firstChild) {
-      node.firstChild.remove();
-    }
+    while (node.firstChild) node.firstChild.remove();
 
     crumbs.forEach((crumb, index) => {
       const crumbComponent = new BaseComponent<'span'>({
@@ -23,11 +22,7 @@ export default class BreadcrumbsView extends BaseComponent<'nav'> {
       });
 
       if (crumb.onClick) {
-        crumbComponent.getNode().addEventListener('click', () => {
-          console.log('Native click event for crumb:', crumb.label);
-          crumb.onClick?.();
-        });
-        console.log(`Added click handler for crumb: ${crumb.label}`);
+        crumbComponent.getNode().addEventListener('click', crumb.onClick);
       }
 
       node.append(crumbComponent.getNode());
