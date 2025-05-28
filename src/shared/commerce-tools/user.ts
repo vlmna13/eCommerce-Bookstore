@@ -18,6 +18,7 @@ class User {
     postalCode: string;
     country: string;
   }[] = [];
+  public birthday: string | null = null;
 
   private constructor() {}
 
@@ -47,6 +48,7 @@ class User {
       postalCode: string;
       country: string;
     }[];
+    birthday: string;
   }): void {
     this.email = data.email;
     this.firstName = data.firstName;
@@ -60,6 +62,7 @@ class User {
     this.authenticationMode = data.authenticationMode;
     this.stores = data.stores;
     this.addresses = data.addresses;
+    this.birthday = data.birthday;
   }
 
   // метод для очистки данных пользователя (например, при выходе из системы)
@@ -76,6 +79,7 @@ class User {
     this.authenticationMode = null;
     this.stores = [];
     this.addresses = [];
+    this.birthday = null;
   }
   public isAuthenticated(): boolean {
     return this.email !== null;

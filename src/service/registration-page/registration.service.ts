@@ -259,6 +259,7 @@ export default class RegistrationService {
           postalCode: address.postalCode || '',
           country: address.country || '',
         })),
+        birthday: response.body.customer.dateOfBirth || '',
       });
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       UserProfileView.getInstance().updateUserPage(response.body.customer);

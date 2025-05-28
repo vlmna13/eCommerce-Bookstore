@@ -84,7 +84,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
         lastName: response.body.customer.lastName || '',
         id: response.body.customer.id || '',
         isEmailVerified: response.body.customer.isEmailVerified || false,
-        password: '', // Пароль не сохраняем
+        password: password,
         version: response.body.customer.version || 1,
         createdAt: response.body.customer.createdAt || '',
         lastModifiedAt: response.body.customer.lastModifiedAt || '',
@@ -97,6 +97,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
           postalCode: address.postalCode || '',
           country: address.country || '',
         })),
+        birthday: response.body.customer.dateOfBirth || '',
       });
 
       console.log('User login successful!');

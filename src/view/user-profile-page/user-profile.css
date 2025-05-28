@@ -47,7 +47,7 @@
 .edit-modal {
   width: 70%;
   padding: 25px;
-  border-radius: 50px;
+  border-radius: 25px;
   background-color: white;
 }
 
@@ -58,6 +58,16 @@
 
 .info-container.list {
   flex-direction: column;
+}
+
+.edit-btn-modal,
+.save-btn,
+.cancel-btn {
+  max-width: 200px;
+}
+
+.close-modal-btn {
+  margin-top: 20px;
 }
 
 @media screen and (width <= 821px) {
