@@ -11,6 +11,7 @@ import AppRouter from '../../shared/app-router';
 import { loginUser } from '../../shared/commerce-tools/client-methods';
 import User from '../../shared/commerce-tools/user';
 import NavigationView from '../../view/main/header/navigation.view';
+import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export class LoginFormComponent extends BaseComponent<'form'> {
   private emailInput: InputFieldView;
@@ -99,6 +100,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       });
 
       console.log('User login successful!');
+      UserProfileView.getInstance().updateUserPage(response.body.customer);
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {

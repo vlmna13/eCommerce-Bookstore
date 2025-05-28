@@ -16,7 +16,8 @@
 .about-us-btn,
 .catalog-btn,
 .logout-btn,
-.profile-icon {
+.profile-icon,
+.btn {
   cursor: pointer;
 
   padding: 8px 20px;
@@ -90,7 +91,8 @@
 .about-us-btn:hover,
 .catalog-btn:hover,
 .logout-btn:hover,
-.profile-icon:hover {
+.profile-icon:hover,
+.btn:hover {
   background-color: #fff0dd;
 }
 
