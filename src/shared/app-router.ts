@@ -4,7 +4,7 @@ import MainPage from '../pages/main.page';
 import RegistrationPage from '../pages/registration.page';
 import UserProfilePage from '../pages/user-profile.page';
 import User from './commerce-tools/user';
-import type { APP_ROUTES } from './enum';
+import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
 import HeaderView from '../view/main/header/header.view';
 
@@ -104,6 +104,13 @@ export default class AppRouter {
         'Logout from current user to proceed on Login/Registration page'
       );
       return;
+    }
+
+    if (
+      !User.getInstance().isAuthenticated() &&
+      Object.is(route, this.routes['/user'])
+    ) {
+      AppRouter.routeTo(APP_ROUTES.login);
     }
 
     if (this.currentPage) {
