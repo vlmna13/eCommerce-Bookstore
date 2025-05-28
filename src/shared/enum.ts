@@ -13,5 +13,6 @@ export enum APP_ROUTES {
   login = 'login',
   registration = 'registration',
   user = 'user',
+  catalog = 'catalog',
   error = '404',
 }

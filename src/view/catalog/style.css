@@ -1,0 +1,53 @@
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+
+  width: 100%;
+  padding: 10px;
+}
+
+.catalog-title {
+  font-family: Rubik, sans-serif;
+  font-size: 24px;
+  color: #000842;
+  text-transform: uppercase;
+}
+
+.category-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.category {
+  cursor: pointer;
+
+  display: flex;
+
+  font-family: Rubik, sans-serif;
+  font-size: 18px;
+  color: #000842;
+  text-transform: uppercase;
+}
+
+.category:hover {
+  color: #ff971d;
+}
+
+.breadcrumbs,
+.breadcrumb-link {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #bbb;
+}
+
+.breadcrumb-link {
+  cursor: pointer;
+}
+
+.breadcrumb-link:hover {
+  color: #ff971d;
+}
