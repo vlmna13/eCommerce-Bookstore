@@ -58,51 +58,69 @@ export default class ProductView extends BaseComponent<'div'> {
 
   public static createPrice(product: ProductProjection): HTMLElement {
     console.log('Creating price for product:', product);
-    // ищем цену только в masterVariant
     const priceObject = product.masterVariant.prices?.[0];
-    let price = '';
-    let discounted = '';
-    if (priceObject) {
-      const centAmount = priceObject.value.centAmount / 100;
-      price = `${centAmount} ${priceObject.value.currencyCode}`;
-      if (priceObject.discounted) {
-        const discountAmount = priceObject.discounted.value.centAmount / 100;
-        discounted = `${discountAmount} ${priceObject.discounted.value.currencyCode}`;
-      }
-    }
     const priceElement = new BaseComponent<'div'>({
       tag: 'div',
       className: ['product-price'],
     });
 
-    if (!price) {
-      priceElement.getNode().textContent = 'Нет в наличии';
+    if (!priceObject) {
+      priceElement.getNode().textContent = 'Not available';
       return priceElement.getNode();
     }
 
-    if (priceObject && priceObject.discounted) {
-      const oldPrice = new BaseComponent<'span'>({
-        tag: 'span',
-        className: ['old-price'],
-        content: price,
-      });
-      const discountedPrice = new BaseComponent<'span'>({
-        tag: 'span',
-        className: ['discounted-price'],
-        content: discounted,
-      });
+    const price = ProductView.formatPrice(
+      priceObject.value.centAmount,
+      priceObject.value.currencyCode
+    );
+
+    if (priceObject.discounted) {
+      const discounted = ProductView.formatPrice(
+        priceObject.discounted.value.centAmount,
+        priceObject.discounted.value.currencyCode
+      );
       priceElement
         .getNode()
-        .append(oldPrice.getNode(), discountedPrice.getNode());
+        .append(
+          ProductView.createOldPrice(price),
+          ProductView.createDiscountedPrice(discounted)
+        );
     } else {
-      const priceSpan = new BaseComponent<'span'>({
-        tag: 'span',
-        className: ['product-price-value'],
-        content: price,
-      });
-      priceElement.getNode().append(priceSpan.getNode());
+      priceElement.getNode().append(ProductView.createPriceValue(price));
     }
+
     return priceElement.getNode();
+  }
+
+  private static formatPrice(amount: number, currency: string): string {
+    if (currency === 'USD') {
+      return `${(amount / 100).toFixed(2)} $`;
+    }
+    return `${(amount / 100).toFixed(2)} ${currency}`;
+  }
+
+  private static createOldPrice(price: string): HTMLElement {
+    return new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['old-price'],
+      content: price,
+    }).getNode();
+  }
+
+  private static createDiscountedPrice(price: string): HTMLElement {
+    return new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['discounted-price'],
+      content: price,
+    }).getNode();
+  }
+
+  private static createPriceValue(price: string): HTMLElement {
+    return new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['product-price-value'],
+      content: price,
+    }).getNode();
   }
 
   private render(product: ProductProjection): void {

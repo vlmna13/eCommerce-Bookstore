@@ -101,7 +101,7 @@
 .product-image {
   width: 120px;
   height: 180px;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 
   object-fit: cover;
 
@@ -110,7 +110,8 @@
 
 .product-author {
   margin-bottom: 6px;
-  font-size: 0.95rem;
+  font-family: Rubik, sans-serif;
+  font-size: 0.85rem;
   color: #888;
 }
 
@@ -127,7 +128,8 @@
   min-height: 40px;
   margin-bottom: 8px;
 
-  font-size: 0.95rem;
+  font-family: Rubik, sans-serif;
+  font-size: 0.75rem;
   color: #444;
   text-overflow: ellipsis;
 }
@@ -139,20 +141,38 @@
   font-weight: bold;
 }
 
+.product-price-value {
+  margin-right: 8px;
+  font-family: Rubik, sans-serif;
+  color: black;
+}
+
+.product-title {
+  margin-bottom: 8px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.1rem;
+  color: #000842;
+  text-align: center;
+}
+
 .old-price {
   margin-right: 8px;
-  color: #c00;
+  font-family: Rubik, sans-serif;
+  color: black;
   text-decoration: line-through;
 }
 
 .discounted-price {
-  color: #2a8f2a;
+  font-family: Rubik, sans-serif;
+  color: #ff971d;
 }
 
 .products-suggestion-message {
   width: 100%;
   margin-bottom: 16px;
 
+  font-family: Rubik, sans-serif;
   font-size: 1.1rem;
   color: #555;
   text-align: center;
