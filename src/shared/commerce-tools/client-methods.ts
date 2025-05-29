@@ -4,6 +4,7 @@ import {
   type Category,
   type ClientResponse,
   type CustomerSignInResult,
+  type ProductProjection,
   createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
 
@@ -115,4 +116,41 @@ export const getAllCategories = async (): Promise<Category[]> => {
 
   const response = await apiRoot.categories().get().execute();
   return response.body.results;
+};
+
+export const getProductsByCategory = async (
+  categoryId: string
+): Promise<ProductProjection[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot
+    .productProjections()
+    .get({
+      queryArgs: {
+        where: `categories(id="${categoryId}")`,
+      },
+    })
+    .execute();
+
+  return response.body.results;
+};
+
+export const getRandomProducts = async (
+  count = 4
+): Promise<ProductProjection[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot.productProjections().get({}).execute();
+
+  const products = response.body.results;
+  const shuffled = products.sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
 };
