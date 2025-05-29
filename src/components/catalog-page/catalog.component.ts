@@ -3,6 +3,7 @@ import CategoryService from '../../service/catalog-page/category.service';
 import CatalogUrlService from '../../service/catalog-page/catalog-url.service';
 import { buildCategoryBreadcrumbs } from '../../service/catalog-page/breadcrumbs.service';
 import type { Category } from '@commercetools/platform-sdk';
+import ProductsService from '../../service/catalog-page/products.service';
 
 export default class CatalogComponent {
   private view: CatalogView;
@@ -11,8 +12,9 @@ export default class CatalogComponent {
   private crumbs: { label: string; category?: Category }[] = [];
 
   constructor() {
-    this.view = new CatalogView(this.onCategoryClick);
-    CatalogUrlService.addHashChangeListener(() => this.syncFromHash());
+    this.view = new CatalogView((category) => {
+      void this.onCategoryClick(category);
+    });
     void this.initCategories();
   }
 
@@ -23,40 +25,30 @@ export default class CatalogComponent {
   private async initCategories(): Promise<void> {
     this.allCategories = await CategoryService.getAll();
     this.rootCategories = CategoryService.getRootCategories(this.allCategories);
-    this.syncFromHash();
+    await this.syncFromHash();
   }
 
-  private syncFromHash(): void {
+  private async syncFromHash(): Promise<void> {
     const slugs = CatalogUrlService.parseCatalogUrl(
       CatalogUrlService.getHash()
     );
-    this.crumbs = [];
-    let parent: Category | undefined;
-    let currentCategories = this.rootCategories;
-    for (const slug of slugs) {
-      const found = this.allCategories.find(
-        (cat) =>
-          cat.slug &&
-          cat.slug['en-US'] === slug &&
-          (parent
-            ? cat.parent && cat.parent.id === parent.id
-            : cat.parent === undefined)
+    const { parent, currentCategories, crumbs } =
+      CategoryService.getParentAndCategories(
+        this.allCategories,
+        this.rootCategories,
+        slugs
       );
-      if (found) {
-        this.crumbs.push({ label: found.name['en-US'], category: found });
-        parent = found;
-        currentCategories = CategoryService.getSubcategories(
-          this.allCategories,
-          found.id
-        );
-      }
-    }
-    if (this.crumbs.length > 0) {
-      this.crumbs.unshift({ label: 'books' });
-    }
+
+    this.crumbs = crumbs;
     this.view.setCategories(currentCategories);
     this.view.setTitle(parent ? parent.name['en-US'] : 'books');
     this.updateBreadcrumbs();
+
+    const { products, message } = await ProductsService.getProductsForView(
+      parent,
+      currentCategories
+    );
+    this.view.productsView.setProducts(products, message);
   }
 
   private onCategoryClick = (category: Category): void => {
