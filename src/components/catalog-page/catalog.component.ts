@@ -23,9 +23,15 @@ export default class CatalogComponent {
   }
 
   private async initCategories(): Promise<void> {
-    this.allCategories = await CategoryService.getAll();
-    this.rootCategories = CategoryService.getRootCategories(this.allCategories);
-    await this.syncFromHash();
+    try {
+      this.allCategories = await CategoryService.getAll();
+      this.rootCategories = CategoryService.getRootCategories(
+        this.allCategories
+      );
+      await this.syncFromHash();
+    } catch {
+      this.view.showError('Something went wrong. Please, try again later.');
+    }
   }
 
   private async syncFromHash(): Promise<void> {
@@ -43,12 +49,15 @@ export default class CatalogComponent {
     this.view.setCategories(currentCategories);
     this.view.setTitle(parent ? parent.name['en-US'] : 'books');
     this.updateBreadcrumbs();
-
-    const { products, message } = await ProductsService.getProductsForView(
-      parent,
-      currentCategories
-    );
-    this.view.productsView.setProducts(products, message);
+    try {
+      const { products, message } = await ProductsService.getProductsForView(
+        parent,
+        currentCategories
+      );
+      this.view.productsView.setProducts(products, message);
+    } catch {
+      this.view.productsView.showError('Error loading items. Try again later.');
+    }
   }
 
   private onCategoryClick = (category: Category): void => {

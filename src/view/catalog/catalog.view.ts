@@ -39,4 +39,11 @@ export default class CatalogView extends BaseComponent<'main'> {
   public setBreadcrumbs(crumbs: Breadcrumb[]): void {
     this.breadcrumbsView.setCrumbs(crumbs);
   }
+
+  public showError(message: string): void {
+    this.titleView.setTitle('');
+    this.categoriesView.setCategories([]);
+    this.breadcrumbsView.setCrumbs([]);
+    this.productsView.showError(message);
+  }
 }

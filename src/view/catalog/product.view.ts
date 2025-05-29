@@ -57,7 +57,6 @@ export default class ProductView extends BaseComponent<'div'> {
   }
 
   public static createPrice(product: ProductProjection): HTMLElement {
-    console.log('Creating price for product:', product);
     const priceObject = product.masterVariant.prices?.[0];
     const priceElement = new BaseComponent<'div'>({
       tag: 'div',

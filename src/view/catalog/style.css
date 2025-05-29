@@ -163,6 +163,13 @@
   text-decoration: line-through;
 }
 
+.products-error-message {
+  margin: 16px 0;
+  font-size: 1.1rem;
+  color: #c00;
+  text-align: center;
+}
+
 .discounted-price {
   font-family: Rubik, sans-serif;
   color: #ff971d;

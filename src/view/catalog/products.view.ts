@@ -43,4 +43,12 @@ export default class ProductsView extends BaseComponent<'div'> {
     messageElement.textContent = message;
     this.getNode().append(messageElement);
   }
+
+  public showError(message: string): void {
+    this.clearProducts();
+    const errorElement = document.createElement('div');
+    errorElement.className = 'products-error-message';
+    errorElement.textContent = message;
+    this.getNode().append(errorElement);
+  }
 }
