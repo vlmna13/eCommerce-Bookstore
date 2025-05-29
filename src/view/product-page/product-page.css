@@ -114,3 +114,19 @@
     font-size: 1.5em;
   }
 }
+
+.modal-close-button {
+  cursor: pointer;
+
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  right: 10px;
+}
+
+.modal-close-button path {
+  stroke: #181c29;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
