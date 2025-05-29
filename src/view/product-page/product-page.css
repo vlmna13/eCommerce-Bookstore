@@ -24,10 +24,22 @@
 }
 
 .product-image {
+  cursor: pointer;
+
   width: 70%;
   max-width: 400px;
   height: auto;
+
   object-fit: contain;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 26px rgb(0 0 0 / 40%);
 }
 
 .product-price {
