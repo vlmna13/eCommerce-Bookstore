@@ -66,6 +66,14 @@
   max-width: 200px;
 }
 
+.save-btn.btn:hover {
+  background-color: rgb(127 255 212 / 30%);
+}
+
+.cancel-btn.btn:hover {
+  background-color: rgb(165 42 42 / 30%);
+}
+
 .close-modal-btn {
   margin-top: 20px;
 }

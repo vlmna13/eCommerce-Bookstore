@@ -6,6 +6,7 @@ import {
   type CustomerSignInResult,
   createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
+import { TokenStoreManage } from './token-store';
 
 export const registerUser = async (userData: {
   email: string;
@@ -44,11 +45,15 @@ export const registerUser = async (userData: {
     const response = await apiRoot.me().signup().post({ body }).execute();
 
     console.log('User registered successfully:', response.body);
-    commerceToolsClient.createAuthorizedClient(
-      userData.email,
-      userData.password
-    );
-    return response;
+
+    TokenStoreManage.getInstance().set({ token: '', expirationTime: 0 });
+
+    const loginResponse = await loginUser({
+      email: userData.email,
+      password: userData.password,
+    });
+
+    return loginResponse;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
       const emailExistsError = error.body.errors.find(

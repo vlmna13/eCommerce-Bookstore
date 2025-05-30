@@ -33,6 +33,14 @@ export default class UserProfileView extends BaseComponent<'main'> {
     return UserProfileView.instance;
   }
 
+  public static getPersonalInfoView(): PersonalInfoView {
+    return this.getInstance().personalInfo;
+  }
+
+  public static getAddressesInfoView(): AddressesInfoView {
+    return this.getInstance().addressesInfo;
+  }
+
   public updateUserPage(customerData: Customer): void {
     this.personalInfo.updateFirstName(customerData.firstName || 'not set');
     this.personalInfo.updateLastName(customerData.lastName || 'not set');

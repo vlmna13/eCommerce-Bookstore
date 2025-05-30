@@ -2,7 +2,7 @@ import BaseComponent from '../../../shared/base-component';
 import User from '../../../shared/commerce-tools/user';
 import { InputFieldView } from '../../../shared/input-field.view';
 
-export type INFO_TYPES = 'firstName' | 'lastName' | 'birthday';
+export type INFO_TYPES = 'firstName' | 'lastName' | 'birthday' | 'email';
 
 export default class EditFieldView extends InputFieldView {
   public editBtn: BaseComponent<'button'>;
@@ -52,9 +52,32 @@ export default class EditFieldView extends InputFieldView {
         this.getInputNode().value = User.getInstance().birthday || '';
         break;
       }
+      case 'email': {
+        this.getInputNode().value = User.getInstance().email || '';
+        break;
+      }
       default: {
         console.log('Unexpected INFO_TYPE');
       }
     }
+  }
+
+  public toggleField(): void {
+    this.toggleEditBtn();
+    this.toggleSaveAndCancelBtns();
+    this.toggleInputActivation();
+  }
+
+  public toggleEditBtn(): void {
+    this.editBtn.getNode().classList.toggle('hidden');
+  }
+
+  public toggleSaveAndCancelBtns(): void {
+    this.saveBtn.getNode().classList.toggle('hidden');
+    this.cancelBtn.getNode().classList.toggle('hidden');
+  }
+
+  public toggleInputActivation(): void {
+    this.getInputNode().disabled = !this.getInputNode().disabled;
   }
 }
