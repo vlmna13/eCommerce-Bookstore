@@ -45,7 +45,11 @@ export default class CatalogView extends BaseComponent<'main'> {
     this.filtersFormView.renderAuthorsAndDiscount(
       parameters.authors,
       parameters.onAuthorChange,
-      parameters.onDiscountChange
+      parameters.onDiscountChange,
+      parameters.titleSortDirection,
+      parameters.onTitleSortChange,
+      parameters.priceSortDirection,
+      parameters.onPriceSortChange
     );
     this.filtersFormView.show();
   }
