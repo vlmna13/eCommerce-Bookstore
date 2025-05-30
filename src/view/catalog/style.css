@@ -188,14 +188,13 @@
 .author-filter {
   max-width: 320px;
   margin-bottom: 16px;
-  padding: 16px;
-  border: 2px solid orange;
-  border-radius: 8px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #ddd;
 
   font-family: Rubik, sans-serif;
 }
 
-.author-filter-title {
+.filter-title {
   margin-top: 0;
   margin-bottom: 12px;
 
@@ -215,7 +214,34 @@
   margin-right: 8px;
 }
 
-.author-filter-text {
+.author-filter-text,
+.discount-filter-text {
   font-family: Rubik, sans-serif;
   font-size: 0.8em;
+}
+
+.filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  max-width: 340px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 2px solid orange;
+  border-radius: 8px;
+}
+
+.discount-filter {
+  margin-bottom: 12px;
+}
+
+.discount-filter-label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.discount-filter-checkbox {
+  margin-right: 8px;
 }
