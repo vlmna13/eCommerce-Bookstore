@@ -11,6 +11,7 @@
   align-items: center;
 
   width: 100%;
+  max-width: 1440px;
   padding: 10px;
 }
 
@@ -221,15 +222,21 @@
 }
 
 .filters-form {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 12px;
 
+  min-width: 240px;
   max-width: 340px;
+  height: 100%;
   margin-bottom: 16px;
   padding: 16px;
   border: 2px solid orange;
   border-radius: 8px;
+}
+
+.filters-form.visible {
+  display: flex;
 }
 
 .discount-filter {
@@ -244,4 +251,13 @@
 
 .discount-filter-checkbox {
   margin-right: 8px;
+}
+
+.catalog-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  width: 100%;
 }
