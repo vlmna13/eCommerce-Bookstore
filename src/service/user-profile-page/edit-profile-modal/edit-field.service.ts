@@ -8,6 +8,7 @@ import {
 } from '@commercetools/platform-sdk';
 import { TokenStoreManage } from '../../../shared/commerce-tools/token-store';
 import UserProfileView from '../../../view/user-profile-page/user-profile.view';
+import ActionResponseMessageView from '../../../shared/action-response-modal/view/action-response-message.view';
 
 export type ACTIONS =
   | 'setFirstName'
@@ -19,6 +20,12 @@ type SET_NAME = Exclude<ACTIONS, 'changeEmail' | 'setDateOfBirth'>;
 export enum UPDATE_PROPERTY {
   setFirstName = 'firstName',
   setLastName = 'lastName',
+}
+
+enum UPDATE_MESSAGE {
+  name = 'Name was successfully updated!',
+  email = 'Email was successfully updated!',
+  birthday = 'Date of birth was successfully updated!',
 }
 
 export default class EditFieldService {
@@ -46,7 +53,7 @@ export default class EditFieldService {
             User.getInstance()[UPDATE_PROPERTY[action]] =
               result.body[UPDATE_PROPERTY[action]] || null;
             editField.toggleField();
-            // show success modal/message
+            new ActionResponseMessageView(UPDATE_MESSAGE.name).showPositive();
             if (action === 'setFirstName') {
               UserProfileView.getPersonalInfoView().updateFirstName(
                 User.getInstance().firstName || ''
@@ -62,7 +69,7 @@ export default class EditFieldService {
       } else if (action === 'changeEmail') {
         this.changeEmail()
           .then((result) => {
-            // show success modal/message
+            new ActionResponseMessageView(UPDATE_MESSAGE.email).showPositive();
             User.getInstance().version = result.body.version;
             User.getInstance().email = this.inputNode.value;
             editField.toggleField();
@@ -71,7 +78,9 @@ export default class EditFieldService {
       } else {
         this.changeDateOfBirth()
           .then((result) => {
-            // show success modal/message
+            new ActionResponseMessageView(
+              UPDATE_MESSAGE.birthday
+            ).showPositive();
             User.getInstance().version = result.body.version;
             User.getInstance().birthday = this.inputNode.value;
             UserProfileView.getPersonalInfoView().updateBirthDate(

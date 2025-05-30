@@ -1,0 +1,16 @@
+.response-message {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  margin: 25px;
+  padding: 20px;
+  border-radius: 20px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.2rem;
+}
+
+.positive {
+  background-color: rgb(172 255 47 / 40%);
+}
