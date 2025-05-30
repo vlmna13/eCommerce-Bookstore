@@ -4,10 +4,10 @@ import CatalogUrlService from '../../service/catalog-page/catalog-url.service';
 import { buildCategoryBreadcrumbs } from '../../service/catalog-page/breadcrumbs.service';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
 import ProductsService from '../../service/catalog-page/products.service';
-import AuthorFilterView from '../../view/catalog/author-filter.view';
 import AuthorFilterService from '../../service/catalog-page/author-filter.service';
 import CatalogFilterService from '../../service/catalog-page/catalog-filter.service';
 import CatalogFiltersManager from './filter.component';
+import FiltersFormView from '../../view/catalog/filters-form.view';
 
 export default class CatalogComponent {
   private view: CatalogView;
@@ -51,7 +51,6 @@ export default class CatalogComponent {
         slugs
       );
 
-    // обновляем выбранную категорию в состоянии фильтров
     this.filtersManager.filterState.categoryId = parent?.id;
 
     this.crumbs = crumbs;
@@ -60,14 +59,14 @@ export default class CatalogComponent {
     this.updateBreadcrumbs();
 
     let products: ProductProjection[] = [];
-    let message: string | undefined = '';
+    let message: string = '';
     try {
       const result = await ProductsService.getProductsForView(
         parent,
         currentCategories
       );
       products = result.products;
-      message = result.message;
+      message = result.message ?? '';
       this.view.productsView.setProducts(products, message);
     } catch {
       this.view.productsView.showError('Error loading items. Try again later.');
@@ -78,26 +77,27 @@ export default class CatalogComponent {
     if (parent && currentCategories.length === 0) {
       const authors = AuthorFilterService.getAuthorsFromProducts(products);
 
-      // удаляем старый фильтр, если он есть
-      if (this.filtersManager.authorFilterView) {
-        this.filtersManager.authorFilterView.getNode().remove();
-        this.filtersManager.authorFilterView = undefined;
+      // удаляем старую форму фильтров, если она есть
+      if (this.filtersManager.filtersFormView) {
+        this.filtersManager.filtersFormView.getNode().remove();
+        this.filtersManager.filtersFormView = undefined;
       }
 
       if (authors.length > 0) {
-        this.filtersManager.authorFilterView = new AuthorFilterView(
+        this.filtersManager.filtersFormView = new FiltersFormView({
           authors,
-          this.onAuthorFilterChange
-        );
+          onAuthorChange: this.onAuthorFilterChange,
+          onDiscountChange: this.onDiscountFilterChange,
+        });
         this.view.productsView
           .getNode()
-          .before(this.filtersManager.authorFilterView.getNode());
+          .before(this.filtersManager.filtersFormView.getNode());
       }
     } else {
-      // если не последняя категория — убираем фильтр
-      if (this.filtersManager.authorFilterView) {
-        this.filtersManager.authorFilterView.getNode().remove();
-        this.filtersManager.authorFilterView = undefined;
+      // если не последняя категория — убираем фильтры
+      if (this.filtersManager.filtersFormView) {
+        this.filtersManager.filtersFormView.getNode().remove();
+        this.filtersManager.filtersFormView = undefined;
       }
     }
   }
@@ -130,6 +130,11 @@ export default class CatalogComponent {
 
   private onAuthorFilterChange = (selectedAuthors: string[]): void => {
     this.filtersManager.filterState.authors = selectedAuthors;
+    void this.updateProducts();
+  };
+
+  private onDiscountFilterChange = (checked: boolean): void => {
+    this.filtersManager.filterState.onlyDiscounted = checked;
     void this.updateProducts();
   };
 
