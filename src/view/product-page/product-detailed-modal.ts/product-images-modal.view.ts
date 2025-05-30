@@ -9,10 +9,15 @@ export default class ProductModalView extends BaseComponent<'div'> {
   private prevButton: BaseComponent<'div'>;
   private nextButton: BaseComponent<'div'>;
   private closeButton: ProductBtnModalView;
+  private overlay: BaseComponent<'div'>;
   constructor(currentImage: string, images: string[]) {
     super({
       tag: 'div',
-      className: ['swiper'],
+      className: ['swiper', 'modal'],
+    });
+    this.overlay = new BaseComponent<'div'>({
+      tag: 'div',
+      className: ['modal-overlay'],
     });
 
     this.swiperWrapper = new BaseComponent<'div'>({
@@ -23,7 +28,10 @@ export default class ProductModalView extends BaseComponent<'div'> {
 
     this.closeButton = new ProductBtnModalView();
     this.getNode().append(this.closeButton.getNode());
-
+    this.closeButton.getNode().addEventListener('click', () => {
+      console.log('close modal');
+      this.closeModal();
+    });
     images.forEach((imageSource) => {
       const slide = new BaseComponent<'div'>({
         tag: 'div',
@@ -33,7 +41,7 @@ export default class ProductModalView extends BaseComponent<'div'> {
 
       const image = new BaseComponent<'img'>({
         tag: 'img',
-        className: ['product-image'],
+        className: ['product-image', 'modal-image'],
         parentNode: slide.getNode(),
       });
       image.getNode().src = imageSource;
@@ -52,6 +60,18 @@ export default class ProductModalView extends BaseComponent<'div'> {
     });
     const initialSlideIndex = images.indexOf(currentImage);
     this.initializeSwiper(initialSlideIndex);
+  }
+
+  public showModal(): void {
+    document.body.append(this.overlay.getNode());
+    document.body.append(this.getNode());
+    document.body.classList.add('no-scroll');
+  }
+
+  public closeModal(): void {
+    this.overlay.destroy();
+    this.destroy();
+    document.body.classList.remove('no-scroll');
   }
 
   private initializeSwiper(initialSlideIndex: number): void {

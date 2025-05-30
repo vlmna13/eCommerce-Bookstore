@@ -6,7 +6,7 @@ export class ProductImageView extends BaseComponent<'div'> {
   private swiperWrapper: BaseComponent<'div'>;
   private prevButton: BaseComponent<'div'>;
   private nextButton: BaseComponent<'div'>;
-  constructor(images: string[]) {
+  constructor(images: string[], onImageClick: (imageSource: string) => void) {
     super({
       tag: 'div',
       className: ['swiper'],
@@ -29,6 +29,12 @@ export class ProductImageView extends BaseComponent<'div'> {
         tag: 'img',
         className: ['product-image'],
         parentNode: slide.getNode(),
+        event: {
+          type: 'click',
+          callback: (): void => {
+            onImageClick(imageSource);
+          },
+        },
       });
       image.getNode().src = imageSource;
     });
