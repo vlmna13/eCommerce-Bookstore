@@ -2,7 +2,7 @@ import BaseComponent from '../../shared/base-component';
 import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 
 export type AuthorFilterChangeHandler = (selectedAuthors: string[]) => void;
-export type Author = { name: string; id?: string };
+export type Author = string;
 import './style.css';
 
 export default class AuthorFilterView extends BaseComponent<'div'> {
@@ -19,12 +19,31 @@ export default class AuthorFilterView extends BaseComponent<'div'> {
     this.getNode().append(title.getNode());
 
     authors.forEach((author) => {
-      const checkbox = new ToggleCheckboxComponent(
-        this.getNode(),
-        author.name,
-        () => this.emitChange(onChange)
+      const checkbox = new ToggleCheckboxComponent(this.getNode(), author, () =>
+        this.emitChange(onChange)
       );
-      this.checkboxes.set(author.name, checkbox);
+      this.checkboxes.set(author, checkbox);
+      this.getNode().append(checkbox.getNode());
+    });
+  }
+
+  public updateAuthors(
+    authors: Author[],
+    onChange: AuthorFilterChangeHandler
+  ): void {
+    // Уничтожить старые чекбоксы
+    this.checkboxes.forEach((checkbox) => checkbox.destroy());
+    this.checkboxes.clear();
+    // Удалить старые DOM-элементы (кроме заголовка)
+    while (this.getNode().children.length > 1) {
+      this.getNode().lastChild?.remove();
+    }
+    // Создать новые чекбоксы
+    authors.forEach((author) => {
+      const checkbox = new ToggleCheckboxComponent(this.getNode(), author, () =>
+        this.emitChange(onChange)
+      );
+      this.checkboxes.set(author, checkbox);
       this.getNode().append(checkbox.getNode());
     });
   }

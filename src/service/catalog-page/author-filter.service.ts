@@ -1,9 +1,10 @@
 import type { ProductProjection } from '@commercetools/platform-sdk';
+import type { Author } from '../../view/catalog/author-filter.view';
 
 export default class AuthorFilterService {
   public static getAuthorsFromProducts(
     products: ProductProjection[]
-  ): { name: string }[] {
+  ): Author[] {
     const authorsSet = new Set<string>();
     for (const product of products) {
       const variant = product.masterVariant;
@@ -22,6 +23,6 @@ export default class AuthorFilterService {
         }
       }
     }
-    return [...authorsSet].map((name) => ({ name }));
+    return [...authorsSet];
   }
 }

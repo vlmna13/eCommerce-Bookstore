@@ -5,9 +5,12 @@ export type DiscountFilterChangeHandler = (checked: boolean) => void;
 
 export default class DiscountFilterView extends BaseComponent<'div'> {
   private checkbox: ToggleCheckboxComponent;
+  private onChange: DiscountFilterChangeHandler;
 
   constructor(onChange: DiscountFilterChangeHandler) {
     super({ tag: 'div', className: ['discount-filter'] });
+    this.onChange = onChange;
+
     const title = new BaseComponent({
       tag: 'h3',
       className: ['filter-title'],
@@ -18,7 +21,7 @@ export default class DiscountFilterView extends BaseComponent<'div'> {
     this.checkbox = new ToggleCheckboxComponent(
       this.getNode(),
       'Only with discount',
-      () => onChange(this.checkbox.isChecked())
+      () => this.onChange(this.checkbox.isChecked())
     );
     this.getNode().append(this.checkbox.getNode());
   }
@@ -29,5 +32,9 @@ export default class DiscountFilterView extends BaseComponent<'div'> {
 
   public isChecked(): boolean {
     return this.checkbox.isChecked();
+  }
+
+  public updateHandler(onChange: DiscountFilterChangeHandler): void {
+    this.onChange = onChange;
   }
 }
