@@ -6,6 +6,8 @@ export type CatalogFilterState = {
   categoryId?: string;
   authors?: string[];
   onlyDiscounted?: boolean;
+  titleSortDirection?: 'asc' | 'desc' | null;
+  priceSortDirection?: 'asc' | 'desc' | null;
 };
 
 export default class CatalogFilterService {
@@ -13,6 +15,7 @@ export default class CatalogFilterService {
     filter: CatalogFilterState
   ): Promise<ProductProjection[]> {
     const filters: string[] = [];
+    const sort: string[] = [];
 
     if (filter.categoryId) {
       filters.push(`categories(id="${filter.categoryId}")`);
@@ -27,6 +30,10 @@ export default class CatalogFilterService {
       filters.push(`masterVariant(prices(discounted is defined))`);
     }
 
+    if (filter.titleSortDirection) {
+      sort.push(`name.en-US ${filter.titleSortDirection}`);
+    }
+
     const commerceToolsClient = CommerceToolsClient.getInstance();
     const client = commerceToolsClient.getClient();
 
@@ -36,11 +43,24 @@ export default class CatalogFilterService {
       .get({
         queryArgs: {
           where: filters,
+          sort: sort,
           limit: 100,
         },
       })
       .execute();
 
-    return response.body.results ?? [];
+    let products = response.body.results;
+
+    if (filter.priceSortDirection) {
+      products = [...products].sort((a, b) => {
+        const priceA = a.masterVariant.prices?.[0]?.value.centAmount ?? 0;
+        const priceB = b.masterVariant.prices?.[0]?.value.centAmount ?? 0;
+        return filter.priceSortDirection === 'asc'
+          ? priceA - priceB
+          : priceB - priceA;
+      });
+    }
+
+    return products;
   }
 }

@@ -4,45 +4,24 @@ import type { Author } from './author-filter.view';
 import type { AuthorFilterChangeHandler } from './author-filter.view';
 import DiscountFilterView from './discount-filter.view';
 import type { DiscountFilterChangeHandler } from './discount-filter.view';
-
-// export type FiltersFormViewParameters = {
-//   authors: Author[];
-//   onAuthorChange: AuthorFilterChangeHandler;
-//   onDiscountChange: DiscountFilterChangeHandler;
-// };
-
-// export default class FiltersFormView extends BaseComponent<'form'> {
-//   public authorFilterView: AuthorFilterView;
-//   public discountFilterView: DiscountFilterView;
-
-//   constructor(parameters: FiltersFormViewParameters) {
-//     super({ tag: 'form', className: ['filters-form'] });
-
-//     this.authorFilterView = new AuthorFilterView(parameters.authors, parameters.onAuthorChange);
-//     this.discountFilterView = new DiscountFilterView(parameters.onDiscountChange);
-
-//     this.getNode().append(this.authorFilterView.getNode());
-//     this.getNode().append(this.discountFilterView.getNode());
-//   }
-//   public update(
-//   authors: Author[],
-//   onAuthorChange: AuthorFilterChangeHandler,
-//   onDiscountChange: DiscountFilterChangeHandler
-// ): void {
-//   this.authorFilterView.updateAuthors(authors, onAuthorChange);
-//   this.discountFilterView.updateHandler(onDiscountChange);
-// }
-// }
+import SortToggleView from './sort.toggle.view';
+import type { SortChangeHandler } from './sort.toggle.view';
 
 export type FiltersFormViewParameters = {
   authors: Author[];
   onAuthorChange: AuthorFilterChangeHandler;
   onDiscountChange: DiscountFilterChangeHandler;
+  titleSortDirection: 'asc' | 'desc' | null;
+  onTitleSortChange: (direction: 'asc' | 'desc' | null) => void;
+  priceSortDirection: 'asc' | 'desc' | null;
+  onPriceSortChange: (direction: 'asc' | 'desc' | null) => void;
 };
 
 export default class FiltersFormView extends BaseComponent<'form'> {
   public authorFilterView?: AuthorFilterView;
   public discountFilterView?: DiscountFilterView;
+  public titleSortView?: SortToggleView;
+  public priceSortView?: SortToggleView;
 
   constructor() {
     super({ tag: 'form', className: ['filters-form'] });
@@ -51,7 +30,11 @@ export default class FiltersFormView extends BaseComponent<'form'> {
   public renderAuthorsAndDiscount(
     authors: Author[],
     onAuthorChange: AuthorFilterChangeHandler,
-    onDiscountChange: DiscountFilterChangeHandler
+    onDiscountChange: DiscountFilterChangeHandler,
+    titleSortDirection: 'asc' | 'desc' | null,
+    onTitleSortChange: SortChangeHandler,
+    priceSortDirection: 'asc' | 'desc' | null,
+    onPriceSortChange: SortChangeHandler
   ): void {
     if (this.authorFilterView) {
       this.authorFilterView.updateAuthors(authors, onAuthorChange);
@@ -66,6 +49,18 @@ export default class FiltersFormView extends BaseComponent<'form'> {
       this.discountFilterView = new DiscountFilterView(onDiscountChange);
       this.getNode().append(this.discountFilterView.getNode());
     }
+
+    if (!this.titleSortView) {
+      this.titleSortView = new SortToggleView(' title', onTitleSortChange);
+      this.getNode().append(this.titleSortView.getNode());
+    }
+    this.titleSortView.setValue(titleSortDirection);
+
+    if (!this.priceSortView) {
+      this.priceSortView = new SortToggleView(' price', onPriceSortChange);
+      this.getNode().append(this.priceSortView.getNode());
+    }
+    this.priceSortView.setValue(priceSortDirection);
   }
 
   public clear(): void {
