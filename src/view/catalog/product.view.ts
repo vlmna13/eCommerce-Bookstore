@@ -122,6 +122,10 @@ export default class ProductView extends BaseComponent<'div'> {
     }).getNode();
   }
 
+  public getProductId(): string {
+    return this.productId;
+  }
+
   private render(product: ProductProjection): void {
     this.getNode().append(
       ProductView.createImage(product),

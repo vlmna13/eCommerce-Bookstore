@@ -184,3 +184,38 @@
   color: #555;
   text-align: center;
 }
+
+.author-filter {
+  max-width: 320px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 2px solid orange;
+  border-radius: 8px;
+
+  font-family: Rubik, sans-serif;
+}
+
+.author-filter-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.1em;
+  color: #d35400;
+}
+
+.author-filter-label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.author-filter-checkbox {
+  margin-right: 8px;
+}
+
+.author-filter-text {
+  font-family: Rubik, sans-serif;
+  font-size: 0.8em;
+}
