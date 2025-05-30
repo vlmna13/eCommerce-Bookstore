@@ -2,7 +2,6 @@ import ProductModalView from '../../view/product-page/product-detailed-modal.ts/
 
 export default class ProductImageService {
   public static handleImageClick(imageSource: string, images: string[]): void {
-    console.log('show modal', imageSource);
     const modal = new ProductModalView(imageSource, images);
     modal.showModal();
   }

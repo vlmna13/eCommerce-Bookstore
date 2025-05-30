@@ -7,7 +7,6 @@ import ProductImageService from './product-image.service';
 export default class ProductDetailedService extends BaseComponent<'main'> {
   private detailedView: ProductDetailedView | undefined;
   private imageView: ProductImageView | undefined;
-  private imageService: ProductImageService | undefined;
 
   constructor() {
     super({
@@ -18,7 +17,6 @@ export default class ProductDetailedService extends BaseComponent<'main'> {
     this.initialize().catch((error) => {
       console.error('Error during initialization:', error);
     });
-    this.imageService = new ProductImageService();
     this.render();
   }
 
