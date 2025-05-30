@@ -8,21 +8,20 @@ export class ProductPriceView extends BaseComponent<'div'> {
     });
 
     const priceElement = new BaseComponent<'span'>({
+      parentNode: this.getNode(),
       tag: 'span',
       className: ['price'],
       content: `$${price.toFixed(2)}`,
     });
 
-    this.getNode().append(priceElement.getNode());
-
     if (discountPrice) {
-      const discountElement = new BaseComponent<'span'>({
+      new BaseComponent<'span'>({
+        parentNode: this.getNode(),
         tag: 'span',
         className: ['discount-price'],
         content: `$${discountPrice.toFixed(2)}`,
       });
       priceElement.getNode().classList.add('original-price');
-      this.getNode().append(discountElement.getNode());
     }
   }
 }
