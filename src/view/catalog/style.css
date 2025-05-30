@@ -189,11 +189,10 @@
 .author-filter,
 .discount-filter,
 .sort-view {
-  max-width: 320px;
+  /* max-width: 320px; */
   margin-bottom: 16px;
   padding-bottom: 16px;
   border-bottom: 2px solid #ddd;
-
   font-family: Rubik, sans-serif;
 }
 
@@ -282,4 +281,61 @@
   font-family: Rubik, sans-serif;
   font-size: 0.9em;
   color: #888;
+}
+
+@media (width <= 550px) {
+  .filters-form,
+  .sort-view,
+  .author-filter,
+  .discount-filter {
+    padding: 8px;
+    font-size: 0.95em;
+  }
+
+  .product-title {
+    font-size: 1em;
+  }
+
+  .product-description {
+    font-size: 0.7em;
+  }
+
+  .sort-title-btn {
+    padding: 0 10px;
+    font-size: 1.5em;
+  }
+
+  .catalog-content {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .filters-form {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+    border-width: 1px;
+  }
+
+  .sort-view {
+    max-width: 100%;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .products-wrapper {
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+    padding: 0 4vw;
+  }
+
+  .product-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
 }
