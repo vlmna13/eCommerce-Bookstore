@@ -1,17 +1,11 @@
 import BaseComponent from '../../shared/base-component';
-import './style.css';
 
-export default class TitleComponentView extends BaseComponent<'h2'> {
-  private title: string = '';
+export default class TitleView extends BaseComponent<'h2'> {
   constructor() {
-    super({
-      tag: 'h2',
-      className: ['catalog-title'],
-    });
+    super({ tag: 'h2', className: ['catalog-title'] });
   }
 
   public setTitle(title: string): void {
-    this.title = title;
-    this.getNode().textContent = this.title;
+    this.getNode().textContent = title;
   }
 }
