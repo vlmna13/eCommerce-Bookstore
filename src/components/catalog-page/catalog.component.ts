@@ -4,7 +4,7 @@ import FiltersController from './filters.component';
 import CatalogUrlService from '../../service/catalog-page/catalog-url.service';
 import { buildCategoryBreadcrumbs } from '../../service/catalog-page/breadcrumbs.service';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
-import type { CatalogFilterState } from '../../service/catalog-page/catalog-filter.service';
+import type { CatalogFilterState } from '../../service/catalog-page/filter.service';
 
 export default class CatalogComponent {
   private view: CatalogView;

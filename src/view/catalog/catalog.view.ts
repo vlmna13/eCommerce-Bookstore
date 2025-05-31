@@ -7,7 +7,7 @@ import type { Breadcrumb } from './breadcrumbs.view';
 import ProductsView from './products.view';
 import FiltersFormView from './filters-form.view';
 import type { FiltersFormViewParameters } from './filters-form.view';
-
+import './catalog-style.css';
 export default class CatalogView extends BaseComponent<'main'> {
   public readonly categoriesView: CategoriesView;
   public readonly titleView: TitleComponent;
@@ -17,7 +17,7 @@ export default class CatalogView extends BaseComponent<'main'> {
   private content: BaseComponent<'div'>;
 
   constructor(onCategoryClick: (category: Category) => void) {
-    super({ tag: 'main', className: ['page-wrapper'] });
+    super({ tag: 'main', className: ['catalog-page-wrapper'] });
 
     this.titleView = new TitleComponent();
     this.titleView.show(this.getNode());
@@ -49,7 +49,9 @@ export default class CatalogView extends BaseComponent<'main'> {
       parameters.titleSortDirection,
       parameters.onTitleSortChange,
       parameters.priceSortDirection,
-      parameters.onPriceSortChange
+      parameters.onPriceSortChange,
+      parameters.searchTerm,
+      parameters.onSearchChange
     );
     this.filtersFormView.show();
   }

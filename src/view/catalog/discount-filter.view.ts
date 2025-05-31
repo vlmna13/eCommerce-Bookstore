@@ -8,12 +8,12 @@ export default class DiscountFilterView extends BaseComponent<'div'> {
   private onChange: DiscountFilterChangeHandler;
 
   constructor(onChange: DiscountFilterChangeHandler) {
-    super({ tag: 'div', className: ['discount-filter'] });
+    super({ tag: 'div', className: ['catalog-discount-filter'] });
     this.onChange = onChange;
 
     const title = new BaseComponent({
       tag: 'h3',
-      className: ['filter-title'],
+      className: ['catalog-filter-title'],
       content: 'Discount:',
     });
     this.getNode().append(title.getNode());

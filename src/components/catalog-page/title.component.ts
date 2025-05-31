@@ -1,4 +1,4 @@
-import TitleComponentView from '../../view/catalog/title.view';
+import TitleComponentView from '../../view/catalog/catalog-title.view';
 
 export class TitleComponent {
   public view: TitleComponentView;
