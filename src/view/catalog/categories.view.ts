@@ -4,7 +4,7 @@ import type { Category } from '@commercetools/platform-sdk';
 
 export default class CategoriesView extends BaseComponent<'div'> {
   constructor(private onCategoryClick: (category: Category) => void) {
-    super({ tag: 'div', className: ['category-wrapper'] });
+    super({ tag: 'div', className: ['catalog-category-wrapper'] });
   }
 
   public setCategories(categories: Category[]): void {

@@ -3,17 +3,17 @@ import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
 
 export type AuthorFilterChangeHandler = (selectedAuthors: string[]) => void;
 export type Author = string;
-import './style.css';
+import './catalog-style.css';
 
 export default class AuthorFilterView extends BaseComponent<'div'> {
   private checkboxes: Map<string, ToggleCheckboxComponent> = new Map();
 
   constructor(authors: Author[], onChange: AuthorFilterChangeHandler) {
-    super({ tag: 'div', className: ['author-filter'] });
+    super({ tag: 'div', className: ['catalog-author-filter'] });
 
     const title = new BaseComponent({
       tag: 'h3',
-      className: ['filter-title'],
+      className: ['catalog-filter-title'],
       content: 'Authors:',
     });
     this.getNode().append(title.getNode());
