@@ -1,6 +1,6 @@
 import type { ProductProjection } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
-import './style.css';
+import './catalog-style.css';
 import ProductService from '../../service/catalog-page/product.service';
 
 export default class ProductView extends BaseComponent<'div'> {
