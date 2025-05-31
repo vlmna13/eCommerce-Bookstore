@@ -1,23 +1,20 @@
 import type { ProductProjection } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
 import ProductView from './product.view';
-import './style.css';
+import './catalog-style.css';
 
 export default class ProductsView extends BaseComponent<'div'> {
   constructor() {
     super({
       tag: 'div',
-      className: ['products-wrapper'],
+      className: ['catalog-products-wrapper'],
     });
   }
 
   public setProducts(products: ProductProjection[], message?: string): void {
     this.clearProducts();
     if (message) {
-      const messageElement = document.createElement('div');
-      messageElement.className = 'products-suggestion-message';
-      messageElement.textContent = message;
-      this.getNode().append(messageElement);
+      this.showSuggestionMessage(message);
     }
     products.forEach((product) => {
       const productElement = new ProductView(product);
@@ -37,18 +34,21 @@ export default class ProductsView extends BaseComponent<'div'> {
   }
 
   public showSuggestionMessage(message: string): void {
-    this.clearProducts();
-    const messageElement = document.createElement('div');
-    messageElement.className = 'products-suggestion-message';
-    messageElement.textContent = message;
-    this.getNode().append(messageElement);
+    const messageElement = new BaseComponent({
+      tag: 'div',
+      className: ['catalog-products-suggestion-message'],
+      content: message,
+    });
+    this.getNode().append(messageElement.getNode());
   }
 
   public showError(message: string): void {
     this.clearProducts();
-    const errorElement = document.createElement('div');
-    errorElement.className = 'products-error-message';
-    errorElement.textContent = message;
-    this.getNode().append(errorElement);
+    const errorElement = new BaseComponent({
+      tag: 'div',
+      className: ['catalog-products-error-message'],
+      content: message,
+    });
+    this.getNode().append(errorElement.getNode());
   }
 }

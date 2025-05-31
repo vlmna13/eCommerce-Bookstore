@@ -1,5 +1,5 @@
 import BaseComponent from '../../shared/base-component';
-import './style.css';
+import './catalog-style.css';
 
 export type Breadcrumb = {
   label: string;
@@ -8,7 +8,7 @@ export type Breadcrumb = {
 
 export default class BreadcrumbsView extends BaseComponent<'nav'> {
   constructor() {
-    super({ tag: 'nav', className: ['breadcrumbs'] });
+    super({ tag: 'nav', className: ['catalog-breadcrumbs'] });
   }
 
   public setCrumbs(crumbs: Breadcrumb[]): void {
@@ -19,8 +19,8 @@ export default class BreadcrumbsView extends BaseComponent<'nav'> {
       const crumbComponent = new BaseComponent<'span'>({
         tag: 'span',
         className: [
-          'breadcrumb-link',
-          index === crumbs.length - 1 ? 'breadcrumb-active' : '',
+          'catalog-breadcrumb-link',
+          index === crumbs.length - 1 ? 'catalog-breadcrumb-active' : '',
         ].filter(Boolean),
         content: crumb.label,
       });
@@ -34,7 +34,7 @@ export default class BreadcrumbsView extends BaseComponent<'nav'> {
       if (index < crumbs.length - 1) {
         const divider = new BaseComponent<'span'>({
           tag: 'span',
-          className: ['breadcrumb-divider'],
+          className: ['catalog-breadcrumb-divider'],
           content: ' / ',
         });
         node.append(divider.getNode());

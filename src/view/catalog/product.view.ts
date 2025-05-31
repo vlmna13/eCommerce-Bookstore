@@ -1,6 +1,6 @@
 import type { ProductProjection } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
-import './style.css';
+import './catalog-style.css';
 
 export default class ProductView extends BaseComponent<'div'> {
   private productId: string = '';
@@ -8,7 +8,7 @@ export default class ProductView extends BaseComponent<'div'> {
   constructor(product: ProductProjection) {
     super({
       tag: 'div',
-      className: ['product-wrapper'],
+      className: ['catalog-product-wrapper'],
     });
     this.productId = product.id;
     this.render(product);
@@ -18,7 +18,7 @@ export default class ProductView extends BaseComponent<'div'> {
     const imageUrl = product.masterVariant.images?.[0]?.url ?? '';
     const img = new BaseComponent<'img'>({
       tag: 'img',
-      className: ['product-image'],
+      className: ['catalog-product-image'],
     });
     img.getNode().src = imageUrl;
     img.getNode().alt = product.name['en-US'] ?? 'Book cover';
@@ -28,7 +28,7 @@ export default class ProductView extends BaseComponent<'div'> {
   public static createTitle(product: ProductProjection): HTMLElement {
     return new BaseComponent<'h3'>({
       tag: 'h3',
-      className: ['product-title'],
+      className: ['catalog-product-title'],
       content: product.name['en-US'] ?? '',
     }).getNode();
   }
@@ -43,7 +43,7 @@ export default class ProductView extends BaseComponent<'div'> {
     }
     return new BaseComponent<'div'>({
       tag: 'div',
-      className: ['product-author'],
+      className: ['catalog-product-author'],
       content: author ? `by ${author}` : '',
     }).getNode();
   }
@@ -51,7 +51,7 @@ export default class ProductView extends BaseComponent<'div'> {
   public static createDescription(product: ProductProjection): HTMLElement {
     return new BaseComponent<'p'>({
       tag: 'p',
-      className: ['product-description'],
+      className: ['catalog-product-description'],
       content: product.description?.['en-US'] ?? '',
     }).getNode();
   }
@@ -60,7 +60,7 @@ export default class ProductView extends BaseComponent<'div'> {
     const priceObject = product.masterVariant.prices?.[0];
     const priceElement = new BaseComponent<'div'>({
       tag: 'div',
-      className: ['product-price'],
+      className: ['catalog-product-price'],
     });
 
     if (!priceObject) {
@@ -101,7 +101,7 @@ export default class ProductView extends BaseComponent<'div'> {
   private static createOldPrice(price: string): HTMLElement {
     return new BaseComponent<'span'>({
       tag: 'span',
-      className: ['old-price'],
+      className: ['catalog-old-price'],
       content: price,
     }).getNode();
   }
@@ -109,7 +109,7 @@ export default class ProductView extends BaseComponent<'div'> {
   private static createDiscountedPrice(price: string): HTMLElement {
     return new BaseComponent<'span'>({
       tag: 'span',
-      className: ['discounted-price'],
+      className: ['catalog-discounted-price'],
       content: price,
     }).getNode();
   }
@@ -117,9 +117,13 @@ export default class ProductView extends BaseComponent<'div'> {
   private static createPriceValue(price: string): HTMLElement {
     return new BaseComponent<'span'>({
       tag: 'span',
-      className: ['product-price-value'],
+      className: ['catalog-product-price-value'],
       content: price,
     }).getNode();
+  }
+
+  public getProductId(): string {
+    return this.productId;
   }
 
   private render(product: ProductProjection): void {

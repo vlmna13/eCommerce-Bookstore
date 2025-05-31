@@ -34,17 +34,12 @@ export const registerUser = async (userData: {
       defaultShippingAddress: userData.defaultShippingAddress,
       defaultBillingAddress: userData.defaultBillingAddress,
     };
-
-    console.log('Request body:', JSON.stringify(body, null, 2));
-
     const commerceToolsClient = CommerceToolsClient.getInstance();
     const client = commerceToolsClient.getClient();
     const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
       projectKey: 'bookworms',
     });
     const response = await apiRoot.me().signup().post({ body }).execute();
-
-    console.log('User registered successfully:', response.body);
     commerceToolsClient.createAuthorizedClient(
       userData.email,
       userData.password
@@ -129,13 +124,14 @@ export const getProductsByCategory = async (
 
   const response = await apiRoot
     .productProjections()
+    .search()
     .get({
       queryArgs: {
-        where: `categories(id="${categoryId}")`,
+        filter: [`categories.id:"${categoryId}"`],
+        limit: 100,
       },
     })
     .execute();
-
   return response.body.results;
 };
 

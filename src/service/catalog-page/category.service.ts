@@ -26,10 +26,8 @@ export default class CategoryService {
   ): Promise<ProductProjection[]> {
     if (categoryId) {
       const products = await getProductsByCategory(categoryId);
-      // перемешиваем и берём 4 случайных
       return products.sort(() => Math.random() - 0.5).slice(0, 4);
     }
-    // если нет категории — вернуть 4 случайных товара из всех
     return getRandomProducts(4);
   }
 
