@@ -1,9 +1,9 @@
-import CategoryService from '../../service/catalog-page/category.service';
-import ProductsService from '../../service/catalog-page/products.service';
-import CatalogFilterService from '../../service/catalog-page/catalog-filter.service';
-import AuthorFilterService from '../../service/catalog-page/author-filter.service';
+import CategoryService from './category.service';
+import ProductsService from './products.service';
+import CatalogFilterService from './filter.service';
+import AuthorFilterService from './author-filter.service';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
-import type { CatalogFilterState } from '../../service/catalog-page/catalog-filter.service';
+import type { CatalogFilterState } from './filter.service';
 import type { Author } from '../../view/catalog/author-filter.view';
 
 export type ParentAndCategoriesResult = {
