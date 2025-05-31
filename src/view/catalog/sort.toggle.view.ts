@@ -1,5 +1,5 @@
 import BaseComponent from '../../shared/base-component';
-import './style.css';
+import './catalog-style.css';
 
 export type SortDirection = 'asc' | 'desc' | null;
 export type SortChangeHandler = (direction: SortDirection) => void;
@@ -11,24 +11,24 @@ export default class SortToggleView extends BaseComponent<'div'> {
   private handler: SortChangeHandler;
 
   constructor(label: string, onChange: SortChangeHandler) {
-    super({ tag: 'div', className: ['sort-view'] });
+    super({ tag: 'div', className: ['catalog-sort-view'] });
     this.handler = onChange;
 
     const title = new BaseComponent({
       tag: 'h3',
-      className: ['sort-title'],
+      className: ['catalog-sort-title'],
       content: `Sort by ${label}:`,
     });
 
     const btnLabel = new BaseComponent({
       tag: 'span',
-      className: ['sort-label'],
+      className: ['catalog-sort-label'],
       content: label,
     });
 
     this.ascButton = new BaseComponent({
       tag: 'button',
-      className: ['sort-title-btn'],
+      className: ['catalog-sort-title-btn'],
       content: '▲',
     });
     this.ascButton.getNode().type = 'button';
@@ -39,7 +39,7 @@ export default class SortToggleView extends BaseComponent<'div'> {
 
     this.descButton = new BaseComponent({
       tag: 'button',
-      className: ['sort-title-btn'],
+      className: ['catalog-sort-title-btn'],
       content: '▼',
     });
     this.descButton.getNode().type = 'button';
@@ -50,10 +50,10 @@ export default class SortToggleView extends BaseComponent<'div'> {
 
     const btns = new BaseComponent({
       tag: 'span',
-      className: ['sort-btns'],
+      className: ['catalog-sort-btns'],
     });
-    btns.getNode().style.display = 'inline-flex';
-    btns.getNode().style.gap = '4px';
+    // btns.getNode().style.display = 'inline-flex';
+    // btns.getNode().style.gap = '4px';
     btns.getNode().append(this.ascButton.getNode(), this.descButton.getNode());
 
     this.getNode().append(title.getNode(), btnLabel.getNode(), btns.getNode());

@@ -6,6 +6,7 @@ import DiscountFilterView from './discount-filter.view';
 import type { DiscountFilterChangeHandler } from './discount-filter.view';
 import SortToggleView from './sort.toggle.view';
 import type { SortChangeHandler } from './sort.toggle.view';
+import SearchView from './search.view';
 
 export type FiltersFormViewParameters = {
   authors: Author[];
@@ -15,6 +16,8 @@ export type FiltersFormViewParameters = {
   onTitleSortChange: (direction: 'asc' | 'desc' | null) => void;
   priceSortDirection: 'asc' | 'desc' | null;
   onPriceSortChange: (direction: 'asc' | 'desc' | null) => void;
+  searchTerm: string;
+  onSearchChange: (query: string) => void;
 };
 
 export default class FiltersFormView extends BaseComponent<'form'> {
@@ -22,9 +25,10 @@ export default class FiltersFormView extends BaseComponent<'form'> {
   public discountFilterView?: DiscountFilterView;
   public titleSortView?: SortToggleView;
   public priceSortView?: SortToggleView;
+  public searchView?: SearchView;
 
   constructor() {
-    super({ tag: 'form', className: ['filters-form'] });
+    super({ tag: 'form', className: ['catalog-filters-form'] });
   }
 
   public renderAuthorsAndDiscount(
@@ -34,7 +38,9 @@ export default class FiltersFormView extends BaseComponent<'form'> {
     titleSortDirection: 'asc' | 'desc' | null,
     onTitleSortChange: SortChangeHandler,
     priceSortDirection: 'asc' | 'desc' | null,
-    onPriceSortChange: SortChangeHandler
+    onPriceSortChange: SortChangeHandler,
+    searchTerm: string,
+    onSearchChange: (query: string) => void
   ): void {
     if (this.authorFilterView) {
       this.authorFilterView.updateAuthors(authors, onAuthorChange);
@@ -61,6 +67,12 @@ export default class FiltersFormView extends BaseComponent<'form'> {
       this.getNode().append(this.priceSortView.getNode());
     }
     this.priceSortView.setValue(priceSortDirection);
+
+    if (!this.searchView) {
+      this.searchView = new SearchView(onSearchChange);
+      this.getNode().prepend(this.searchView.getNode());
+    }
+    this.searchView.setValue(searchTerm);
   }
 
   public clear(): void {

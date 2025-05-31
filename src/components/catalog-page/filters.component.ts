@@ -1,4 +1,4 @@
-import type { CatalogFilterState } from '../../service/catalog-page/catalog-filter.service';
+import type { CatalogFilterState } from '../../service/catalog-page/filter.service';
 import type CatalogView from '../../view/catalog/catalog.view';
 
 export default class FiltersController {
@@ -6,6 +6,7 @@ export default class FiltersController {
   private onChange: () => void;
   private titleSortDirection: 'asc' | 'desc' | null = null;
   private priceSortDirection: 'asc' | 'desc' | null = null;
+  private searchTerm: string = '';
 
   constructor(filterState: CatalogFilterState, onChange: () => void) {
     this.filterState = filterState;
@@ -33,6 +34,12 @@ export default class FiltersController {
       onPriceSortChange: (direction) => {
         this.priceSortDirection = direction;
         this.filterState.priceSortDirection = direction;
+        this.onChange();
+      },
+      searchTerm: this.searchTerm,
+      onSearchChange: (query: string) => {
+        this.searchTerm = query;
+        this.filterState.searchTerm = query;
         this.onChange();
       },
     });
