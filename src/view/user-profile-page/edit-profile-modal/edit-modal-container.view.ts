@@ -1,3 +1,4 @@
+import ChangePasswordComponent from '../../../components/user-profile-page/edit-profile-modal/change-password.component';
 import CloseModalBtnComponent from '../../../components/user-profile-page/edit-profile-modal/close-modal-btn.component';
 import EditFieldComponent from '../../../components/user-profile-page/edit-profile-modal/edit-field.component';
 import BaseComponent from '../../../shared/base-component';
@@ -14,12 +15,15 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
   public lastNameField: EditFieldComponent;
   public emailField: EditFieldComponent;
   public birthdayField: EditFieldComponent;
+  public changePasswordComponent: ChangePasswordComponent;
 
   constructor() {
     super({
       tag: 'div',
       className: ['edit-modal-container'],
     });
+
+    this.changePasswordComponent = new ChangePasswordComponent(this);
 
     this.editModal = new BaseComponent({
       parentNode: this.getNode(),
@@ -70,6 +74,8 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
         this.renderEmail();
       }
     });
+
+    this.openPasswordSection();
   }
 
   public show(): void {
@@ -92,7 +98,7 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
     this.birthdayField.editField.updateInputValue('birthday');
   }
 
-  private render(): void {
+  public render(): void {
     this.editModal.getNode().append(this.firstNameField.editField.getNode());
     this.editModal.getNode().append(this.lastNameField.editField.getNode());
     this.editModal.getNode().append(this.birthdayField.editField.getNode());
@@ -101,4 +107,14 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
       .getNode()
       .append(new CloseModalBtnComponent(this).btn.getNode());
   }
+
+  private openPasswordSection(): void {
+    this.editModal.getNode().textContent = '';
+    this.changePasswordComponent.section.render(this.editModal.getNode());
+  }
+
+  /* private openAddressesSection(): void {
+    this.editModal.destroy();
+    // render addresses section
+  } */
 }
