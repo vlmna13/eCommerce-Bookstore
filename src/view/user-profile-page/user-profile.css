@@ -70,6 +70,11 @@
   background-color: rgb(127 255 212 / 30%);
 }
 
+.save-btn.btn:disabled:hover {
+  cursor: not-allowed;
+  background-color: #f5f6f8;
+}
+
 .cancel-btn.btn:hover {
   background-color: rgb(165 42 42 / 30%);
 }

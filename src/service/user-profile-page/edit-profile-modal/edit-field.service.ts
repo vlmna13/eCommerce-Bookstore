@@ -9,6 +9,7 @@ import {
 import { TokenStoreManage } from '../../../shared/commerce-tools/token-store';
 import UserProfileView from '../../../view/user-profile-page/user-profile.view';
 import ActionResponseMessageView from '../../../shared/action-response-modal/view/action-response-message.view';
+import type { VALIDATION_REGISTRATION_PAGE } from '../../../shared/enum';
 
 export type ACTIONS =
   | 'setFirstName'
@@ -32,8 +33,23 @@ export default class EditFieldService {
   private initialValue: string = '';
   private inputNode: HTMLInputElement;
 
-  constructor(editField: EditFieldView, action: ACTIONS) {
+  constructor(
+    editField: EditFieldView,
+    action: ACTIONS,
+    validationFunction: (value: string) => boolean,
+    errorMessage: VALIDATION_REGISTRATION_PAGE
+  ) {
     this.inputNode = editField.getInputNode();
+
+    this.inputNode.addEventListener('input', () => {
+      if (validationFunction(this.inputNode.value) === false) {
+        editField.saveBtn.getNode().disabled = true;
+        editField.setError(errorMessage);
+      } else {
+        editField.saveBtn.getNode().disabled = false;
+        editField.setError(null);
+      }
+    });
 
     editField.editBtn.getNode().addEventListener('click', () => {
       this.initialValue = editField.getInputNode().value;
@@ -43,6 +59,8 @@ export default class EditFieldService {
     editField.cancelBtn.getNode().addEventListener('click', () => {
       editField.getInputNode().value = this.initialValue;
       editField.toggleField();
+      editField.saveBtn.getNode().disabled = false;
+      editField.setError(null);
     });
 
     editField.saveBtn.getNode().addEventListener('click', () => {

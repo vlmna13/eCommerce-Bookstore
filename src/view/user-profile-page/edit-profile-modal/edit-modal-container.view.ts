@@ -1,6 +1,12 @@
 import CloseModalBtnComponent from '../../../components/user-profile-page/edit-profile-modal/close-modal-btn.component';
 import EditFieldComponent from '../../../components/user-profile-page/edit-profile-modal/edit-field.component';
 import BaseComponent from '../../../shared/base-component';
+import { VALIDATION_REGISTRATION_PAGE } from '../../../shared/enum';
+import {
+  validateDateOfBirth,
+  validateEmailStrict,
+  validateName,
+} from '../../../shared/validation-functions';
 
 export default class EditModalContainerView extends BaseComponent<'div'> {
   public editModal: BaseComponent<'div'>;
@@ -25,25 +31,33 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
       'First Name:',
       '',
       'text',
-      'setFirstName'
+      'setFirstName',
+      validateName,
+      VALIDATION_REGISTRATION_PAGE.NAME
     );
     this.lastNameField = new EditFieldComponent(
       'Last Name:',
       '',
       'text',
-      'setLastName'
+      'setLastName',
+      validateName,
+      VALIDATION_REGISTRATION_PAGE.NAME
     );
     this.birthdayField = new EditFieldComponent(
       'Date of Birth',
       '',
       'date',
-      'setDateOfBirth'
+      'setDateOfBirth',
+      validateDateOfBirth,
+      VALIDATION_REGISTRATION_PAGE.BIRTH_DATE
     );
     this.emailField = new EditFieldComponent(
       'Email:',
       '',
       'email',
-      'changeEmail'
+      'changeEmail',
+      validateEmailStrict,
+      VALIDATION_REGISTRATION_PAGE.EMAIL
     );
 
     this.render();
