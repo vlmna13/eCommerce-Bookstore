@@ -1,3 +1,9 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 .page-wrapper {
   display: flex;
   flex-direction: column;
@@ -38,10 +44,18 @@
 }
 
 .breadcrumbs,
-.breadcrumb-link {
+.breadcrumb-link,
+.breadcrumb-divider {
   margin: 10px 0;
   font-size: 14px;
   color: #bbb;
+}
+
+.breadcrumb-active {
+  cursor: none;
+  font-weight: 500;
+  color: #ff971d;
+  text-decoration: none;
 }
 
 .breadcrumb-link {
@@ -50,4 +64,123 @@
 
 .breadcrumb-link:hover {
   color: #ff971d;
+}
+
+.products-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.product-wrapper {
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 260px;
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+
+  background: #fff;
+  box-shadow: 0 2px 8px #0001;
+
+  transition: box-shadow 0.2s;
+}
+
+.product-wrapper:hover {
+  box-shadow: 0 4px 24px #ff971d88;
+}
+
+.product-image {
+  width: 120px;
+  height: 180px;
+  margin-bottom: 15px;
+
+  object-fit: cover;
+
+  transition: transform 0.2s;
+}
+
+.product-author {
+  margin-bottom: 6px;
+  font-family: Rubik, sans-serif;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.product-wrapper:hover .product-image {
+  transform: scale(1.07);
+}
+
+.product-description {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  min-height: 40px;
+  margin-bottom: 8px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 0.75rem;
+  color: #444;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  margin-top: auto;
+  margin-bottom: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.product-price-value {
+  margin-right: 8px;
+  font-family: Rubik, sans-serif;
+  color: black;
+}
+
+.product-title {
+  margin-bottom: 8px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.1rem;
+  color: #000842;
+  text-align: center;
+}
+
+.old-price {
+  margin-right: 8px;
+  font-family: Rubik, sans-serif;
+  color: black;
+  text-decoration: line-through;
+}
+
+.products-error-message {
+  margin: 16px 0;
+  font-size: 1.1rem;
+  color: #c00;
+  text-align: center;
+}
+
+.discounted-price {
+  font-family: Rubik, sans-serif;
+  color: #ff971d;
+}
+
+.products-suggestion-message {
+  width: 100%;
+  margin-bottom: 16px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.1rem;
+  color: #555;
+  text-align: center;
 }

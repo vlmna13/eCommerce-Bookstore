@@ -7,9 +7,7 @@ export default class TitleComponentView extends BaseComponent<'h2'> {
     super({
       tag: 'h2',
       className: ['catalog-title'],
-      content: 'books',
     });
-    this.setTitle('books');
   }
 
   public setTitle(title: string): void {
