@@ -2,8 +2,10 @@ import ProductDetailedService from '../service/product-page/product-detailed.ser
 
 export default class ProductPage {
   private productContainerView: ProductDetailedService;
-  constructor() {
-    this.productContainerView = new ProductDetailedService();
+  private productKey: string;
+  constructor(productKey: string) {
+    this.productKey = productKey;
+    this.productContainerView = new ProductDetailedService(this.productKey);
   }
 
   public showPage(): void {

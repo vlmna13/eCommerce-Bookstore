@@ -7,13 +7,14 @@ import ProductImageService from './product-image.service';
 export default class ProductDetailedService extends BaseComponent<'main'> {
   private detailedView: ProductDetailedView | undefined;
   private imageView: ProductImageView | undefined;
+  private productKey: string;
 
-  constructor() {
+  constructor(productKey: string) {
     super({
       tag: 'main',
       className: ['detailed-product-main'],
     });
-
+    this.productKey = productKey;
     this.initialize().catch((error) => {
       console.error('Error during initialization:', error);
     });
@@ -21,9 +22,9 @@ export default class ProductDetailedService extends BaseComponent<'main'> {
   }
 
   private async initialize(): Promise<void> {
-    const productId = '3c3df175-2f64-4f6f-aaaa-38d886881b47';
-    const productData =
-      await DetailedProductDataComponent.getProduct(productId);
+    const productData = await DetailedProductDataComponent.getProduct(
+      this.productKey
+    );
 
     if (productData) {
       this.imageView = new ProductImageView(productData.images, (imageSource) =>

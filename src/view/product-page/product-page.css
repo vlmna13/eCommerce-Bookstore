@@ -20,7 +20,15 @@
 }
 
 .product-title {
+  margin: 0.67em 0;
   font-size: 1.5em;
+}
+
+.product-author,
+.product-number-pages,
+.product-description,
+.product-year {
+  margin: 1em 0;
 }
 
 .product-image {
