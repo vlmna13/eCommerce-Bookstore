@@ -1,48 +1,75 @@
-import type { TitleComponent } from '../../components/catalog-page/title.component';
-import { getAllCategories } from '../../shared/commerce-tools/client-methods';
-import type CategoryView from '../../view/catalog/category.view';
-import type { Category } from '@commercetools/platform-sdk';
+import {
+  getAllCategories,
+  getProductsByCategory,
+  getRandomProducts,
+} from '../../shared/commerce-tools/client-methods';
+import type { Category, ProductProjection } from '@commercetools/platform-sdk';
 
 export default class CategoryService {
-  private title: TitleComponent;
-  private onCategoryChange: (
-    subcategories: Category[],
-    selectedCategory: Category
-  ) => void;
-
-  constructor(
-    title: TitleComponent,
-    onCategoryChange: (
-      subcategories: Category[],
-      selectedCategory: Category
-    ) => void
-  ) {
-    this.title = title;
-    this.onCategoryChange = onCategoryChange;
+  public static async getAll(): Promise<Category[]> {
+    return getAllCategories();
   }
 
-  public attach(categoryView: CategoryView, category: Category): void {
-    categoryView.getNode().addEventListener('click', () => {
-      void this.handleCategoryClick(category);
-    });
+  public static getRootCategories(categories: Category[]): Category[] {
+    return categories.filter((cat) => !cat.parent);
   }
 
-  private async handleCategoryClick(category: Category): Promise<void> {
-    this.title.setTitle(category.name['en-US']);
-    const allCategories = await getAllCategories();
-    const subcategories = allCategories.filter(
-      (cat) => cat.parent && cat.parent.id === category.id
-    );
-    const slugs: string[] = [];
-    let current: Category | undefined = category;
-    while (current) {
-      slugs.unshift(current.slug['en-US']);
-      current = allCategories.find((cat) => cat.id === current?.parent?.id);
+  public static getSubcategories(
+    categories: Category[],
+    parentId: string
+  ): Category[] {
+    return categories.filter((cat) => cat.parent && cat.parent.id === parentId);
+  }
+
+  public static async getRandomProductsForCategory(
+    categoryId?: string
+  ): Promise<ProductProjection[]> {
+    if (categoryId) {
+      const products = await getProductsByCategory(categoryId);
+      return products.sort(() => Math.random() - 0.5).slice(0, 4);
     }
-    const newHash = `/catalog/books${slugs.length > 0 ? '/' + slugs.join('/') : ''}`;
-    if (globalThis.location.hash !== `#${newHash}`) {
-      globalThis.location.hash = newHash;
+    return getRandomProducts(4);
+  }
+
+  public static async getAllProductsForCategory(
+    categoryId: string
+  ): Promise<ProductProjection[]> {
+    return getProductsByCategory(categoryId);
+  }
+
+  public static getParentAndCategories(
+    allCategories: Category[],
+    rootCategories: Category[],
+    slugs: string[]
+  ): {
+    parent: Category | undefined;
+    currentCategories: Category[];
+    crumbs: { label: string; category?: Category }[];
+  } {
+    let parent: Category | undefined;
+    let currentCategories = rootCategories;
+    const crumbs: { label: string; category?: Category }[] = [];
+    for (const slug of slugs) {
+      const found = allCategories.find(
+        (cat) =>
+          cat.slug &&
+          cat.slug['en-US'] === slug &&
+          (parent
+            ? cat.parent && cat.parent.id === parent.id
+            : cat.parent === undefined)
+      );
+      if (found) {
+        crumbs.push({ label: found.name['en-US'], category: found });
+        parent = found;
+        currentCategories = CategoryService.getSubcategories(
+          allCategories,
+          found.id
+        );
+      }
     }
-    this.onCategoryChange(subcategories, category);
+    if (crumbs.length > 0) {
+      crumbs.unshift({ label: 'books' });
+    }
+    return { parent, currentCategories, crumbs };
   }
 }

@@ -7,6 +7,7 @@ import User from './commerce-tools/user';
 import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
 import HeaderView from '../view/main/header/header.view';
+import ProductPage from '../pages/product.page';
 
 type Routes = {
   '/main': MainPage;
@@ -25,7 +26,8 @@ type Pages =
   | RegistrationPage
   | ErrorPage
   | UserProfilePage
-  | CatalogComponent;
+  | CatalogComponent
+  | ProductPage;
 
 export default class AppRouter {
   private static currentPage: Pages;
@@ -40,9 +42,8 @@ export default class AppRouter {
 
   constructor() {
     window.addEventListener('load', () => {
-      void AppRouter.route().then(() => {
-        HeaderView.showOnPageChange();
-      });
+      AppRouter.route();
+      HeaderView.showOnPageChange();
     });
 
     globalThis.addEventListener('hashchange', () => void AppRouter.route());
@@ -56,42 +57,21 @@ export default class AppRouter {
     return this.routes[hash];
   }
 
-  // private static async route(): Promise<void> {
-  //   const hash = globalThis.location.hash.slice(1);
-  //   const route = AppRouter.isRouteKey(hash)
-  //     ? this.routes[hash]
-  //     : this.routes['/404'];
-
-  //   if (
-  //     (User.getInstance().isAuthenticated() &&
-  //       Object.is(route, this.routes['/login'])) ||
-  //     (User.getInstance().isAuthenticated() &&
-  //       Object.is(route, this.routes['/registration']))
-  //   ) {
-  //     history.back();
-  //     console.log(
-  //       'Logout from current user to proceed on Login/Registration page'
-  //     );
-  //     return;
-  //   }
-
-  //   if (this.currentPage) {
-  //     this.currentPage.destroy();
-  //   }
-  //   this.currentPage = route;
-  //   await this.currentPage.showPage();
-  // }
-
-  private static async route(): Promise<void> {
+  private static route(): void {
     const hash = globalThis.location.hash.slice(1);
+    let route: Pages;
 
-    // Новый блок: если hash начинается с /catalog, всегда открываем каталог
-    const isCatalog = hash.startsWith('/catalog');
-    const route = isCatalog
-      ? this.routes['/catalog']
-      : AppRouter.isRouteKey(hash)
-        ? this.routes[hash]
-        : this.routes['/404'];
+    if (hash.startsWith('/product/')) {
+      const productKey = hash.split('/')[2];
+      console.log(`Product ID: ${productKey}`);
+      route = new ProductPage(productKey);
+    } else if (hash.startsWith('/catalog')) {
+      route = this.routes['/catalog'];
+    } else if (AppRouter.isRouteKey(hash)) {
+      route = this.routes[hash];
+    } else {
+      route = this.routes['/404'];
+    }
 
     if (
       (User.getInstance().isAuthenticated() &&
@@ -117,12 +97,17 @@ export default class AppRouter {
       this.currentPage.destroy();
     }
     this.currentPage = route;
-    await this.currentPage.showPage();
+    this.currentPage.showPage();
   }
 
   private static isRouteKey(hashKey: string): hashKey is RouteKey {
-    return ['/main', '/login', '/registration', '/user', '/catalog'].includes(
-      hashKey
-    );
+    return [
+      '/main',
+      '/login',
+      '/registration',
+      '/user',
+      '/catalog',
+      '/product',
+    ].includes(hashKey);
   }
 }

@@ -1,34 +1,26 @@
-import type { TitleComponent } from '../../components/catalog-page/title.component';
-import CategoryService from '../../service/catalog-page/category.service';
 import BaseComponent from '../../shared/base-component';
 import CategoryView from './category.view';
 import type { Category } from '@commercetools/platform-sdk';
 
 export default class CategoriesView extends BaseComponent<'div'> {
-  private categoryService: CategoryService;
-
-  constructor(
-    title: TitleComponent,
-    onCategoryChange: (
-      subcategories: Category[],
-      selectedCategory?: Category
-    ) => void
-  ) {
-    super({
-      tag: 'div',
-      className: ['category-wrapper'],
-    });
-    this.categoryService = new CategoryService(title, onCategoryChange);
+  constructor(private onCategoryClick: (category: Category) => void) {
+    super({ tag: 'div', className: ['catalog-category-wrapper'] });
   }
 
   public setCategories(categories: Category[]): void {
-    this.getNode().innerHTML = '';
+    const node = this.getNode();
+    while (node.firstChild) {
+      node.firstChild.remove();
+    }
     categories.forEach((category) => {
       const categoryView = new CategoryView();
       categoryView.setCategory(category.name['en-US']);
       categoryView.setCategoryId(category.id);
-      this.getNode().append(categoryView.getNode());
-      this.categoryService.attach(categoryView, category);
+
+      node.append(categoryView.getNode());
+      categoryView.getNode().addEventListener('click', () => {
+        this.onCategoryClick(category);
+      });
     });
   }
 

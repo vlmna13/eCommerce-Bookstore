@@ -1,0 +1,187 @@
+.detailed-product-main {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.swiper-wrapper {
+  align-items: center;
+}
+
+.detailed-product {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  padding: 20px;
+
+  font-family: Rubik, sans-serif;
+}
+
+.product-title {
+  margin: 0.67em 0;
+  font-size: 1.5em;
+}
+
+.product-author,
+.product-number-pages,
+.product-description,
+.product-year {
+  margin: 1em 0;
+}
+
+.product-image {
+  cursor: pointer;
+
+  width: 70%;
+  max-width: 400px;
+  height: auto;
+
+  object-fit: contain;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 26px rgb(0 0 0 / 40%);
+}
+
+.product-price {
+  margin-top: 1em;
+  font-size: 1.2em;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.original-price {
+  color: gray;
+  text-decoration: line-through;
+}
+
+.discount-price {
+  margin-left: 10px;
+  color: red;
+}
+
+.swiper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  color: #ff971d;
+}
+
+@media (width <= 768px) {
+  .detailed-product-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .product-title {
+    margin: 0.5em 0;
+  }
+
+  .product-image {
+    max-width: 270px;
+  }
+
+  p {
+    margin: 0.5em 0;
+  }
+
+  .product-price {
+    margin-top: 0.5em;
+  }
+}
+
+@media (width <= 449px) {
+  .product-title {
+    font-size: 1.2em;
+  }
+
+  p {
+    font-size: 0.8em;
+  }
+
+  .product-price {
+    font-size: 1em;
+  }
+
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    font-size: 1.5em;
+  }
+}
+
+.modal-close-button {
+  cursor: pointer;
+
+  position: absolute;
+  z-index: 10;
+  top: 15px;
+  right: 15px;
+}
+
+.modal-close-button path {
+  stroke: #181c29;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.modal-close-button:hover path {
+  stroke: #ff971d;
+}
+
+.modal-overlay {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: rgb(0 0 0 / 50%);
+}
+
+.modal {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.modal-image {
+  cursor: auto;
+  user-select: none;
+  max-width: 600px;
+}
+
+.modal-image:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.no-scroll {
+  overflow: hidden;
+}

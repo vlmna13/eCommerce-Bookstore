@@ -6,7 +6,7 @@ export default class CategoryView extends BaseComponent<'p'> {
   constructor() {
     super({
       tag: 'p',
-      className: ['category'],
+      className: ['catalog-category'],
     });
   }
 
