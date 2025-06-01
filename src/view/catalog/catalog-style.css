@@ -301,6 +301,39 @@
   font-size: 1em;
 }
 
+.catalog-price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.catalog-price-filter label {
+  font-size: 0.95em;
+  color: #888;
+}
+
+.catalog-price-filter input {
+  width: 70px;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+input[type='number'].catalog-price-filter-min::-webkit-outer-spin-button,
+input[type='number'].catalog-price-filter-min::-webkit-inner-spin-button,
+input[type='number'].catalog-price-filter-max::-webkit-outer-spin-button,
+input[type='number'].catalog-price-filter-max::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+input[type='number'].catalog-price-filter-min,
+input[type='number'].catalog-price-filter-max {
+  appearance: textfield;
+}
+
 @media (width <= 550px) {
   .catalog-filters-form,
   .catalog-sort-view,
