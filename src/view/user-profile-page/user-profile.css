@@ -83,6 +83,15 @@
   margin-top: 20px;
 }
 
+.submit-new-password.btn {
+  margin-top: 10px;
+}
+
+.edit-return-btn.btn {
+  display: block;
+  margin-top: 10px;
+}
+
 @media screen and (width <= 821px) {
   .user-profile {
     flex-direction: column;

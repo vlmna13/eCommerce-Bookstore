@@ -8,6 +8,8 @@ import {
   validateEmailStrict,
   validateName,
 } from '../../../shared/validation-functions';
+import EditPasswordBtnView from './edit-password-btn.view';
+import ReturnBtnView from './return-btn.view';
 
 export default class EditModalContainerView extends BaseComponent<'div'> {
   public editModal: BaseComponent<'div'>;
@@ -16,6 +18,8 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
   public emailField: EditFieldComponent;
   public birthdayField: EditFieldComponent;
   public changePasswordComponent: ChangePasswordComponent;
+  public returnBtn: ReturnBtnView;
+  private editPasswordBtn: EditPasswordBtnView;
 
   constructor() {
     super({
@@ -63,6 +67,10 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
       validateEmailStrict,
       VALIDATION_REGISTRATION_PAGE.EMAIL
     );
+    this.returnBtn = new ReturnBtnView(this);
+    this.editPasswordBtn = new EditPasswordBtnView(() =>
+      this.openPasswordSection()
+    );
 
     this.render();
 
@@ -74,8 +82,6 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
         this.renderEmail();
       }
     });
-
-    this.openPasswordSection();
   }
 
   public show(): void {
@@ -103,6 +109,7 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
     this.editModal.getNode().append(this.lastNameField.editField.getNode());
     this.editModal.getNode().append(this.birthdayField.editField.getNode());
     this.editModal.getNode().append(this.emailField.editField.getNode());
+    this.editModal.getNode().append(this.editPasswordBtn.getNode());
     this.editModal
       .getNode()
       .append(new CloseModalBtnComponent(this).btn.getNode());
@@ -111,6 +118,7 @@ export default class EditModalContainerView extends BaseComponent<'div'> {
   private openPasswordSection(): void {
     this.editModal.getNode().textContent = '';
     this.changePasswordComponent.section.render(this.editModal.getNode());
+    this.editModal.getNode().append(this.returnBtn.getNode());
   }
 
   /* private openAddressesSection(): void {

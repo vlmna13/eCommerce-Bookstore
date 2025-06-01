@@ -19,4 +19,14 @@ export default class ActionResponseMessageView extends BaseComponent<'div'> {
       this.destroy();
     }, 2000);
   }
+
+  public showNegative(): void {
+    this.getNode().classList.add('negative');
+    document.body.append(this.getNode());
+
+    setTimeout(() => {
+      this.getNode().classList.remove('negative');
+      this.destroy();
+    }, 2000);
+  }
 }

@@ -1,16 +1,18 @@
 import BaseComponent from '../../../shared/base-component';
+import type EditModalContainerView from './edit-modal-container.view';
 
-export default class ReturnBtnView extends BaseComponent<'div'> {
-  constructor() {
+export default class ReturnBtnView extends BaseComponent<'button'> {
+  constructor(editModalContainer: EditModalContainerView) {
     super({
-      tag: 'div',
-      className: [''],
+      tag: 'button',
+      className: ['edit-return-btn', 'btn'],
       content: 'Return',
     });
 
     this.getNode().addEventListener('click', () => {
-      // clean current view
-      // open first edit fields
+      editModalContainer.editModal.getNode().textContent = '';
+      editModalContainer.render();
+      this.destroy();
     });
   }
 }
