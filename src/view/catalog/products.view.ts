@@ -12,6 +12,7 @@ export default class ProductsView extends BaseComponent<'div'> {
   }
 
   public setProducts(products: ProductProjection[], message?: string): void {
+    console.log('ProductsView', products);
     this.clearProducts();
     if (message) {
       this.showSuggestionMessage(message);
