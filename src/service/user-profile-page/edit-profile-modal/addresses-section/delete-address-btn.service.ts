@@ -9,6 +9,7 @@ import { TokenStoreManage } from '../../../../shared/commerce-tools/token-store'
 import User from '../../../../shared/commerce-tools/user';
 import UserProfileView from '../../../../view/user-profile-page/user-profile.view';
 import ActionResponseMessageView from '../../../../shared/action-response-modal/view/action-response-message.view';
+import AddressesListView from '../../../../view/user-profile-page/edit-profile-modal/addresses-section/addresses-list.view';
 
 const SUCCESS_MESSAGE = 'Successfully deleted address';
 
@@ -21,6 +22,7 @@ export default class DeleteAddressBtnService {
           User.getInstance().updateAddresses(result.body.addresses);
           new ActionResponseMessageView(SUCCESS_MESSAGE).showPositive();
           UserProfileView.getInstance().updateUserPage(result.body);
+          AddressesListView.showAddresses();
         })
         .catch((error) =>
           new ActionResponseMessageView(`${error}`).showNegative()

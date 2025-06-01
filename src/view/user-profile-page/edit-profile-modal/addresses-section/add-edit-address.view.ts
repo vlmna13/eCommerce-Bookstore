@@ -2,6 +2,7 @@ import AddAddressBtnComponent from '../../../../components/user-profile-page/edi
 import SubmitEditedAddressBtnComponent from '../../../../components/user-profile-page/edit-profile-modal/addresses-section/submit-edited-address-btn.component';
 import BaseComponent from '../../../../shared/base-component';
 import { InputFieldView } from '../../../../shared/input-field.view';
+import { validateAddress } from '../../../../shared/validation-functions';
 import { SelectFieldView } from '../../../registration-page/select-field.view';
 
 export default class AddEditAddressView extends BaseComponent<'form'> {
@@ -77,6 +78,30 @@ export default class AddEditAddressView extends BaseComponent<'form'> {
     if (mode === 'edit') {
       this.editMode();
     }
+
+    if (mode === 'add') {
+      const validate = validateAddress(
+        this.fields.city,
+        this.fields.street,
+        this.fields.postalCode,
+        this.fields.country,
+        this.addBtn.btn.getNode()
+      );
+
+      this.fields.city.getInputNode().addEventListener('input', () => {
+        validate();
+      });
+      this.fields.street.getInputNode().addEventListener('input', () => {
+        validate();
+      });
+      this.fields.postalCode.getInputNode().addEventListener('input', () => {
+        validate();
+      });
+      this.fields.country.getSelectNode().addEventListener('input', () => {
+        validate();
+      });
+      validate();
+    }
   }
 
   public setFieldError(
@@ -104,12 +129,33 @@ export default class AddEditAddressView extends BaseComponent<'form'> {
     this.addBtn.btn.destroy();
     this.submitBtn = new SubmitEditedAddressBtnComponent(
       this.fields,
-      this.addressId
+      this.addressId,
+      this
     );
     this.getNode().append(this.submitBtn.btn.getNode());
     this.fields.city.getInputNode().value = this.addressCity;
     this.fields.street.getInputNode().value = this.addressStreet;
     this.fields.postalCode.getInputNode().value = this.addressPostalCode;
     this.fields.country.getSelectNode().value = this.addressCountry;
+    const validate = validateAddress(
+      this.fields.city,
+      this.fields.street,
+      this.fields.postalCode,
+      this.fields.country,
+      this.submitBtn.btn.getNode()
+    );
+
+    this.fields.city.getInputNode().addEventListener('input', () => {
+      validate();
+    });
+    this.fields.street.getInputNode().addEventListener('input', () => {
+      validate();
+    });
+    this.fields.postalCode.getInputNode().addEventListener('input', () => {
+      validate();
+    });
+    this.fields.country.getSelectNode().addEventListener('input', () => {
+      validate();
+    });
   }
 }

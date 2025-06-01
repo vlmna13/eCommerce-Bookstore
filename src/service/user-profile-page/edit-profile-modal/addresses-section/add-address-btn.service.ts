@@ -10,12 +10,14 @@ import { TokenStoreManage } from '../../../../shared/commerce-tools/token-store'
 import User from '../../../../shared/commerce-tools/user';
 import UserProfileView from '../../../../view/user-profile-page/user-profile.view';
 import ActionResponseMessageView from '../../../../shared/action-response-modal/view/action-response-message.view';
+import AddressesListView from '../../../../view/user-profile-page/edit-profile-modal/addresses-section/addresses-list.view';
 
 const SUCCESS_MESSAGE = 'Added new address';
 
 export default class AddAddressBtnService {
   constructor(btn: AddAddressBtnView, addressField: AddEditAddressView) {
-    btn.getNode().addEventListener('click', () => {
+    btn.getNode().addEventListener('click', (event) => {
+      event.preventDefault();
       addAddress(
         addressField.fields.country.getSelectNode().value,
         addressField.fields.city.getInputNode().value,
@@ -27,6 +29,8 @@ export default class AddAddressBtnService {
           User.getInstance().updateAddresses(result.body.addresses);
           UserProfileView.getInstance().updateUserPage(result.body);
           new ActionResponseMessageView(SUCCESS_MESSAGE).showPositive();
+          addressField.modalContainer.destroy();
+          AddressesListView.showAddresses();
         })
         .catch((error) =>
           new ActionResponseMessageView(`${error}`).showNegative()

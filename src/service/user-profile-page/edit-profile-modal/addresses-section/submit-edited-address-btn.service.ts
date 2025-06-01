@@ -11,6 +11,8 @@ import UserProfileView from '../../../../view/user-profile-page/user-profile.vie
 import ActionResponseMessageView from '../../../../shared/action-response-modal/view/action-response-message.view';
 import type { InputFieldView } from '../../../../shared/input-field.view';
 import type { SelectFieldView } from '../../../../view/registration-page/select-field.view';
+import type AddEditAddressView from '../../../../view/user-profile-page/edit-profile-modal/addresses-section/add-edit-address.view';
+import AddressesListView from '../../../../view/user-profile-page/edit-profile-modal/addresses-section/addresses-list.view';
 
 const SUCCESS_MESSAGE = 'Edited address';
 
@@ -23,7 +25,8 @@ export default class SubmitEditedAddressBtnService {
       postalCode: InputFieldView;
       country: SelectFieldView;
     },
-    addressId: string
+    addressId: string,
+    addressField: AddEditAddressView
   ) {
     btn.getNode().addEventListener('click', (event) => {
       event.preventDefault();
@@ -33,6 +36,8 @@ export default class SubmitEditedAddressBtnService {
           User.getInstance().updateAddresses(result.body.addresses);
           UserProfileView.getInstance().updateUserPage(result.body);
           new ActionResponseMessageView(SUCCESS_MESSAGE).showPositive();
+          addressField.modalContainer.destroy();
+          AddressesListView.showAddresses();
         })
         .catch((error) =>
           new ActionResponseMessageView(`${error}`).showNegative()
