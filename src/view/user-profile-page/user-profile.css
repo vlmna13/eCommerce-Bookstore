@@ -79,7 +79,8 @@
   background-color: rgb(165 42 42 / 30%);
 }
 
-.close-modal-btn.btn {
+.close-modal-btn.btn,
+.edit-addresses-btn.btn {
   display: block;
   margin-top: 10px;
 }

@@ -7,6 +7,7 @@ import {
   createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
 import { TokenStoreManage } from './token-store';
+import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export const registerUser = async (userData: {
   email: string;
@@ -95,6 +96,7 @@ export const loginUser = async (userData: {
       .execute();
 
     console.log('User login successful!', response.body);
+    UserProfileView.getInstance().updateUserPage(response.body.customer);
     return response;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {

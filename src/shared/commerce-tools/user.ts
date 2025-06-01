@@ -1,3 +1,5 @@
+import type { Address } from '@commercetools/platform-sdk';
+
 class User {
   private static instance: User;
 
@@ -13,6 +15,7 @@ class User {
   public authenticationMode: string | null = null;
   public stores: string[] = [];
   public addresses: {
+    id: string;
     streetName: string;
     city: string;
     postalCode: string;
@@ -43,6 +46,7 @@ class User {
     authenticationMode: string;
     stores: string[];
     addresses: {
+      id: string;
       streetName: string;
       city: string;
       postalCode: string;
@@ -83,6 +87,22 @@ class User {
   }
   public isAuthenticated(): boolean {
     return this.email !== null;
+  }
+
+  public updateAddresses(addresses: Address[]): void {
+    this.addresses = [];
+
+    addresses.forEach((address) => {
+      const newAddress = {
+        id: address.id || '',
+        streetName: address.streetName || '',
+        city: address.city || '',
+        postalCode: address.postalCode || '',
+        country: address.country || '',
+      };
+
+      this.addresses.push(newAddress);
+    });
   }
 }
 
