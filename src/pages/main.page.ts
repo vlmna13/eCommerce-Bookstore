@@ -18,14 +18,12 @@ export default class MainPage {
 
   public showPage(): void {
     document.body.append(this.mainPage.getNode());
+    document.body.prepend(this.header.getNode());
   }
 
   public destroy(): void {
     this.mainPage.destroy();
-  }
-
-  public rerenderHeader(): void {
-    this.mainPage.getNode().prepend(this.header.getNode());
+    this.header.destroy();
   }
 
   private render(): void {

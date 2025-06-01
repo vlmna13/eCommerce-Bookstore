@@ -16,23 +16,17 @@ export default class UserProfilePage {
     this.header = HeaderView.getInstance();
     this.userProfileView = new UserProfileView();
 
-    globalThis.addEventListener('hashchange', () => {
-      console.log(globalThis.location.hash);
-    });
-
     this.render();
   }
 
   public showPage(): void {
     document.body.append(this.userPage.getNode());
+    document.body.prepend(this.header.getNode());
   }
 
   public destroy(): void {
     this.userPage.destroy();
-  }
-
-  public rerenderHeader(): void {
-    this.userPage.getNode().prepend(this.header.getNode());
+    this.header.destroy();
   }
 
   private render(): void {
