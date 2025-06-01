@@ -3,11 +3,11 @@ import type ProductView from '../../view/catalog/product.view';
 export default class ProductService {
   public static handleProductClick(
     product: ProductView,
-    productId: string
+    productKey: string
   ): void {
     product.getNode().addEventListener('click', () => {
-      globalThis.location.hash = `/product/${productId}`;
-      console.log(productId);
+      globalThis.location.hash = `/product/${productKey}`;
+      console.log(productKey);
     });
   }
 }

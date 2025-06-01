@@ -4,17 +4,17 @@ import './catalog-style.css';
 
 import ProductService from '../../service/catalog-page/product.service';
 
-
 export default class ProductView extends BaseComponent<'div'> {
-  private productId: string = '';
+  private productKey: string | undefined = '';
 
   constructor(product: ProductProjection) {
     super({
       tag: 'div',
       className: ['catalog-product-wrapper'],
     });
-    this.productId = product.id;
-    ProductService.handleProductClick(this, this.productId);
+    this.productKey = product.key;
+    if (this.productKey)
+      ProductService.handleProductClick(this, this.productKey);
     this.render(product);
   }
 
@@ -126,9 +126,9 @@ export default class ProductView extends BaseComponent<'div'> {
     }).getNode();
   }
 
-  public getProductId(): string {
-    return this.productId;
-  }
+  //public getProductId(): string {
+  // return this.productId;
+  //}
 
   private render(product: ProductProjection): void {
     this.getNode().append(

@@ -1,4 +1,4 @@
-import { fetchProductById } from '../../shared/commerce-tools/product-methods';
+import { fetchProductByKey } from '../../shared/commerce-tools/product-methods';
 
 export type ProductData = {
   title: string;
@@ -17,10 +17,10 @@ type Attribute = {
 };
 export default class DetailedProductDataComponent {
   public static async getProduct(
-    productId: string
+    productKey: string
   ): Promise<ProductData | undefined> {
     try {
-      const product = await fetchProductById(productId);
+      const product = await fetchProductByKey(productKey);
       if (product) {
         console.log('Product data:', product);
         const title = product.name['en-US'];

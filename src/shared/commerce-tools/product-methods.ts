@@ -2,8 +2,8 @@ import { createApiBuilderFromCtpClient } from '@commercetools/platform-sdk';
 import type { ProductProjection } from '@commercetools/platform-sdk';
 import { CommerceToolsClient } from './client-builder';
 
-export const fetchProductById = async (
-  productID: string
+export const fetchProductByKey = async (
+  productKey: string
 ): Promise<ProductProjection | undefined> => {
   try {
     const commerceToolsClient = CommerceToolsClient.getInstance();
@@ -13,7 +13,8 @@ export const fetchProductById = async (
     });
     const response = await apiRoot
       .productProjections()
-      .withId({ ID: productID })
+      .withKey({ key: productKey })
+      //.withId({ ID: productID })
       .get()
       .execute();
     return response.body;

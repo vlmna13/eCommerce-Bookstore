@@ -62,9 +62,9 @@ export default class AppRouter {
     let route: Pages;
 
     if (hash.startsWith('/product/')) {
-      const productId = hash.split('/')[2];
-      console.log(`Product ID: ${productId}`);
-      route = new ProductPage(productId);
+      const productKey = hash.split('/')[2];
+      console.log(`Product ID: ${productKey}`);
+      route = new ProductPage(productKey);
     } else if (hash.startsWith('/catalog')) {
       route = this.routes['/catalog'];
     } else if (AppRouter.isRouteKey(hash)) {
