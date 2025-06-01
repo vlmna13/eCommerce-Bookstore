@@ -51,7 +51,10 @@ export default class CatalogView extends BaseComponent<'main'> {
       parameters.priceSortDirection,
       parameters.onPriceSortChange,
       parameters.searchTerm,
-      parameters.onSearchChange
+      parameters.onSearchChange,
+      parameters.minPrice,
+      parameters.maxPrice,
+      parameters.onPriceChange
     );
     this.filtersFormView.show();
   }

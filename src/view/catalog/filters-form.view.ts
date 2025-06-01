@@ -7,6 +7,8 @@ import type { DiscountFilterChangeHandler } from './discount-filter.view';
 import SortToggleView from './sort.toggle.view';
 import type { SortChangeHandler } from './sort.toggle.view';
 import SearchView from './search.view';
+import type { PriceFilterChangeHandler } from './price-filter.view';
+import PriceFilterView from './price-filter.view';
 
 export type FiltersFormViewParameters = {
   authors: Author[];
@@ -18,6 +20,9 @@ export type FiltersFormViewParameters = {
   onPriceSortChange: (direction: 'asc' | 'desc' | null) => void;
   searchTerm: string;
   onSearchChange: (query: string) => void;
+  minPrice?: number;
+  maxPrice?: number;
+  onPriceChange: PriceFilterChangeHandler;
 };
 
 export default class FiltersFormView extends BaseComponent<'form'> {
@@ -26,9 +31,13 @@ export default class FiltersFormView extends BaseComponent<'form'> {
   public titleSortView?: SortToggleView;
   public priceSortView?: SortToggleView;
   public searchView?: SearchView;
+  public priceFilterView?: PriceFilterView;
 
   constructor() {
     super({ tag: 'form', className: ['catalog-filters-form'] });
+    this.getNode().addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
   }
 
   public renderAuthorsAndDiscount(
@@ -40,13 +49,24 @@ export default class FiltersFormView extends BaseComponent<'form'> {
     priceSortDirection: 'asc' | 'desc' | null,
     onPriceSortChange: SortChangeHandler,
     searchTerm: string,
-    onSearchChange: (query: string) => void
+    onSearchChange: (query: string) => void,
+    minPrice?: number,
+    maxPrice?: number,
+    onPriceChange?: PriceFilterChangeHandler
   ): void {
     if (this.authorFilterView) {
       this.authorFilterView.updateAuthors(authors, onAuthorChange);
     } else {
       this.authorFilterView = new AuthorFilterView(authors, onAuthorChange);
       this.getNode().append(this.authorFilterView.getNode());
+    }
+
+    if (!this.priceFilterView && onPriceChange) {
+      this.priceFilterView = new PriceFilterView(onPriceChange);
+      this.getNode().append(this.priceFilterView.getNode());
+    }
+    if (this.priceFilterView) {
+      this.priceFilterView.setValues(minPrice, maxPrice);
     }
 
     if (this.discountFilterView) {
