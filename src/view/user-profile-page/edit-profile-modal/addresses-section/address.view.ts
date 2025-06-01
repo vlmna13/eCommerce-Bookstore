@@ -17,8 +17,15 @@ export default class AddressView extends BaseComponent<'li'> {
       content: `${addressCountry}, ${addressCity}, ${addressStreet}, ${addressPostalCode}`,
     });
 
-    this.addressBtns = new AddressBtns(addressId);
+    this.addressBtns = new AddressBtns(
+      addressId,
+      addressCountry,
+      addressCity,
+      addressStreet,
+      addressPostalCode
+    );
 
+    this.getNode().append(this.addressBtns.editAddressBtn.getNode());
     this.getNode().append(this.addressBtns.deleteBtn.btn.getNode());
     this.getNode().append(this.addressBtns.setDefaultBillingBtn.btn.getNode());
     this.getNode().append(this.addressBtns.setDefaultShippingBtn.btn.getNode());
