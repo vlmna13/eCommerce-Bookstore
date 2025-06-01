@@ -1,9 +1,9 @@
 import BaseComponent from '../../shared/base-component';
 import { ToggleCheckboxComponent } from '../../shared/checkbox.component';
+import './catalog-style.css';
 
 export type AuthorFilterChangeHandler = (selectedAuthors: string[]) => void;
 export type Author = string;
-import './catalog-style.css';
 
 export default class AuthorFilterView extends BaseComponent<'div'> {
   private checkboxes: Map<string, ToggleCheckboxComponent> = new Map();
@@ -31,14 +31,11 @@ export default class AuthorFilterView extends BaseComponent<'div'> {
     authors: Author[],
     onChange: AuthorFilterChangeHandler
   ): void {
-    // Уничтожить старые чекбоксы
     this.checkboxes.forEach((checkbox) => checkbox.destroy());
     this.checkboxes.clear();
-    // Удалить старые DOM-элементы (кроме заголовка)
     while (this.getNode().children.length > 1) {
       this.getNode().lastChild?.remove();
     }
-    // Создать новые чекбоксы
     authors.forEach((author) => {
       const checkbox = new ToggleCheckboxComponent(this.getNode(), author, () =>
         this.emitChange(onChange)

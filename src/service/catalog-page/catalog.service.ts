@@ -3,7 +3,7 @@ import ProductsService from './products.service';
 import CatalogFilterService from './filter.service';
 import AuthorFilterService from './author-filter.service';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
-import type { CatalogFilterState } from './filter.service';
+import type CatalogFilterState from './filter.service';
 import type { Author } from '../../view/catalog/author-filter.view';
 
 export type ParentAndCategoriesResult = {

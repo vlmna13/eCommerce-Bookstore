@@ -42,6 +42,13 @@ export default class FiltersController {
         this.filterState.searchTerm = query;
         this.onChange();
       },
+      minPrice: this.filterState.minPrice,
+      maxPrice: this.filterState.maxPrice,
+      onPriceChange: (min, max) => {
+        this.filterState.minPrice = min;
+        this.filterState.maxPrice = max;
+        this.onChange();
+      },
     });
   }
 

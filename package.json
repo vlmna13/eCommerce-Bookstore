@@ -41,6 +41,6 @@
   "dependencies": {
     "@commercetools/platform-sdk": "^8.9.0",
     "@commercetools/ts-client": "^3.3.0",
-    "swiper": "^11.2.7"
+    "swiper": "^11.2.8"
   }
 }

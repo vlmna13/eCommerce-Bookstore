@@ -1,6 +1,12 @@
 import { createApiBuilderFromCtpClient } from '@commercetools/platform-sdk';
 import type { ProductProjection } from '@commercetools/platform-sdk';
 import { CommerceToolsClient } from '../../shared/commerce-tools/client-builder';
+import PriceFilterService from './price-filter.service';
+import AuthorFilterService from './author-filter.service';
+import DiscountFilterService from './discount-filter.service';
+import CategoryFilterService from './category-filter.service';
+import SortFilterService from './sort-filter.service';
+import PriceSortService from './price-sort.service';
 
 export type CatalogFilterState = {
   categoryId?: string;
@@ -9,6 +15,8 @@ export type CatalogFilterState = {
   titleSortDirection?: 'asc' | 'desc' | null;
   priceSortDirection?: 'asc' | 'desc' | null;
   searchTerm?: string;
+  minPrice?: number;
+  maxPrice?: number;
 };
 
 export default class CatalogFilterService {
@@ -16,74 +24,50 @@ export default class CatalogFilterService {
     filter: CatalogFilterState
   ): Promise<ProductProjection[]> {
     const filters: string[] = [];
-    const sort: string[] = [];
+    const sort = SortFilterService.buildSort(filter);
+    [
+      CategoryFilterService.buildFilter(filter),
+      PriceFilterService.buildFilter(filter),
+      AuthorFilterService.buildFilter(filter),
+    ].forEach((f) => {
+      if (f) filters.push(f);
+    });
 
-    try {
-      if (filter.categoryId) {
-        filters.push(`categories.id:"${filter.categoryId}"`);
-      }
+    const queryArguments: {
+      [key: string]: string | number | boolean | string[];
+    } = {
+      filter: filters,
+      sort,
+      limit: 100,
+    };
 
-      if (filter.authors && filter.authors.length > 0) {
-        if (filter.authors.length === 1) {
-          filters.push(`variants.attributes.author:"${filter.authors[0]}"`);
-        } else {
-          filters.push(
-            `variants.attributes.author:"${filter.authors.join('","')}"`
-          );
-        }
-      }
-
-      if (filter.onlyDiscounted) {
-        filters.push('variants.prices.discounted.exists:true');
-      }
-      if (filter.titleSortDirection) {
-        sort.push(`name.en-US ${filter.titleSortDirection}`);
-      }
-
-      const queryArguments: {
-        [key: string]: string | number | boolean | string[];
-      } = {
-        filter: filters,
-        sort,
-        limit: 100,
-      };
-
-      const searchTerm = (filter.searchTerm ?? '').trim();
-      if (searchTerm.length >= 3) {
-        queryArguments['text.en-US'] = `*${searchTerm}*`;
-        queryArguments['fuzzy'] = true;
-        queryArguments['fuzzyLevel'] = 2;
-      }
-
-      const commerceToolsClient = CommerceToolsClient.getInstance();
-      const client = commerceToolsClient.getClient();
-
-      const response = await createApiBuilderFromCtpClient(client)
-        .withProjectKey({ projectKey: 'bookworms' })
-        .productProjections()
-        .search()
-        .get({ queryArgs: queryArguments })
-        .execute();
-
-      let products = response.body.results;
-      if (filter.priceSortDirection) {
-        products = [...products].sort((a, b) => {
-          const priceA = a.masterVariant.prices?.[0]?.value.centAmount ?? 0;
-          const priceB = b.masterVariant.prices?.[0]?.value.centAmount ?? 0;
-          return filter.priceSortDirection === 'asc'
-            ? priceA - priceB
-            : priceB - priceA;
-        });
-      }
-
-      return products;
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.error('CatalogFilterService error:', error.message);
-      } else {
-        console.error('CatalogFilterService unknown error:', error);
-      }
-      return [];
+    const searchTerm = (filter.searchTerm ?? '').trim();
+    if (searchTerm.length >= 3) {
+      queryArguments['text.en-US'] = `*${searchTerm}*`;
+      queryArguments['fuzzy'] = true;
+      queryArguments['fuzzyLevel'] = 2;
     }
+
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+
+    const response = await createApiBuilderFromCtpClient(client)
+      .withProjectKey({ projectKey: 'bookworms' })
+      .productProjections()
+      .search()
+      .get({ queryArgs: queryArguments })
+      .execute();
+
+    let products = response.body.results;
+    products = DiscountFilterService.filterDiscounted(
+      products,
+      filter.onlyDiscounted
+    );
+    products = PriceSortService.sortByPrice(
+      products,
+      filter.priceSortDirection
+    );
+
+    return products;
   }
 }
