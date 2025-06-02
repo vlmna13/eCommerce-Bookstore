@@ -334,6 +334,29 @@ input[type='number'].catalog-price-filter-max {
   appearance: textfield;
 }
 
+.catalog-recommended-stamp {
+  pointer-events: none;
+  user-select: none;
+
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-60deg);
+
+  width: 140%;
+
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #ff971d;
+  text-align: center;
+  text-shadow: 0 2px 8px #ff971d44; /* убрана белая тень */
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+
+  opacity: 0.45; /* было 0.18, стало ярче */
+}
+
 @media (width <= 550px) {
   .catalog-filters-form,
   .catalog-sort-view,
