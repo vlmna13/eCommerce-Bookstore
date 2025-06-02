@@ -150,6 +150,11 @@
   transition: transform 0.2s;
 }
 
+.recommended-card:hover .recommended-image {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px #ff971d33;
+}
+
 @media (width <= 700px) {
   .main-page {
     flex-direction: column;
