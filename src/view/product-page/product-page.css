@@ -87,6 +87,34 @@
   color: #ff971d;
 }
 
+.back-button-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 60px;
+}
+
+.back-button {
+  cursor: pointer;
+
+  width: 100%;
+  max-width: 200px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border: none;
+  border-radius: 32px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 17px;
+  color: #fff;
+
+  background: #e3c308;
+  box-shadow: 0 4px 26px rgb(0 0 0 / 25%);
+}
+
+.back-button:hover {
+  box-shadow: none;
+}
+
 @media (width <= 768px) {
   .detailed-product-main {
     display: flex;
@@ -128,6 +156,15 @@
   .swiper-button-prev::after,
   .swiper-button-next::after {
     font-size: 1.5em;
+  }
+
+  .back-button-container {
+    margin-top: 40px;
+  }
+
+  .back-button {
+    max-width: 120px;
+    font-size: 15px;
   }
 }
 
