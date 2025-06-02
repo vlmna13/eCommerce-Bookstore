@@ -72,12 +72,17 @@
 
 .bag {
   order: 3;
+
+  width: 40px;
+  height: 40px;
   padding: 8px;
   border-radius: 10px;
 }
 
 .profile-icon {
   order: 2;
+  width: 40px;
+  height: 40px;
   padding: 8px;
 }
 
