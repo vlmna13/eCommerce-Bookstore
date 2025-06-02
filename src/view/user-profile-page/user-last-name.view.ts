@@ -1,0 +1,26 @@
+import BaseComponent from '../../shared/base-component';
+
+export default class UserLastNameView extends BaseComponent<'div'> {
+  public userName: BaseComponent<'div'>;
+
+  constructor(parent: HTMLElement) {
+    super({
+      parentNode: parent,
+      tag: 'div',
+      className: ['info-container'],
+    });
+
+    new BaseComponent({
+      parentNode: this.getNode(),
+      tag: 'div',
+      className: ['info-title'],
+      content: 'Last Name:',
+    });
+
+    this.userName = new BaseComponent({
+      parentNode: this.getNode(),
+      tag: 'div',
+      className: ['user-info'],
+    });
+  }
+}

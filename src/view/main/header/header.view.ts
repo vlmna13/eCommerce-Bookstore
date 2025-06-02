@@ -4,6 +4,7 @@ import NavigationView from './navigation.view';
 import LogoComponent from '../../../components/main/header/logo.component';
 
 export default class HeaderView extends BaseComponent<'header'> {
+  private static instance: HeaderView;
   private navigation: NavigationView;
   private logo: LogoComponent;
 
@@ -17,6 +18,13 @@ export default class HeaderView extends BaseComponent<'header'> {
     this.logo = new LogoComponent();
 
     this.render();
+    if (!HeaderView.instance) {
+      HeaderView.instance = this;
+    }
+  }
+
+  public static getInstance(): HeaderView {
+    return this.instance;
   }
 
   private render(): void {

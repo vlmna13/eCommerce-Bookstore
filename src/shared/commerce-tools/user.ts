@@ -1,3 +1,5 @@
+import type { Address } from '@commercetools/platform-sdk';
+
 class User {
   private static instance: User;
 
@@ -13,11 +15,13 @@ class User {
   public authenticationMode: string | null = null;
   public stores: string[] = [];
   public addresses: {
+    id: string;
     streetName: string;
     city: string;
     postalCode: string;
     country: string;
   }[] = [];
+  public birthday: string | null = null;
 
   private constructor() {}
 
@@ -42,11 +46,13 @@ class User {
     authenticationMode: string;
     stores: string[];
     addresses: {
+      id: string;
       streetName: string;
       city: string;
       postalCode: string;
       country: string;
     }[];
+    birthday: string;
   }): void {
     this.email = data.email;
     this.firstName = data.firstName;
@@ -60,6 +66,7 @@ class User {
     this.authenticationMode = data.authenticationMode;
     this.stores = data.stores;
     this.addresses = data.addresses;
+    this.birthday = data.birthday;
   }
 
   // метод для очистки данных пользователя (например, при выходе из системы)
@@ -76,9 +83,26 @@ class User {
     this.authenticationMode = null;
     this.stores = [];
     this.addresses = [];
+    this.birthday = null;
   }
   public isAuthenticated(): boolean {
     return this.email !== null;
+  }
+
+  public updateAddresses(addresses: Address[]): void {
+    this.addresses = [];
+
+    addresses.forEach((address) => {
+      const newAddress = {
+        id: address.id || '',
+        streetName: address.streetName || '',
+        city: address.city || '',
+        postalCode: address.postalCode || '',
+        country: address.country || '',
+      };
+
+      this.addresses.push(newAddress);
+    });
   }
 }
 

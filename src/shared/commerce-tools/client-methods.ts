@@ -1,10 +1,14 @@
 import { isErrorResponse } from '../is-error-response';
 import { CommerceToolsClient } from './client-builder';
 import {
+  type Category,
   type ClientResponse,
   type CustomerSignInResult,
+  type ProductProjection,
   createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
+import { TokenStoreManage } from './token-store';
+import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export const registerUser = async (userData: {
   email: string;
@@ -32,9 +36,6 @@ export const registerUser = async (userData: {
       defaultShippingAddress: userData.defaultShippingAddress,
       defaultBillingAddress: userData.defaultBillingAddress,
     };
-
-    console.log('Request body:', JSON.stringify(body, null, 2));
-
     const commerceToolsClient = CommerceToolsClient.getInstance();
     const client = commerceToolsClient.getClient();
     const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
@@ -43,11 +44,15 @@ export const registerUser = async (userData: {
     const response = await apiRoot.me().signup().post({ body }).execute();
 
     console.log('User registered successfully:', response.body);
-    commerceToolsClient.createAuthorizedClient(
-      userData.email,
-      userData.password
-    );
-    return response;
+
+    TokenStoreManage.getInstance().set({ token: '', expirationTime: 0 });
+
+    const loginResponse = await loginUser({
+      email: userData.email,
+      password: userData.password,
+    });
+
+    return loginResponse;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
       const emailExistsError = error.body.errors.find(
@@ -87,8 +92,7 @@ export const loginUser = async (userData: {
         },
       })
       .execute();
-
-    console.log('User login successful!', response.body);
+    UserProfileView.getInstance().updateUserPage(response.body.customer);
     return response;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
@@ -103,4 +107,53 @@ export const loginUser = async (userData: {
       'Something went wrong during login. Please try again later.'
     );
   }
+};
+
+export const getAllCategories = async (): Promise<Category[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot.categories().get().execute();
+  return response.body.results;
+};
+
+export const getProductsByCategory = async (
+  categoryId: string
+): Promise<ProductProjection[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot
+    .productProjections()
+    .search()
+    .get({
+      queryArgs: {
+        filter: [`categories.id:"${categoryId}"`],
+        limit: 100,
+      },
+    })
+    .execute();
+  return response.body.results;
+};
+
+export const getRandomProducts = async (
+  count = 4
+): Promise<ProductProjection[]> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const response = await apiRoot.productProjections().get({}).execute();
+
+  const products = response.body.results;
+  const shuffled = products.sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
 };
