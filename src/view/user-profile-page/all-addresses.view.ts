@@ -33,4 +33,8 @@ export default class AllAddressesView extends BaseComponent<'div'> {
       content: `${address.country}, ${address.city}, ${address.streetName}, ${address.postalCode}`,
     });
   }
+
+  public clearAdresses(): void {
+    this.addresses.getNode().textContent = '';
+  }
 }

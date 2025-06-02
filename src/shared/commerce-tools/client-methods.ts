@@ -7,6 +7,8 @@ import {
   type ProductProjection,
   createApiBuilderFromCtpClient,
 } from '@commercetools/platform-sdk';
+import { TokenStoreManage } from './token-store';
+import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export const registerUser = async (userData: {
   email: string;
@@ -40,11 +42,17 @@ export const registerUser = async (userData: {
       projectKey: 'bookworms',
     });
     const response = await apiRoot.me().signup().post({ body }).execute();
-    commerceToolsClient.createAuthorizedClient(
-      userData.email,
-      userData.password
-    );
-    return response;
+
+    console.log('User registered successfully:', response.body);
+
+    TokenStoreManage.getInstance().set({ token: '', expirationTime: 0 });
+
+    const loginResponse = await loginUser({
+      email: userData.email,
+      password: userData.password,
+    });
+
+    return loginResponse;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
       const emailExistsError = error.body.errors.find(
@@ -86,6 +94,7 @@ export const loginUser = async (userData: {
       .execute();
 
     console.log('User login successful!', response.body);
+    UserProfileView.getInstance().updateUserPage(response.body.customer);
     return response;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {

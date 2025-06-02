@@ -45,6 +45,7 @@ export default class AddressesInfoView extends BaseComponent<'section'> {
   }
 
   public updateAllAddresses(addresses: Address[]): void {
+    this.allAddresses.clearAdresses();
     addresses.forEach((address) => this.allAddresses.addAddress(address));
   }
 }

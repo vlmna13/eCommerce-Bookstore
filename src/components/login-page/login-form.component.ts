@@ -11,7 +11,6 @@ import AppRouter from '../../shared/app-router';
 import { loginUser } from '../../shared/commerce-tools/client-methods';
 import User from '../../shared/commerce-tools/user';
 import NavigationView from '../../view/main/header/navigation.view';
-import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export class LoginFormComponent extends BaseComponent<'form'> {
   private emailInput: InputFieldView;
@@ -84,7 +83,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
         lastName: response.body.customer.lastName || '',
         id: response.body.customer.id || '',
         isEmailVerified: response.body.customer.isEmailVerified || false,
-        password: '', // Пароль не сохраняем
+        password: password,
         version: response.body.customer.version || 1,
         createdAt: response.body.customer.createdAt || '',
         lastModifiedAt: response.body.customer.lastModifiedAt || '',
@@ -92,15 +91,16 @@ export class LoginFormComponent extends BaseComponent<'form'> {
           response.body.customer.authenticationMode || 'Password',
         stores: response.body.customer.stores.map((store) => store.key || ''),
         addresses: response.body.customer.addresses.map((address) => ({
+          id: address.id || '',
           streetName: address.streetName || '',
           city: address.city || '',
           postalCode: address.postalCode || '',
           country: address.country || '',
         })),
+        birthday: response.body.customer.dateOfBirth || '',
       });
 
       console.log('User login successful!');
-      UserProfileView.getInstance().updateUserPage(response.body.customer);
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {

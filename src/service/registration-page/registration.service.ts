@@ -7,7 +7,6 @@ import { APP_ROUTES } from '../../shared/enum';
 import { InputFieldView } from '../../shared/input-field.view';
 import NavigationView from '../../view/main/header/navigation.view';
 import type RegistrationFormView from '../../view/registration-page/registration-form.view';
-import UserProfileView from '../../view/user-profile-page/user-profile.view';
 
 export const COUNTRYS_CODE = {
   Belarus: 'BY',
@@ -254,14 +253,15 @@ export default class RegistrationService {
         authenticationMode: response.body.customer.authenticationMode,
         stores: response.body.customer.stores.map((store) => store.key || ''),
         addresses: response.body.customer.addresses.map((address) => ({
+          id: address.id || '',
           streetName: address.streetName || '',
           city: address.city || '',
           postalCode: address.postalCode || '',
           country: address.country || '',
         })),
+        birthday: response.body.customer.dateOfBirth || '',
       });
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
-      UserProfileView.getInstance().updateUserPage(response.body.customer);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {
       this.handleRegistrationError(error);

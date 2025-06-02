@@ -6,7 +6,6 @@ import UserProfilePage from '../pages/user-profile.page';
 import User from './commerce-tools/user';
 import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
-import HeaderView from '../view/main/header/header.view';
 import ProductPage from '../pages/product.page';
 
 type Routes = {
@@ -43,7 +42,6 @@ export default class AppRouter {
   constructor() {
     window.addEventListener('load', () => {
       AppRouter.route();
-      HeaderView.showOnPageChange();
     });
 
     globalThis.addEventListener('hashchange', () => void AppRouter.route());
