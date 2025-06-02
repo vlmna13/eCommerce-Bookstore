@@ -92,8 +92,6 @@ export const loginUser = async (userData: {
         },
       })
       .execute();
-
-    console.log('User login successful!', response.body);
     UserProfileView.getInstance().updateUserPage(response.body.customer);
     return response;
   } catch (error: unknown) {
