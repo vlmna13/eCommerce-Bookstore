@@ -33,6 +33,7 @@
 
 .product-image {
   cursor: pointer;
+  user-select: none;
 
   width: 70%;
   max-width: 400px;
@@ -66,7 +67,7 @@
 
 .discount-price {
   margin-left: 10px;
-  color: red;
+  color: #ff971d;
 }
 
 .swiper {
@@ -107,7 +108,7 @@
   font-size: 17px;
   color: #fff;
 
-  background: #e3c308;
+  background: #ff971d;
   box-shadow: 0 4px 26px rgb(0 0 0 / 25%);
 }
 

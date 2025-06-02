@@ -15,6 +15,19 @@ export default class ProductView extends BaseComponent<'div'> {
     this.productKey = product.key;
     if (this.productKey)
       ProductService.handleProductClick(this, this.productKey);
+    const isRecommended = product.masterVariant.attributes?.some(
+      (attribute) => attribute.name === 'recomended'
+    );
+    if (isRecommended) {
+      const stamp = new BaseComponent({
+        tag: 'div',
+        className: ['catalog-recommended-stamp'],
+        content: 'RECOMMENDED',
+      });
+      this.getNode().style.position = 'relative';
+      this.getNode().append(stamp.getNode());
+    }
+
     this.render(product);
   }
 
@@ -125,10 +138,6 @@ export default class ProductView extends BaseComponent<'div'> {
       content: price,
     }).getNode();
   }
-
-  //public getProductId(): string {
-  // return this.productId;
-  //}
 
   private render(product: ProductProjection): void {
     this.getNode().append(
