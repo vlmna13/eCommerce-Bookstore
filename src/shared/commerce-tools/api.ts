@@ -1,4 +1,3 @@
-//
 export const CTP_PROJECT_KEY = 'bookworms';
 export const CTP_CLIENT_SECRET = 'KFEAcvtrpiMD29vel9r1b5ks30OybwRW';
 export const CTP_CLIENT_ID = 'L3FoFEfXDH0zXlKGpnpzJsHc';
