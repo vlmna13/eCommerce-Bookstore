@@ -1,3 +1,4 @@
+import { AddButtonService } from '../../service/product-page/add-button.service';
 import BaseComponent from '../../shared/base-component';
 import { AddButtonView } from './product-add-button.view';
 import { RemoveButtonView } from './product-remove-button.view';
@@ -13,6 +14,7 @@ export class ButtonContainerView extends BaseComponent<'div'> {
     });
 
     this.addButton = new AddButtonView(productId);
+    new AddButtonService(this.addButton);
     this.removeButton = new RemoveButtonView(productId);
     this.render();
   }
