@@ -9,6 +9,7 @@ import { ProductAuthorView } from './product-author.view';
 import { ProductYearView } from './product-year.view';
 import './product-page.css';
 import { BackButtonView } from './product-back-button.view';
+import { ButtonContainerView } from './product-container-button.view';
 
 export default class ProductDetailedView extends BaseComponent<'div'> {
   private titleView: ProductTitleView;
@@ -18,6 +19,7 @@ export default class ProductDetailedView extends BaseComponent<'div'> {
   private descriptionView: ProductDescriptionView;
   private priceView: ProductPriceView;
   private buttonView: BackButtonView;
+  private buttonContainerView: ButtonContainerView;
 
   constructor(productData: ProductData) {
     super({
@@ -33,6 +35,7 @@ export default class ProductDetailedView extends BaseComponent<'div'> {
       productData.price ?? 0,
       productData.discountPrice ?? 0
     );
+    this.buttonContainerView = new ButtonContainerView(productData.productId);
     this.buttonView = new BackButtonView();
     this.buttonView.handleButtonClick();
     this.render();
@@ -46,6 +49,7 @@ export default class ProductDetailedView extends BaseComponent<'div'> {
       this.numberPagesView.getNode(),
       this.descriptionView.getNode(),
       this.priceView.getNode(),
+      this.buttonContainerView.getNode(),
       this.buttonView.getNode()
     );
   }
