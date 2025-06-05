@@ -3,25 +3,28 @@ import {
   addProductToCart,
   isProductInCart,
 } from '../../shared/commerce-tools/product-methods';
+import type { RemoveButtonView } from '../../view/product-page/product-remove-button.view';
 
 export class AddButtonService {
-  constructor(button: AddButtonView) {
-    const buttonNode = button.getNode();
-    void AddButtonService.initializeButtonState(button);
+  private removeButton?: RemoveButtonView;
+  constructor(addButton: AddButtonView, removeButton?: RemoveButtonView) {
+    this.removeButton = removeButton;
+    const buttonNode = addButton.getNode();
+    void AddButtonService.initializeButtonState(addButton, this.removeButton);
     buttonNode.addEventListener('click', (event) => {
       event.stopPropagation();
-      console.log(
-        'Add to Cart button clicked for product:',
-        button.getProductId()
-      );
-      void AddButtonService.handleButtonClick(button);
+      void AddButtonService.handleButtonClick(addButton, this.removeButton);
     });
   }
 
-  private static async handleButtonClick(button: AddButtonView): Promise<void> {
+  private static async handleButtonClick(
+    addButton: AddButtonView,
+    removeButton?: RemoveButtonView
+  ): Promise<void> {
     try {
-      await addProductToCart(button.getProductId(), 1);
-      button.disable();
+      await addProductToCart(addButton.getProductId(), 1);
+      addButton.disable();
+      removeButton?.enable();
     } catch (error) {
       if (error instanceof Error) {
         console.log('Product is already in the cart.');
@@ -30,16 +33,19 @@ export class AddButtonService {
   }
 
   private static async initializeButtonState(
-    button: AddButtonView
+    addButton: AddButtonView,
+    removeButton?: RemoveButtonView
   ): Promise<void> {
     try {
-      const productId = button.getProductId();
+      const productId = addButton.getProductId();
       const isInCart = await isProductInCart(productId);
 
       if (isInCart) {
-        button.disable();
+        addButton.disable();
+        removeButton?.enable();
       } else {
-        button.enable();
+        addButton.enable();
+        removeButton?.disable();
       }
     } catch (error) {
       console.error('Error initializing button state:', error);

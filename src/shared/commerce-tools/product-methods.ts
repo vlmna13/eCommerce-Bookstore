@@ -82,7 +82,6 @@ export const getAuthorizedCart = async (): Promise<Cart | null> => {
 
   try {
     const response = await apiRoot.me().activeCart().get().execute();
-    console.log('Cart fetched successfully:', response.body);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart:', error);
@@ -169,7 +168,6 @@ export const getAnonymousCart = async (): Promise<Cart | null> => {
       .withId({ ID: cartId })
       .get()
       .execute();
-    console.log('Cart fetched successfully by ID:', response.body);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart by ID:', error);
@@ -191,4 +189,53 @@ export const isProductInCart = async (productId: string): Promise<boolean> => {
   return cart.lineItems.some(
     (lineItem: LineItem) => lineItem.productId === productId
   );
+};
+
+export const removeProductFromCart = async (
+  productId: string
+): Promise<Cart> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+
+  const isLoggedIn = commerceToolsClient.isUserLoggedIn();
+  const cart = isLoggedIn
+    ? await getAuthorizedCart()
+    : await getAnonymousCart();
+
+  if (!cart) {
+    throw new Error('No active cart found.');
+  }
+
+  const lineItem = cart.lineItems.find(
+    (lineItem: LineItem) => lineItem.productId === productId
+  );
+
+  if (!lineItem) {
+    throw new Error('Product not found in the cart.');
+  }
+
+  try {
+    const response = await apiRoot
+      .carts()
+      .withId({ ID: cart.id })
+      .post({
+        body: {
+          version: cart.version,
+          actions: [
+            {
+              action: 'removeLineItem',
+              lineItemId: lineItem.id,
+            },
+          ],
+        },
+      })
+      .execute();
+    console.log('Product removed from cart successfully:', response.body);
+    return response.body;
+  } catch {
+    throw new Error('Failed to remove product from cart.');
+  }
 };
