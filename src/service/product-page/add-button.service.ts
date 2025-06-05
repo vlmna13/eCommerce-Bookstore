@@ -15,11 +15,10 @@ export class AddButtonService {
 
   private static async handleButtonClick(button: AddButtonView): Promise<void> {
     try {
-      const updatedCart = await addProductToCart(button.getProductId(), 1);
-      console.log('Product added to cart successfully:', updatedCart);
+      await addProductToCart(button.getProductId(), 1);
     } catch (error) {
       if (error instanceof Error) {
-        console.error('Error adding product to cart:', error.message);
+        console.log('Product is already in the cart.');
       }
     }
   }

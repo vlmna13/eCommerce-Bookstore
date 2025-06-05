@@ -16,6 +16,7 @@ import {
 export class CommerceToolsClient {
   private static instance: CommerceToolsClient;
   private client: Client | null = null;
+  private isLoggedIn: boolean = false;
 
   private constructor() {}
 
@@ -76,6 +77,7 @@ export class CommerceToolsClient {
       })
       .withLoggerMiddleware()
       .build();
+    this.isLoggedIn = true;
     console.log('Authorized client created:', this.client);
   }
 
@@ -86,5 +88,9 @@ export class CommerceToolsClient {
       );
     }
     return this.client;
+  }
+
+  public isUserLoggedIn(): boolean {
+    return this.isLoggedIn;
   }
 }

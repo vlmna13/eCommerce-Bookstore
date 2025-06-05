@@ -5,6 +5,7 @@ import type {
   LineItem,
 } from '@commercetools/platform-sdk';
 import { CommerceToolsClient } from './client-builder';
+import { CartState } from './cart';
 
 export const fetchProductByKey = async (
   productKey: string
@@ -27,7 +28,52 @@ export const fetchProductByKey = async (
   }
 };
 
-export const getCart = async (): Promise<Cart | null> => {
+export const createAnonymousCart = async (): Promise<Cart> => {
+  try {
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
+    const response = await apiRoot
+      .carts()
+      .post({
+        body: { currency: 'USD' },
+      })
+      .execute();
+    console.log('Anonymous cart created:', response.body);
+    const cartState = CartState.getInstance();
+    cartState.setCartId(response.body.id);
+    return response.body;
+  } catch (error) {
+    console.error('Error creating anonymous cart:', error);
+    throw new Error('Failed to create anonymous cart.');
+  }
+};
+
+export const createAuthorizedCart = async (): Promise<Cart> => {
+  try {
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
+    const response = await apiRoot
+      .me()
+      .carts()
+      .post({
+        body: { currency: 'USD' },
+      })
+      .execute();
+    console.log('Authorized cart created:', response.body);
+    return response.body;
+  } catch (error) {
+    console.error('Error creating authorized cart:', error);
+    throw new Error('Failed to create authorized cart.');
+  }
+};
+
+export const getAuthorizedCart = async (): Promise<Cart | null> => {
   const commerceToolsClient = CommerceToolsClient.getInstance();
   const client = commerceToolsClient.getClient();
   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
@@ -53,19 +99,31 @@ export const addProductToCart = async (
   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
     projectKey: 'bookworms',
   });
+  let cart;
+  const isLoggedIn = commerceToolsClient.isUserLoggedIn();
+  if (isLoggedIn) {
+    cart = await getAuthorizedCart();
+    if (!cart) {
+      console.log(
+        'No active cart found for logged-in user. Creating a new cart...'
+      );
+      cart = await createAuthorizedCart();
+    }
+  } else {
+    cart = await getAnonymousCart();
 
-  const cart = await getCart();
-
-  if (!cart) {
-    throw new Error('No active cart found. Please create a cart first.');
+    if (!cart) {
+      console.log(
+        'No active cart found for anonymous user. Creating a new cart...'
+      );
+      cart = await createAnonymousCart();
+    }
   }
 
   const isProductInCart = cart.lineItems.some(
     (lineItem: LineItem) => lineItem.productId === productId
   );
-
   if (isProductInCart) {
-    console.log('Product is already in the cart.');
     throw new Error('Product is already in the cart.');
   }
 
@@ -88,8 +146,33 @@ export const addProductToCart = async (
       .execute();
     console.log('Product added to cart successfully:', response.body);
     return response.body;
-  } catch (error) {
-    console.error('Error adding product to cart:', error);
+  } catch {
     throw new Error('Failed to add product to cart.');
+  }
+};
+
+export const getAnonymousCart = async (): Promise<Cart | null> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+  const cartState = CartState.getInstance();
+  const cartId = cartState.getCartId();
+
+  if (!cartId) {
+    return null;
+  }
+  try {
+    const response = await apiRoot
+      .carts()
+      .withId({ ID: cartId })
+      .get()
+      .execute();
+    console.log('Cart fetched successfully by ID:', response.body);
+    return response.body;
+  } catch (error) {
+    console.error('Error fetching cart by ID:', error);
+    return null;
   }
 };
