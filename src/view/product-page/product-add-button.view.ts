@@ -6,13 +6,23 @@ export class AddButtonView extends BaseComponent<'button'> {
     super({
       tag: 'button',
       className: ['add-button'],
-      content: 'Add to Cart',
+      content: 'In Cart',
     });
     this.productId = productId;
-    this.getProductId();
+    this.getNode().disabled = true;
   }
 
   public getProductId(): string {
     return this.productId;
+  }
+
+  public enable(): void {
+    this.getNode().disabled = false;
+    this.getNode().textContent = 'Add to Cart';
+  }
+
+  public disable(): void {
+    this.getNode().disabled = true;
+    this.getNode().textContent = 'In Cart';
   }
 }

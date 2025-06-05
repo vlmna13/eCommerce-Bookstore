@@ -176,3 +176,19 @@ export const getAnonymousCart = async (): Promise<Cart | null> => {
     return null;
   }
 };
+
+export const isProductInCart = async (productId: string): Promise<boolean> => {
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const isLoggedIn = commerceToolsClient.isUserLoggedIn();
+  const cart = isLoggedIn
+    ? await getAuthorizedCart()
+    : await getAnonymousCart();
+
+  if (!cart) {
+    return false;
+  }
+
+  return cart.lineItems.some(
+    (lineItem: LineItem) => lineItem.productId === productId
+  );
+};

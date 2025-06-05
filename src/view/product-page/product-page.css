@@ -94,7 +94,14 @@
   margin-top: 60px;
 }
 
-.back-button {
+.button-container {
+  display: flex;
+  gap: 10px;
+}
+
+.back-button,
+.add-button,
+.remove-button {
   cursor: pointer;
 
   width: 100%;
@@ -112,7 +119,15 @@
   box-shadow: 0 4px 26px rgb(0 0 0 / 25%);
 }
 
-.back-button:hover {
+.add-button:disabled,
+.remove-button:disabled {
+  cursor: not-allowed;
+  background: #ccc;
+}
+
+.back-button:hover,
+.add-button:not(:disabled):hover,
+.remove-button:not(:disabled):hover {
   box-shadow: none;
 }
 
