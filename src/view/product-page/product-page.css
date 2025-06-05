@@ -178,9 +178,19 @@
     margin-top: 40px;
   }
 
-  .back-button {
-    max-width: 120px;
+  .back-button,
+  .add-button,
+  .remove-button {
+    max-width: 140px;
     font-size: 15px;
+  }
+}
+
+@media (width <= 370px) {
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 }
 

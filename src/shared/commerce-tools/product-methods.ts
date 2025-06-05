@@ -98,25 +98,14 @@ export const addProductToCart = async (
   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
     projectKey: 'bookworms',
   });
-  let cart;
-  const isLoggedIn = commerceToolsClient.isUserLoggedIn();
-  if (isLoggedIn) {
-    cart = await getAuthorizedCart();
-    if (!cart) {
-      console.log(
-        'No active cart found for logged-in user. Creating a new cart...'
-      );
-      cart = await createAuthorizedCart();
-    }
-  } else {
-    cart = await getAnonymousCart();
 
-    if (!cart) {
-      console.log(
-        'No active cart found for anonymous user. Creating a new cart...'
-      );
-      cart = await createAnonymousCart();
-    }
+  const isLoggedIn = commerceToolsClient.isUserLoggedIn();
+  let cart = isLoggedIn ? await getAuthorizedCart() : await getAnonymousCart();
+  if (!cart) {
+    console.log('No active cart found for user. Creating a new cart...');
+    cart = isLoggedIn
+      ? await createAuthorizedCart()
+      : await createAnonymousCart();
   }
 
   const isProductInCart = cart.lineItems.some(
