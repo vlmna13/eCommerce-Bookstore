@@ -8,7 +8,8 @@ export class AddButtonService {
   constructor(button: AddButtonView) {
     const buttonNode = button.getNode();
     void AddButtonService.initializeButtonState(button);
-    buttonNode.addEventListener('click', () => {
+    buttonNode.addEventListener('click', (event) => {
+      event.stopPropagation();
       console.log(
         'Add to Cart button clicked for product:',
         button.getProductId()
