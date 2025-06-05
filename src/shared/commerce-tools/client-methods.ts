@@ -129,12 +129,12 @@ export const registerUser = async (userData: {
     };
     const response = await apiRoot.me().signup().post({ body }).execute();
     console.log('User registered successfully:', response.body);
-    await CommerceToolsClient.getInstance().createAnonymousClient();
+    CommerceToolsClient.getInstance().createAnonymousClient();
     const loginResponse = await loginUser({
       email: userData.email,
       password: userData.password,
     });
-    await CommerceToolsClient.getInstance().createAuthorizedClient(
+    CommerceToolsClient.getInstance().createAuthorizedClient(
       userData.email,
       userData.password
     );

@@ -102,10 +102,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       });
 
       console.log('User login successful!');
-      await CommerceToolsClient.getInstance().createAuthorizedClient(
-        email,
-        password
-      );
+      CommerceToolsClient.getInstance().createAuthorizedClient(email, password);
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {

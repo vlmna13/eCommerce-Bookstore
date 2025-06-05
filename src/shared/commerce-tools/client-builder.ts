@@ -13,8 +13,6 @@ import {
   CTP_API_URL,
   CTP_SCOPES,
 } from './api';
-import { createApiBuilderFromCtpClient } from '@commercetools/platform-sdk';
-
 export class CommerceToolsClient {
   private static instance: CommerceToolsClient;
   private client: Client | null = null;
@@ -28,7 +26,7 @@ export class CommerceToolsClient {
     return CommerceToolsClient.instance;
   }
 
-  public async createAnonymousClient(): Promise<void> {
+  public createAnonymousClient(): void {
     const scopesArray = CTP_SCOPES.split(' ');
 
     const authMiddlewareOptions: AuthMiddlewareOptions = {
@@ -55,28 +53,9 @@ export class CommerceToolsClient {
       .build();
 
     console.log('Anonymous client created:', this.client);
-    try {
-      const apiRoot = createApiBuilderFromCtpClient(this.client).withProjectKey(
-        {
-          projectKey: CTP_PROJECT_KEY,
-        }
-      );
-      const response = await apiRoot
-        .carts()
-        .post({
-          body: { currency: 'USD' },
-        })
-        .execute();
-      console.log('Anonymous cart created:', response.body);
-    } catch (error) {
-      console.error('Error creating anonymous cart:', error);
-    }
   }
 
-  public async createAuthorizedClient(
-    email: string,
-    password: string
-  ): Promise<void> {
+  public createAuthorizedClient(email: string, password: string): void {
     this.client = new ClientBuilder()
       .withPasswordFlow({
         host: CTP_AUTH_URL,
@@ -97,25 +76,7 @@ export class CommerceToolsClient {
       })
       .withLoggerMiddleware()
       .build();
-
     console.log('Authorized client created:', this.client);
-    try {
-      const apiRoot = createApiBuilderFromCtpClient(this.client).withProjectKey(
-        {
-          projectKey: CTP_PROJECT_KEY,
-        }
-      );
-      const response = await apiRoot
-        .me()
-        .carts()
-        .post({
-          body: { currency: 'USD' },
-        })
-        .execute();
-      console.log('User cart created:', response.body);
-    } catch (error) {
-      console.error('Error creating user cart:', error);
-    }
   }
 
   public getClient(): Client {
