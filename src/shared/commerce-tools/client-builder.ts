@@ -52,7 +52,7 @@ export class CommerceToolsClient {
       .withHttpMiddleware(httpMiddlewareOptions)
       .withLoggerMiddleware()
       .build();
-
+    this.isLoggedIn = false;
     console.log('Anonymous client created:', this.client);
   }
 
