@@ -65,6 +65,8 @@ export const createAuthorizedCart = async (): Promise<Cart> => {
         body: { currency: 'USD' },
       })
       .execute();
+    const cartState = CartState.getInstance();
+    cartState.setCartId(response.body.id);
     console.log('Authorized cart created:', response.body);
     return response.body;
   } catch (error) {
@@ -79,9 +81,15 @@ export const getAuthorizedCart = async (): Promise<Cart | null> => {
   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
     projectKey: 'bookworms',
   });
+  const cartState = CartState.getInstance();
+  const cartId = cartState.getCartId();
 
+  if (!cartId) {
+    return null;
+  }
   try {
     const response = await apiRoot.me().activeCart().get().execute();
+    cartState.setCartId(response.body.id);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart:', error);
@@ -133,6 +141,8 @@ export const addProductToCart = async (
       })
       .execute();
     console.log('Product added to cart successfully:', response.body);
+    const cartState = CartState.getInstance();
+    cartState.setCartId(response.body.id);
     return response.body;
   } catch {
     throw new Error('Failed to add product to cart.');
@@ -223,6 +233,8 @@ export const removeProductFromCart = async (
       })
       .execute();
     console.log('Product removed from cart successfully:', response.body);
+    const cartState = CartState.getInstance();
+    cartState.setCartId(response.body.id);
     return response.body;
   } catch {
     throw new Error('Failed to remove product from cart.');
