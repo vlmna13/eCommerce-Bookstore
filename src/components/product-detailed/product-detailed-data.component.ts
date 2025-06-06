@@ -1,6 +1,7 @@
 import { fetchProductByKey } from '../../shared/commerce-tools/product-methods';
 
 export type ProductData = {
+  productId: string;
   title: string;
   author: string;
   year: string;
@@ -23,6 +24,7 @@ export default class DetailedProductDataComponent {
       const product = await fetchProductByKey(productKey);
       if (product) {
         console.log('Product data:', product);
+        const productId = product.id;
         const title = product.name['en-US'];
         const description = product.description?.['en-US'];
         const attributes: Attribute[] | undefined =
@@ -48,6 +50,7 @@ export default class DetailedProductDataComponent {
         const images = product.masterVariant.images?.map((image) => image.url);
         return description && images
           ? {
+              productId,
               title,
               author: `Author: ${author}`,
               year: `Year of publication: ${year}`,

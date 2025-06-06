@@ -9,6 +9,7 @@ import {
 } from '@commercetools/platform-sdk';
 import UserProfileView from '../../view/user-profile-page/user-profile.view';
 import User from './user';
+import { createAuthorizedCart } from './product-methods';
 
 export const getAllCategories = async (): Promise<Category[]> => {
   const commerceToolsClient = CommerceToolsClient.getInstance();
@@ -80,6 +81,8 @@ export const loginUser = async (userData: {
       })
       .execute();
     UserProfileView.getInstance().updateUserPage(response.body.customer);
+    const cart = await createAuthorizedCart();
+    console.log('Cart created after login:', cart);
     return response;
   } catch (error: unknown) {
     if (isErrorResponse(error) && Array.isArray(error.body.errors)) {
@@ -129,12 +132,12 @@ export const registerUser = async (userData: {
     };
     const response = await apiRoot.me().signup().post({ body }).execute();
     console.log('User registered successfully:', response.body);
-    await CommerceToolsClient.getInstance().createAnonymousClient();
+    CommerceToolsClient.getInstance().createAnonymousClient();
     const loginResponse = await loginUser({
       email: userData.email,
       password: userData.password,
     });
-    await CommerceToolsClient.getInstance().createAuthorizedClient(
+    CommerceToolsClient.getInstance().createAuthorizedClient(
       userData.email,
       userData.password
     );

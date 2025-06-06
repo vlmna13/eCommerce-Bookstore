@@ -3,6 +3,8 @@ import BaseComponent from '../../shared/base-component';
 import './catalog-style.css';
 
 import ProductService from '../../service/catalog-page/product.service';
+import { AddButtonView } from '../product-page/product-add-button.view';
+import { AddButtonService } from '../../service/product-page/add-button.service';
 
 export default class ProductView extends BaseComponent<'div'> {
   private productKey: string | undefined = '';
@@ -140,12 +142,15 @@ export default class ProductView extends BaseComponent<'div'> {
   }
 
   private render(product: ProductProjection): void {
+    const addButton = new AddButtonView(product.id);
+    new AddButtonService(addButton);
     this.getNode().append(
       ProductView.createImage(product),
       ProductView.createTitle(product),
       ProductView.createAuthor(product),
       ProductView.createDescription(product),
-      ProductView.createPrice(product)
+      ProductView.createPrice(product),
+      addButton.getNode()
     );
   }
 }
