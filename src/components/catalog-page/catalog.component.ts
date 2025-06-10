@@ -57,10 +57,7 @@ export default class CatalogComponent {
 
     let products: ProductProjection[] = [];
     try {
-      const result = await CatalogService.getProductsForView(
-        parent,
-        currentCategories
-      );
+      const result = await CatalogService.getProductsForView(parent);
       products = result.products;
       this.view.productsView.setProducts(products);
     } catch {

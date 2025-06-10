@@ -41,10 +41,9 @@ export default class CatalogService {
   }
 
   public static async getProductsForView(
-    parent: Category | undefined,
-    currentCategories: Category[]
+    parent: Category | undefined
   ): Promise<{ products: ProductProjection[]; message?: string }> {
-    return ProductsService.getProductsForView(parent, currentCategories);
+    return ProductsService.getProductsForView(parent);
   }
   public static async getFilteredProducts(
     filterState: CatalogFilterState
