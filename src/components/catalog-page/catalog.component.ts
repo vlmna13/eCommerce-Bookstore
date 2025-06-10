@@ -56,27 +56,27 @@ export default class CatalogComponent {
     this.updateBreadcrumbs();
 
     let products: ProductProjection[] = [];
-    let message: string = '';
     try {
       const result = await CatalogService.getProductsForView(
         parent,
         currentCategories
       );
       products = result.products;
-      message = result.message ?? '';
-      this.view.productsView.setProducts(products, message);
+      this.view.productsView.setProducts(products);
     } catch {
       this.view.productsView.showError('Error loading items. Try again later.');
       this.filtersController.clear(this.view);
       return;
     }
 
-    if (parent && currentCategories.length === 0) {
-      const authors = CatalogService.getAuthorsFromProducts(products);
-      this.filtersController.render(authors, this.view);
-    } else {
-      this.filtersController.clear(this.view);
-    }
+    // if (parent && currentCategories.length === 0) {
+    //   const authors = CatalogService.getAuthorsFromProducts(products);
+    //   this.filtersController.render(authors, this.view);
+    // } else {
+    //   this.filtersController.clear(this.view);
+    // }
+    const authors = CatalogService.getAuthorsFromProducts(products);
+    this.filtersController.render(authors, this.view);
   }
 
   private updateBreadcrumbs(): void {
