@@ -44,20 +44,37 @@ export const getProductsByCategory = async (
   return response.body.results;
 };
 
-export const getRandomProducts = async (
-  count = 4
-): Promise<ProductProjection[]> => {
+// export const getRandomProducts = async (
+//   count = 4
+// ): Promise<ProductProjection[]> => {
+//   const commerceToolsClient = CommerceToolsClient.getInstance();
+//   const client = commerceToolsClient.getClient();
+//   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+//     projectKey: 'bookworms',
+//   });
+
+//   const response = await apiRoot.productProjections().get({}).execute();
+
+//   const products = response.body.results;
+//   const shuffled = products.sort(() => Math.random() - 0.5);
+//   return shuffled.slice(0, count);
+// };
+
+export const getAllProducts = async (): Promise<ProductProjection[]> => {
   const commerceToolsClient = CommerceToolsClient.getInstance();
   const client = commerceToolsClient.getClient();
   const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
     projectKey: 'bookworms',
   });
-
-  const response = await apiRoot.productProjections().get({}).execute();
-
-  const products = response.body.results;
-  const shuffled = products.sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count);
+  const response = await apiRoot
+    .productProjections()
+    .get({
+      queryArgs: {
+        limit: 100,
+      },
+    })
+    .execute();
+  return response.body.results;
 };
 
 export const loginUser = async (userData: {
