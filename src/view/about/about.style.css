@@ -1,0 +1,172 @@
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1440px;
+  padding: 10px;
+}
+
+.about-title {
+  margin-bottom: 16px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 2.2em;
+  color: #ff971d;
+  letter-spacing: 1px;
+}
+
+.developers-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.developer-info-title {
+  margin-right: 4px;
+  font-family: Rubik, sans-serif;
+  font-weight: bold;
+  color: #ff971d;
+}
+
+.developer-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+
+  min-width: 320px;
+  max-width: 480px;
+  padding: 10px;
+  border: 1px solid #ff971d;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 8px 0 #ff971d22;
+}
+
+.developer-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.developer-name {
+  font-family: Rubik, sans-serif;
+  font-size: 1.4em;
+  color: #222;
+}
+
+.developer-role {
+  font-family: Rubik, sans-serif;
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #ff971d;
+}
+
+.developer-github {
+  margin-left: 4px;
+
+  font-size: 1em;
+  color: #222;
+  text-decoration: underline;
+
+  transition: color 0.2s;
+}
+
+.developer-github:hover {
+  color: #ff971d;
+}
+
+.developer-biografy {
+  font-family: Rubik, sans-serif;
+  font-size: 1em;
+  color: #444;
+}
+
+.developer-quote {
+  margin: 4px 0 8px;
+  padding: 8px 16px;
+  border-left: 4px solid #ff971d;
+  border-radius: 4px;
+
+  font-style: italic;
+  color: #888;
+
+  background: #fff3e0;
+}
+
+.developer-books-title {
+  margin-top: 8px;
+  margin-bottom: 2px;
+  font-size: 1.05em;
+  color: #ff971d;
+}
+
+.developer-books-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.developer-book-item {
+  margin-bottom: 2px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 0.98em;
+  color: #333;
+  list-style: disc;
+}
+
+.developer-biography {
+  font-family: Rubik, sans-serif;
+}
+
+.developer-img {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  border: 2px solid #ff971d;
+  border-radius: 50%;
+
+  object-fit: cover;
+  background: #fff;
+}
+
+li {
+  list-style: none;
+}
+
+* {
+  font-family: Rubik, sans-serif;
+}
+
+.team-interaction {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 32px;
+  padding: 16px 24px;
+  border-radius: 8px;
+}
+
+.team-interaction-title {
+  margin-bottom: 8px;
+  font-size: 1.2em;
+  color: #ff971d;
+}
+
+.team-interaction-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.team-interaction-item {
+  margin-bottom: 6px;
+  font-size: 1em;
+  color: #444;
+  list-style: disc;
+}
