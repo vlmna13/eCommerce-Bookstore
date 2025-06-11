@@ -28,7 +28,7 @@ export const developers = [
       'Pride and Prejudice',
       'Les Miserables',
     ],
-    img: './al.jpeg',
+    img: './nat.png',
   },
   {
     name: 'Alina Stepanenko',
