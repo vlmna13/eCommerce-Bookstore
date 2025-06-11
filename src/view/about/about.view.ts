@@ -1,8 +1,9 @@
 import BaseComponent from '../../shared/base-component';
 import { developers } from './information';
 import { DeveloperView } from './developer.view';
-import './about.style.css';
 import { TeamInteractionView } from './team-interaction.view';
+import { FooterView } from './footer.view';
+import './about.style.css';
 
 export class AboutView extends BaseComponent<'main'> {
   constructor() {
@@ -29,10 +30,13 @@ export class AboutView extends BaseComponent<'main'> {
       developersWrapper.getNode().append(developerView.getNode());
     });
 
+    const footer = new FooterView();
+
     this.getNode().append(
       title.getNode(),
       teamInteraction.getNode(),
-      developersWrapper.getNode()
+      developersWrapper.getNode(),
+      footer.getNode()
     );
   }
 }
