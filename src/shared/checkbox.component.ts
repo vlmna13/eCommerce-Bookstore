@@ -32,6 +32,10 @@ export class ToggleCheckboxComponent extends BaseComponent<'label'> {
     return this.checkbox.getNode().checked;
   }
 
+  public setChecked(value: boolean): void {
+    this.checkbox.getNode().checked = value;
+  }
+
   public getCheckboxNode(): HTMLInputElement {
     return this.checkbox.getNode();
   }

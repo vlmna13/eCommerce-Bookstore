@@ -2,12 +2,13 @@ import BaseComponent from '../../shared/base-component';
 import { TitleComponent } from '../../components/catalog-page/title.component';
 import CategoriesView from './categories.view';
 import BreadcrumbsView from './breadcrumbs.view';
-import type { Category } from '@commercetools/platform-sdk';
+import type { Category, ProductProjection } from '@commercetools/platform-sdk';
 import type { Breadcrumb } from './breadcrumbs.view';
 import ProductsView from './products.view';
 import FiltersFormView from './filters-form.view';
 import type { FiltersFormViewParameters } from './filters-form.view';
 import './catalog-style.css';
+
 export default class CatalogView extends BaseComponent<'main'> {
   public readonly categoriesView: CategoriesView;
   public readonly titleView: TitleComponent;
@@ -15,6 +16,7 @@ export default class CatalogView extends BaseComponent<'main'> {
   public productsView: ProductsView;
   private filtersFormView: FiltersFormView;
   private content: BaseComponent<'div'>;
+  private mainWrapper: BaseComponent<'div'>;
 
   constructor(onCategoryClick: (category: Category) => void) {
     super({ tag: 'main', className: ['catalog-page-wrapper'] });
@@ -31,19 +33,26 @@ export default class CatalogView extends BaseComponent<'main'> {
     this.filtersFormView = new FiltersFormView();
     this.productsView = new ProductsView();
 
+    this.mainWrapper = new BaseComponent<'div'>({
+      tag: 'div',
+      className: ['catalog-main-wrapper'],
+    });
+    this.mainWrapper.getNode().append(this.productsView.getNode());
     this.content = new BaseComponent<'div'>({
       tag: 'div',
       className: ['catalog-content'],
     });
     this.content
       .getNode()
-      .append(this.filtersFormView.getNode(), this.productsView.getNode());
+      .append(this.filtersFormView.getNode(), this.mainWrapper.getNode());
+
     this.getNode().append(this.content.getNode());
   }
 
   public setFiltersForm(parameters: FiltersFormViewParameters): void {
     this.filtersFormView.renderAuthorsAndDiscount(
       parameters.authors,
+      parameters.selectedAuthors,
       parameters.onAuthorChange,
       parameters.onDiscountChange,
       parameters.titleSortDirection,
@@ -78,6 +87,14 @@ export default class CatalogView extends BaseComponent<'main'> {
   public clearFiltersForm(): void {
     this.filtersFormView.clear();
     this.filtersFormView.hide();
+  }
+
+  public setProducts(products: ProductProjection[]): void {
+    this.productsView.setProducts(products);
+  }
+
+  public setPagination(paginationNode: HTMLElement): void {
+    this.mainWrapper.getNode().append(paginationNode);
   }
 
   public showError(message: string): void {

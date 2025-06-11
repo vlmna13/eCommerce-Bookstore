@@ -190,7 +190,6 @@
 .catalog-author-filter,
 .catalog-discount-filter,
 .catalog-sort-view {
-  /* max-width: 320px; */
   margin-bottom: 16px;
   padding-bottom: 16px;
   border-bottom: 2px solid #ddd;
@@ -371,11 +370,65 @@ input[type='number'].catalog-price-filter-max {
 
   background-color: transparent;
 
-  transition: background 0.2s;
+  transition: background-color 0.2s;
+}
+
+.catalog-main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
 }
 
 .catalog-author-show-more-btn:hover {
   background: #ff971d22;
+}
+
+.catalog-pagination-btn {
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  margin: 0 4px;
+  border: 1px solid #ff971d;
+  border-radius: 5px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.2em;
+  color: #ff971d;
+
+  background-color: transparent;
+  box-shadow: 0 2px 8px #ff971d22;
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 600px;
+  padding: 10px;
+}
+
+.catalog-pagination-btn:hover {
+  border-color: #ff971d;
+  color: #fff;
+  background: #ffb84d;
+}
+
+.catalog-pagination-btn.active {
+  color: white;
+  background-color: #ff971d;
+  box-shadow: 0 4px 20px #ff971d66;
 }
 
 @media (width <= 550px) {

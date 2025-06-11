@@ -11,21 +11,29 @@ export default class AuthorFilterView extends BaseComponent<'div'> {
   private checkboxes: Map<string, ToggleCheckboxComponent> = new Map();
   private showAll: boolean = false;
   private authors: Author[] = [];
+  private selectedAuthors: string[] = [];
   private onChange: AuthorFilterChangeHandler | null = null;
   private showMoreBtn: HTMLButtonElement | null = null;
 
-  constructor(authors: Author[], onChange: AuthorFilterChangeHandler) {
+  constructor(
+    authors: Author[],
+    selectedAuthors: string[],
+    onChange: AuthorFilterChangeHandler
+  ) {
     super({ tag: 'div', className: ['catalog-author-filter'] });
     this.authors = authors;
+    this.selectedAuthors = selectedAuthors;
     this.onChange = onChange;
     this.render();
   }
 
   public updateAuthors(
     authors: Author[],
+    selectedAuthors: string[],
     onChange: AuthorFilterChangeHandler
   ): void {
     this.authors = authors;
+    this.selectedAuthors = selectedAuthors;
     this.onChange = onChange;
     this.showAll = false;
     this.render();
@@ -50,6 +58,9 @@ export default class AuthorFilterView extends BaseComponent<'div'> {
       const checkbox = new ToggleCheckboxComponent(this.getNode(), author, () =>
         this.emitChange()
       );
+      if (this.selectedAuthors.includes(author)) {
+        checkbox.setChecked(true);
+      }
       this.checkboxes.set(author, checkbox);
       this.getNode().append(checkbox.getNode());
     });
@@ -60,7 +71,6 @@ export default class AuthorFilterView extends BaseComponent<'div'> {
         className: ['catalog-author-show-more-btn'],
         content: this.showAll ? 'Hide' : 'Show more',
       }).getNode();
-
       this.showMoreBtn.type = 'button';
       this.showMoreBtn.addEventListener('click', () => {
         this.showAll = !this.showAll;

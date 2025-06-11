@@ -3,7 +3,7 @@ import ProductsService from './products.service';
 import CatalogFilterService from './filter.service';
 import AuthorFilterService from './author-filter.service';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
-import type CatalogFilterState from './filter.service';
+import type { CatalogFilterState } from './filter.service';
 import type { Author } from '../../view/catalog/author-filter.view';
 
 export type ParentAndCategoriesResult = {
@@ -39,16 +39,25 @@ export default class CatalogService {
       slugs
     );
   }
-
-  public static async getProductsForView(
-    parent: Category | undefined
-  ): Promise<{ products: ProductProjection[]; message?: string }> {
-    return ProductsService.getProductsForView(parent);
-  }
   public static async getFilteredProducts(
     filterState: CatalogFilterState
   ): Promise<ProductProjection[]> {
-    return CatalogFilterService.getFilteredProducts(filterState);
+    const products =
+      await CatalogFilterService.getFilteredProducts(filterState);
+    return products;
+  }
+
+  public static async getProductsPage(
+    page: number,
+    perPage: number,
+    filterState: CatalogFilterState
+  ): Promise<{ products: ProductProjection[]; total: number }> {
+    const result = await ProductsService.getProductsPage(
+      page,
+      perPage,
+      filterState
+    );
+    return result;
   }
 
   public static getAuthorsFromProducts(

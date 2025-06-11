@@ -1,17 +1,14 @@
-import type { ProductProjection } from '@commercetools/platform-sdk';
-
 export type DiscountFilterState = {
   onlyDiscounted?: boolean;
 };
 
 export default class DiscountFilterService {
-  public static filterDiscounted(
-    products: ProductProjection[],
-    onlyDiscounted?: boolean
-  ): ProductProjection[] {
-    if (!onlyDiscounted) return products;
-    return products.filter((product) =>
-      product.masterVariant.prices?.some((price) => price.discounted)
-    );
+  public static buildFilter(filterState: {
+    onlyDiscounted?: boolean;
+  }): string | null {
+    if (filterState.onlyDiscounted) {
+      return 'variants.prices.discounted.discount.id:"406577e2-de55-4d6a-b91d-ccf02f7ecdf5"';
+    }
+    return null;
   }
 }

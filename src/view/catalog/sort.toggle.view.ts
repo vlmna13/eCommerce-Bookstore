@@ -52,8 +52,7 @@ export default class SortToggleView extends BaseComponent<'div'> {
       tag: 'span',
       className: ['catalog-sort-btns'],
     });
-    // btns.getNode().style.display = 'inline-flex';
-    // btns.getNode().style.gap = '4px';
+
     btns.getNode().append(this.ascButton.getNode(), this.descButton.getNode());
 
     this.getNode().append(title.getNode(), btnLabel.getNode(), btns.getNode());
