@@ -19,7 +19,7 @@ export const developers = [
     role: 'Frontend Developer',
     gitHub: 'https://github.com/nata1ka89',
     biography:
-      'Lives in Minsk. Graduated from the BNTU. Has professional experience working as an engineer in the construction industry. She plans to continue developing in this field to become a true master of her craft. When she is not conquering the heights of web development, you can find her strolling through the parks of Minsk or enjoying a good book',
+      'Lives in Minsk. Graduated from the BNTU. Has professional experience working as an engineer in the construction industry. She plans to continue developing her programming skills to become a true master of her craft. When she is not conquering the heights of web development, you can find her strolling through the parks of Minsk or enjoying a good book',
     quote:
       "For me, it's like solving a puzzle: you take pieces of HTML, CSS, and JavaScript, add a little magic, and create an application that users love.",
     books: [
