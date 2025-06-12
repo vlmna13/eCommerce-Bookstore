@@ -1,0 +1,22 @@
+.empty-basket {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+
+  max-width: 500px;
+  margin: 0 auto;
+
+  font-family: Rubik, sans-serif;
+  text-align: center;
+}
+
+.empty-basket-message {
+  margin-top: 40px;
+  font-size: 1.8rem;
+}
+
+.basket-catalog-btn {
+  margin-top: 10px;
+  font-size: 1.5rem;
+}

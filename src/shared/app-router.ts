@@ -7,6 +7,7 @@ import User from './commerce-tools/user';
 import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
 import ProductPage from '../pages/product.page';
+import BasketPage from '../pages/basket.page';
 
 type Routes = {
   '/main': MainPage;
@@ -14,10 +15,17 @@ type Routes = {
   '/registration': RegistrationPage;
   '/catalog': CatalogComponent;
   '/user': UserProfilePage;
+  '/basket': BasketPage;
   '/404': ErrorPage;
 };
 
-type RouteKey = '/main' | '/login' | '/registration' | '/user' | '/catalog';
+type RouteKey =
+  | '/main'
+  | '/login'
+  | '/registration'
+  | '/user'
+  | '/catalog'
+  | '/basket';
 
 type Pages =
   | MainPage
@@ -26,7 +34,8 @@ type Pages =
   | ErrorPage
   | UserProfilePage
   | CatalogComponent
-  | ProductPage;
+  | ProductPage
+  | BasketPage;
 
 export default class AppRouter {
   private static currentPage: Pages;
@@ -36,6 +45,7 @@ export default class AppRouter {
     '/registration': new RegistrationPage(),
     '/user': new UserProfilePage(),
     '/catalog': new CatalogComponent(),
+    '/basket': new BasketPage(),
     '/404': new ErrorPage(),
   };
 
@@ -106,6 +116,7 @@ export default class AppRouter {
       '/user',
       '/catalog',
       '/product',
+      '/basket',
     ].includes(hashKey);
   }
 }
