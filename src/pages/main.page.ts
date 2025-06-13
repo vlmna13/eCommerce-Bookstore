@@ -1,11 +1,13 @@
 import RecommendedListComponent from '../components/main/recommended-list.component';
 import BaseComponent from '../shared/base-component';
 import HeaderView from '../view/main/header/header.view';
+import PromoCodeView from '../view/main/promo-code.view';
 
 export default class MainPage {
   private mainPage: BaseComponent<'div'>;
   private header: HeaderView;
   private main: RecommendedListComponent;
+  private promo: PromoCodeView;
 
   constructor() {
     this.mainPage = new BaseComponent({
@@ -15,6 +17,7 @@ export default class MainPage {
 
     this.header = new HeaderView();
     this.main = new RecommendedListComponent();
+    this.promo = new PromoCodeView();
 
     this.render();
   }
@@ -25,6 +28,7 @@ export default class MainPage {
     document.body.append(this.mainPage.getNode());
     void this.main.render();
     this.mainPage.getNode().append(this.main.view.getNode());
+    this.mainPage.getNode().append(this.promo.getNode());
   }
 
   public destroy(): void {

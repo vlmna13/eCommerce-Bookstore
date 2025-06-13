@@ -155,6 +155,21 @@
   box-shadow: 0 6px 24px #ff971d33;
 }
 
+.promo,
+.promo-text {
+  font-family: Rubik, sans-serif;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.promo-text {
+  margin-bottom: 32px;
+}
+
+.promo {
+  font-weight: 700;
+}
+
 @media (width <= 700px) {
   .main-page {
     flex-direction: column;
