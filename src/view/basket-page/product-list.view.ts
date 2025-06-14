@@ -2,6 +2,8 @@ import type { LineItem } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
 import BasketProductView from './basket-product/basket-product.view';
 
+const currencySymbol = '$';
+
 type ProductListViewCallbacks = {
   onPlus: (item: LineItem) => void;
   onMinus: (item: LineItem) => void;
@@ -75,33 +77,40 @@ export default class ProductListView extends BaseComponent<'div'> {
   }
 
   public setTotalSum(sum: number, currency: string): void {
-    this.totalSumDiv.getNode().textContent = `Total: ${sum.toFixed(2)} ${currency}`;
-  }
-
-  public setDiscountedTotalSum(
-    newSum: number,
-    currency: string,
-    oldSum: number
-  ): void {
     const node = this.totalSumDiv.getNode();
     node.textContent = '';
+    const label = new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['basket-total-label'],
+      content: 'Total: ',
+    });
+    const value = new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['basket-total-value'],
+      content: `${sum.toFixed(2)} ${currency}`,
+    });
+    node.append(label.getNode(), value.getNode());
+  }
+
+  public setDiscountedTotalSum(newSum: number, oldSum: number): void {
+    const node = this.totalSumDiv.getNode();
+    node.textContent = '';
+    const label = new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['basket-total-label'],
+      content: 'Total: ',
+    });
     const oldPrice = new BaseComponent<'span'>({
       tag: 'span',
       className: ['basket-old-price'],
-      content: `${oldSum.toFixed(2)} ${currency}`,
+      content: `${oldSum.toFixed(2)} ${currencySymbol}`,
     });
-    oldPrice.getNode().style.textDecoration = 'line-through';
-    oldPrice.getNode().style.color = '#888';
-    oldPrice.getNode().style.marginRight = '10px';
     const newPrice = new BaseComponent<'span'>({
       tag: 'span',
       className: ['basket-discounted-price'],
-      content: `${newSum.toFixed(2)} ${currency}`,
+      content: `${newSum.toFixed(2)} ${currencySymbol}`,
     });
-    newPrice.getNode().style.color = '#ff971d';
-    newPrice.getNode().style.fontWeight = 'bold';
-
-    node.append(oldPrice.getNode(), newPrice.getNode());
+    node.append(label.getNode(), oldPrice.getNode(), newPrice.getNode());
   }
 
   public destroy(): void {

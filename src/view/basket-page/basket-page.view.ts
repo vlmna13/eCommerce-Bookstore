@@ -6,6 +6,8 @@ import PromoFieldService from '../../service/basket-page/promo-field.service';
 import { BasketService } from '../../service/basket-page/basket.service';
 import User from '../../shared/commerce-tools/user';
 
+const currencySymbol = '$';
+
 export default class BasketView extends BaseComponent<'div'> {
   private productList: ProductListView | null = null;
   private emptyBasket: EmptyBasketView;
@@ -66,12 +68,11 @@ export default class BasketView extends BaseComponent<'div'> {
     }
 
     const newSum = cart.totalPrice.centAmount / 100;
-    const currency = cart.totalPrice.currencyCode;
 
     if (oldSum && oldSum > newSum) {
-      this.productList.setDiscountedTotalSum(newSum, currency, oldSum);
+      this.productList.setDiscountedTotalSum(newSum, oldSum);
     } else {
-      this.productList.setTotalSum(newSum, currency);
+      this.productList.setTotalSum(newSum, currencySymbol);
     }
 
     this.getNode().append(

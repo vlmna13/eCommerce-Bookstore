@@ -1,26 +1,4 @@
-.empty-basket {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-
-  max-width: 500px;
-  margin: 0 auto;
-
-  font-family: Rubik, sans-serif;
-  text-align: center;
-}
-
-.empty-basket-message {
-  margin-top: 40px;
-  font-size: 1.8rem;
-}
-
-.basket-catalog-btn {
-  margin-top: 10px;
-  font-size: 1.5rem;
-}
-
+/* Корзина */
 .basket-page {
   display: flex;
   flex-direction: column;
@@ -65,9 +43,47 @@
 }
 
 .basket-product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
   min-width: 80px;
+
   font-family: Rubik, sans-serif;
   text-align: right;
+}
+
+.basket-product-unit-price {
+  margin-bottom: 2px;
+  font-family: Rubik, sans-serif;
+  font-size: 1em;
+}
+
+.basket-old-price {
+  margin-right: 8px;
+  font-family: Rubik, sans-serif;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.basket-discounted-price {
+  font-family: Rubik, sans-serif;
+  font-weight: bold;
+  color: #ff971d;
+}
+
+.basket-product-total-price {
+  font-family: Rubik, sans-serif;
+  font-size: 1.05em;
+  font-weight: 500;
+  color: #222;
+}
+
+.basket-product-quantity-label {
+  margin-left: 8px;
+  font-family: Rubik, sans-serif;
+  font-size: 0.95em;
+  color: #888;
 }
 
 .basket-product-controls {
@@ -110,6 +126,10 @@
   text-align: right;
 }
 
+.basket-total-label {
+  margin-right: 8px;
+}
+
 .basket-clear-btn {
   cursor: pointer;
 
@@ -123,4 +143,28 @@
   color: #fff;
 
   background: #c00;
+}
+
+/* Пустая корзина */
+.empty-basket {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+
+  max-width: 500px;
+  margin: 0 auto;
+
+  font-family: Rubik, sans-serif;
+  text-align: center;
+}
+
+.empty-basket-message {
+  margin-top: 40px;
+  font-size: 1.8rem;
+}
+
+.basket-catalog-btn {
+  margin-top: 10px;
+  font-size: 1.5rem;
 }

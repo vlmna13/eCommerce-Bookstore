@@ -1,5 +1,6 @@
 import type { LineItem } from '@commercetools/platform-sdk';
 import BaseComponent from '../../../shared/base-component';
+import BasketPriceView from './basket-price.view';
 
 export default class BasketProductView extends BaseComponent<'div'> {
   public plusBtn: HTMLButtonElement;
@@ -26,11 +27,14 @@ export default class BasketProductView extends BaseComponent<'div'> {
       content: item.name['en-US'] || '',
     });
 
-    const price = new BaseComponent<'div'>({
-      tag: 'div',
-      className: ['basket-product-price'],
-      content: `${(item.price.value.centAmount / 100).toFixed(2)} ${item.price.value.currencyCode}`,
-    });
+    // const priceValue = item.price.value.centAmount / 100;
+    // const currency = item.price.value.currencyCode;
+    // let discountedValue: number | undefined;
+    // if (item.price.discounted) {
+    //   discountedValue = item.price.discounted.value.centAmount / 100;
+    // }
+
+    const priceView = new BasketPriceView(item);
 
     this.quantitySpan = new BaseComponent<'span'>({
       tag: 'span',
@@ -67,7 +71,7 @@ export default class BasketProductView extends BaseComponent<'div'> {
     this.getNode().append(
       img.getNode(),
       title.getNode(),
-      price.getNode(),
+      priceView.getNode(),
       controls.getNode()
     );
   }
