@@ -5,6 +5,7 @@ import PromoFieldView from './promo-field.view';
 import PromoFieldService from '../../service/basket-page/promo-field.service';
 import { BasketService } from '../../service/basket-page/basket.service';
 import User from '../../shared/commerce-tools/user';
+import type { Cart, LineItem } from '@commercetools/platform-sdk';
 
 const currencySymbol = '$';
 
@@ -21,6 +22,13 @@ export default class BasketView extends BaseComponent<'div'> {
       void this.renderBasket();
     });
   }
+  private static async fetchCart(): Promise<Cart | null> {
+    return BasketService.getCart(User.getInstance().isAuthenticated());
+  }
+
+  private static isCartEmpty(cart: Cart | null): boolean {
+    return !cart || cart.lineItems.length === 0;
+  }
 
   public async show(): Promise<void> {
     await this.renderBasket();
@@ -34,50 +42,66 @@ export default class BasketView extends BaseComponent<'div'> {
   }
 
   private async renderBasket(): Promise<void> {
-    this.getNode().textContent = '';
-    const cart = await BasketService.getCart(
-      User.getInstance().isAuthenticated()
-    );
+    this.clearView();
 
-    if (!cart || cart.lineItems.length === 0) {
-      this.getNode().append(this.emptyBasket.getNode());
+    const cart = await BasketView.fetchCart();
+    if (!cart || BasketView.isCartEmpty(cart)) {
+      this.showEmptyBasket();
       return;
     }
 
+    this.renderProductList(cart);
+    this.updateTotal(cart);
+
+    if (this.productList) {
+      this.getNode().append(
+        this.promoField.getNode(),
+        this.productList.getNode()
+      );
+    }
+  }
+
+  private clearView(): void {
+    this.getNode().textContent = '';
     if (this.productList) this.productList.destroy();
+  }
+
+  private showEmptyBasket(): void {
+    this.getNode().append(this.emptyBasket.getNode());
+  }
+
+  private renderProductList(cart: Cart): void {
     this.productList = new ProductListView(cart.lineItems, {
-      onPlus: (item): void =>
+      onPlus: (item: LineItem): void =>
         void BasketService.changeQuantity(item, 1).then(() =>
           this.renderBasket()
         ),
-      onMinus: (item): void =>
+      onMinus: (item: LineItem): void =>
         void BasketService.changeQuantity(item, -1).then(() =>
           this.renderBasket()
         ),
-      onRemove: (item): void =>
+      onRemove: (item: LineItem): void =>
         void BasketService.removeProduct(item).then(() => this.renderBasket()),
       onClear: (): void =>
         void BasketService.clearBasket().then(() => this.renderBasket()),
     });
+  }
 
-    let oldSum: number | undefined;
+  private updateTotal(cart: Cart): void {
     const discount =
       cart.discountOnTotalPrice?.discountedAmount?.centAmount ?? 0;
-    if (discount > 0) {
-      oldSum = (cart.totalPrice.centAmount + discount) / 100;
-    }
-
+    const oldSum =
+      discount > 0 ? (cart.totalPrice.centAmount + discount) / 100 : undefined;
     const newSum = cart.totalPrice.centAmount / 100;
 
     if (oldSum && oldSum > newSum) {
-      this.productList.setDiscountedTotalSum(newSum, oldSum);
+      if (this.productList) {
+        this.productList.setDiscountedTotalSum(newSum, oldSum);
+      }
     } else {
-      this.productList.setTotalSum(newSum, currencySymbol);
+      if (this.productList) {
+        this.productList.setTotalSum(newSum, currencySymbol);
+      }
     }
-
-    this.getNode().append(
-      this.promoField.getNode(),
-      this.productList.getNode()
-    );
   }
 }
