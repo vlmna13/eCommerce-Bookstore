@@ -66,12 +66,12 @@ export default class ProductListView extends BaseComponent<'div'> {
     }
 
     products.forEach((item) => {
-      const productView = new BasketProductView(item);
-
-      productView.plusBtn.addEventListener('click', () => onPlus(item));
-      productView.minusBtn.addEventListener('click', () => onMinus(item));
-      productView.removeBtn.addEventListener('click', () => onRemove(item));
-
+      const productView = new BasketProductView(
+        item,
+        () => onPlus(item),
+        () => onMinus(item),
+        () => onRemove(item)
+      );
       container.append(productView.getNode());
     });
   }

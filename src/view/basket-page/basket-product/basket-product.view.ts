@@ -1,6 +1,9 @@
 import type { LineItem } from '@commercetools/platform-sdk';
 import BaseComponent from '../../../shared/base-component';
 import BasketPriceView from './basket-price.view';
+import BasketProductPlusBtnComponent from '../../../components/basket-page/plus-btn.component';
+import BasketProductMinusBtnComponent from '../../../components/basket-page/minus-btn.component';
+import BasketProductRemoveBtnComponent from '../../../components/basket-page/remove-btn.component';
 
 export default class BasketProductView extends BaseComponent<'div'> {
   public plusBtn: HTMLButtonElement;
@@ -8,7 +11,12 @@ export default class BasketProductView extends BaseComponent<'div'> {
   public removeBtn: HTMLButtonElement;
   public quantitySpan: HTMLSpanElement;
 
-  constructor(item: LineItem) {
+  constructor(
+    item: LineItem,
+    onPlus: () => void,
+    onMinus: () => void,
+    onRemove: () => void
+  ) {
     super({
       tag: 'div',
       className: ['basket-product-container'],
@@ -27,13 +35,6 @@ export default class BasketProductView extends BaseComponent<'div'> {
       content: item.name['en-US'] || '',
     });
 
-    // const priceValue = item.price.value.centAmount / 100;
-    // const currency = item.price.value.currencyCode;
-    // let discountedValue: number | undefined;
-    // if (item.price.discounted) {
-    //   discountedValue = item.price.discounted.value.centAmount / 100;
-    // }
-
     const priceView = new BasketPriceView(item);
 
     this.quantitySpan = new BaseComponent<'span'>({
@@ -42,23 +43,13 @@ export default class BasketProductView extends BaseComponent<'div'> {
       content: String(item.quantity),
     }).getNode();
 
-    this.plusBtn = new BaseComponent<'button'>({
-      tag: 'button',
-      className: ['basket-product-plus'],
-      content: '+',
-    }).getNode();
+    const plusBtnComponent = new BasketProductPlusBtnComponent(onPlus);
+    const minusBtnComponent = new BasketProductMinusBtnComponent(onMinus);
+    const removeBtnComponent = new BasketProductRemoveBtnComponent(onRemove);
 
-    this.minusBtn = new BaseComponent<'button'>({
-      tag: 'button',
-      className: ['basket-product-minus'],
-      content: '−',
-    }).getNode();
-
-    this.removeBtn = new BaseComponent<'button'>({
-      tag: 'button',
-      className: ['basket-product-remove'],
-      content: 'Remove',
-    }).getNode();
+    this.plusBtn = plusBtnComponent.view.getNode();
+    this.minusBtn = minusBtnComponent.view.getNode();
+    this.removeBtn = removeBtnComponent.view.getNode();
 
     const controls = new BaseComponent<'div'>({
       tag: 'div',
