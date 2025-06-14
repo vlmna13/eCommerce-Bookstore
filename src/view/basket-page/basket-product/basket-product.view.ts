@@ -4,6 +4,7 @@ import BasketPriceView from './basket-price.view';
 import BasketProductPlusBtnComponent from '../../../components/basket-page/plus-btn.component';
 import BasketProductMinusBtnComponent from '../../../components/basket-page/minus-btn.component';
 import BasketProductRemoveBtnComponent from '../../../components/basket-page/remove-btn.component';
+import BasketProductInfoView from './product-info.view';
 
 export default class BasketProductView extends BaseComponent<'div'> {
   public plusBtn: HTMLButtonElement;
@@ -22,17 +23,8 @@ export default class BasketProductView extends BaseComponent<'div'> {
       className: ['basket-product-container'],
     });
 
-    const img = new BaseComponent<'img'>({
-      tag: 'img',
-      className: ['basket-product-img'],
-    });
-    img.getNode().src = item.variant.images?.[0]?.url || '';
-    img.getNode().alt = item.name['en-US'] || '';
-
-    const title = new BaseComponent<'div'>({
-      tag: 'div',
-      className: ['basket-product-title'],
-      content: item.name['en-US'] || '',
+    const infoView = new BasketProductInfoView(item, () => {
+      globalThis.location.hash = `/product/${item.productKey}`;
     });
 
     const priceView = new BasketPriceView(item);
@@ -60,8 +52,7 @@ export default class BasketProductView extends BaseComponent<'div'> {
       .append(this.minusBtn, this.quantitySpan, this.plusBtn, this.removeBtn);
 
     this.getNode().append(
-      img.getNode(),
-      title.getNode(),
+      infoView.getNode(),
       priceView.getNode(),
       controls.getNode()
     );

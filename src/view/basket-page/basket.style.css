@@ -21,25 +21,43 @@
 
 .basket-product-container {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   align-items: center;
 
+  width: 100%;
   padding: 12px 0;
   border-bottom: 1px solid #eee;
 }
 
+.basket-product-info {
+  cursor: pointer;
+
+  display: flex;
+  flex: 1 1 0;
+  gap: 10px;
+  align-items: center;
+}
+
 .basket-product-img {
-  width: 80px;
-  height: 120px;
-  border-radius: 8px;
+  width: 120px;
+  height: 180px;
   object-fit: cover;
 }
 
 .basket-product-title {
-  flex: 1 1 200px;
   font-family: Rubik, sans-serif;
   font-size: 1.1em;
   font-weight: 500;
+}
+
+.basket-product-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+
+  min-width: 180px;
 }
 
 .basket-product-price {
