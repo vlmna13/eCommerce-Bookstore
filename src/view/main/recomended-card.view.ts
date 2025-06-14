@@ -11,7 +11,7 @@ const RECOMMENDATIONS: Record<string, Recommendation> = {
     quote: 'I would have forgiven him his pride, had he not wounded mine...',
     reviews: [
       {
-        author: 'Dmitry',
+        author: 'Dzmitry',
         text: "Honestly, I haven't read it and this is the first time I've heard of it",
       },
       { author: 'Natalia', text: 'Great book, I like it too' },

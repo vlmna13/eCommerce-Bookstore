@@ -20,6 +20,8 @@ describe('Enums', () => {
       login: 'login',
       registration: 'registration',
       error: '404',
+      catalog: 'catalog',
+      user: 'user',
     });
   });
 });
