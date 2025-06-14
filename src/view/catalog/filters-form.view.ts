@@ -1,19 +1,16 @@
 import BaseComponent from '../../shared/base-component';
 import AuthorFilterView from './author-filter.view';
 import type { Author } from './author-filter.view';
-import type { AuthorFilterChangeHandler } from './author-filter.view';
 import DiscountFilterView from './discount-filter.view';
-import type { DiscountFilterChangeHandler } from './discount-filter.view';
 import SortToggleView from './sort.toggle.view';
-import type { SortChangeHandler } from './sort.toggle.view';
 import SearchView from './search.view';
-import type { PriceFilterChangeHandler } from './price-filter.view';
 import PriceFilterView from './price-filter.view';
 
 export type FiltersFormViewParameters = {
   authors: Author[];
-  onAuthorChange: AuthorFilterChangeHandler;
-  onDiscountChange: DiscountFilterChangeHandler;
+  selectedAuthors: string[];
+  onAuthorChange: (selected: string[]) => void;
+  onDiscountChange: (checked: boolean) => void;
   titleSortDirection: 'asc' | 'desc' | null;
   onTitleSortChange: (direction: 'asc' | 'desc' | null) => void;
   priceSortDirection: 'asc' | 'desc' | null;
@@ -22,11 +19,11 @@ export type FiltersFormViewParameters = {
   onSearchChange: (query: string) => void;
   minPrice?: number;
   maxPrice?: number;
-  onPriceChange: PriceFilterChangeHandler;
+  onPriceChange: (min: number | undefined, max: number | undefined) => void;
 };
 
 export default class FiltersFormView extends BaseComponent<'form'> {
-  public authorFilterView?: AuthorFilterView;
+  public authorFilterView?: AuthorFilterView | null = null;
   public discountFilterView?: DiscountFilterView;
   public titleSortView?: SortToggleView;
   public priceSortView?: SortToggleView;
@@ -42,22 +39,31 @@ export default class FiltersFormView extends BaseComponent<'form'> {
 
   public renderAuthorsAndDiscount(
     authors: Author[],
-    onAuthorChange: AuthorFilterChangeHandler,
-    onDiscountChange: DiscountFilterChangeHandler,
+    selectedAuthors: string[],
+    onAuthorChange: (selected: string[]) => void,
+    onDiscountChange: (checked: boolean) => void,
     titleSortDirection: 'asc' | 'desc' | null,
-    onTitleSortChange: SortChangeHandler,
+    onTitleSortChange: (direction: 'asc' | 'desc' | null) => void,
     priceSortDirection: 'asc' | 'desc' | null,
-    onPriceSortChange: SortChangeHandler,
+    onPriceSortChange: (direction: 'asc' | 'desc' | null) => void,
     searchTerm: string,
     onSearchChange: (query: string) => void,
     minPrice?: number,
     maxPrice?: number,
-    onPriceChange?: PriceFilterChangeHandler
+    onPriceChange?: (min: number | undefined, max: number | undefined) => void
   ): void {
     if (this.authorFilterView) {
-      this.authorFilterView.updateAuthors(authors, onAuthorChange);
+      this.authorFilterView.updateAuthors(
+        authors,
+        selectedAuthors,
+        onAuthorChange
+      );
     } else {
-      this.authorFilterView = new AuthorFilterView(authors, onAuthorChange);
+      this.authorFilterView = new AuthorFilterView(
+        authors,
+        selectedAuthors,
+        onAuthorChange
+      );
       this.getNode().append(this.authorFilterView.getNode());
     }
 

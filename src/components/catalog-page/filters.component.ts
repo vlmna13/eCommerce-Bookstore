@@ -1,44 +1,44 @@
 import type { CatalogFilterState } from '../../service/catalog-page/filter.service';
+import type { Author } from '../../view/catalog/author-filter.view';
 import type CatalogView from '../../view/catalog/catalog.view';
 
 export default class FiltersController {
   private filterState: CatalogFilterState;
   private onChange: () => void;
-  private titleSortDirection: 'asc' | 'desc' | null = null;
-  private priceSortDirection: 'asc' | 'desc' | null = null;
-  private searchTerm: string = '';
 
   constructor(filterState: CatalogFilterState, onChange: () => void) {
     this.filterState = filterState;
     this.onChange = onChange;
   }
 
-  public render(authors: string[], catalogView: CatalogView): void {
+  public render(
+    authors: Author[],
+    selectedAuthors: string[],
+    catalogView: CatalogView
+  ): void {
     catalogView.setFiltersForm({
       authors,
-      onAuthorChange: (authors): void => {
-        this.filterState.authors = authors;
+      selectedAuthors,
+      onAuthorChange: (selected: string[]) => {
+        this.filterState.authors = selected;
         this.onChange();
       },
-      onDiscountChange: (checked): void => {
+      onDiscountChange: (checked: boolean) => {
         this.filterState.onlyDiscounted = checked;
         this.onChange();
       },
-      titleSortDirection: this.titleSortDirection,
+      titleSortDirection: this.filterState.titleSortDirection ?? null,
       onTitleSortChange: (direction) => {
-        this.titleSortDirection = direction;
         this.filterState.titleSortDirection = direction;
         this.onChange();
       },
-      priceSortDirection: this.priceSortDirection,
+      priceSortDirection: this.filterState.priceSortDirection ?? null,
       onPriceSortChange: (direction) => {
-        this.priceSortDirection = direction;
         this.filterState.priceSortDirection = direction;
         this.onChange();
       },
-      searchTerm: this.searchTerm,
+      searchTerm: this.filterState.searchTerm ?? '',
       onSearchChange: (query: string) => {
-        this.searchTerm = query;
         this.filterState.searchTerm = query;
         this.onChange();
       },
@@ -57,6 +57,9 @@ export default class FiltersController {
     this.filterState.onlyDiscounted = false;
     this.filterState.titleSortDirection = null;
     this.filterState.priceSortDirection = null;
+    this.filterState.searchTerm = '';
+    this.filterState.minPrice = undefined;
+    this.filterState.maxPrice = undefined;
     catalogView.clearFiltersForm();
   }
 }

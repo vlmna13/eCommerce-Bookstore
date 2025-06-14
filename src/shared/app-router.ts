@@ -7,6 +7,7 @@ import User from './commerce-tools/user';
 import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
 import ProductPage from '../pages/product.page';
+import AboutPage from '../pages/about.page';
 
 type Routes = {
   '/main': MainPage;
@@ -14,10 +15,17 @@ type Routes = {
   '/registration': RegistrationPage;
   '/catalog': CatalogComponent;
   '/user': UserProfilePage;
+  '/about': AboutPage;
   '/404': ErrorPage;
 };
 
-type RouteKey = '/main' | '/login' | '/registration' | '/user' | '/catalog';
+type RouteKey =
+  | '/main'
+  | '/login'
+  | '/registration'
+  | '/user'
+  | '/catalog'
+  | '/about';
 
 type Pages =
   | MainPage
@@ -26,7 +34,8 @@ type Pages =
   | ErrorPage
   | UserProfilePage
   | CatalogComponent
-  | ProductPage;
+  | ProductPage
+  | AboutPage;
 
 export default class AppRouter {
   private static currentPage: Pages;
@@ -36,6 +45,7 @@ export default class AppRouter {
     '/registration': new RegistrationPage(),
     '/user': new UserProfilePage(),
     '/catalog': new CatalogComponent(),
+    '/about': new AboutPage(),
     '/404': new ErrorPage(),
   };
 
@@ -61,7 +71,6 @@ export default class AppRouter {
 
     if (hash.startsWith('/product/')) {
       const productKey = hash.split('/')[2];
-      console.log(`Product ID: ${productKey}`);
       route = new ProductPage(productKey);
     } else if (hash.startsWith('/catalog')) {
       route = this.routes['/catalog'];
@@ -105,6 +114,7 @@ export default class AppRouter {
       '/registration',
       '/user',
       '/catalog',
+      '/about',
       '/product',
     ].includes(hashKey);
   }

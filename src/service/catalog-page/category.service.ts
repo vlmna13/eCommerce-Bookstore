@@ -1,7 +1,7 @@
 import {
   getAllCategories,
   getProductsByCategory,
-  getRandomProducts,
+  getAllProducts,
 } from '../../shared/commerce-tools/client-methods';
 import type { Category, ProductProjection } from '@commercetools/platform-sdk';
 
@@ -21,14 +21,13 @@ export default class CategoryService {
     return categories.filter((cat) => cat.parent && cat.parent.id === parentId);
   }
 
-  public static async getRandomProductsForCategory(
+  public static async getProductsForCategory(
     categoryId?: string
   ): Promise<ProductProjection[]> {
     if (categoryId) {
-      const products = await getProductsByCategory(categoryId);
-      return products.sort(() => Math.random() - 0.5).slice(0, 4);
+      return getProductsByCategory(categoryId);
     }
-    return getRandomProducts(4);
+    return getAllProducts();
   }
 
   public static async getAllProductsForCategory(
