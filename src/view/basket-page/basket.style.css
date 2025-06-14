@@ -20,3 +20,107 @@
   margin-top: 10px;
   font-size: 1.5rem;
 }
+
+.basket-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1440px;
+  padding: 20px;
+}
+
+.basket {
+  width: 100%;
+}
+
+.basket-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.basket-product-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.basket-product-img {
+  width: 80px;
+  height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.basket-product-title {
+  flex: 1 1 200px;
+  font-family: Rubik, sans-serif;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.basket-product-price {
+  min-width: 80px;
+  font-family: Rubik, sans-serif;
+  text-align: right;
+}
+
+.basket-product-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.basket-product-plus,
+.basket-product-minus,
+.basket-product-remove {
+  cursor: pointer;
+
+  padding: 4px 10px;
+  border: none;
+  border-radius: 4px;
+
+  color: #fff;
+
+  background: #ff971d;
+}
+
+.basket-product-remove {
+  background: #c00;
+}
+
+.basket-product-quantity {
+  min-width: 24px;
+  font-family: Rubik, sans-serif;
+  font-weight: bold;
+  text-align: center;
+}
+
+.basket-total-sum {
+  margin: 24px 0 12px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: right;
+}
+
+.basket-clear-btn {
+  cursor: pointer;
+
+  margin-bottom: 20px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+
+  font-family: Rubik, sans-serif;
+  font-size: 1em;
+  color: #fff;
+
+  background: #c00;
+}

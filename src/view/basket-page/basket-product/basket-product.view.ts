@@ -2,12 +2,73 @@ import type { LineItem } from '@commercetools/platform-sdk';
 import BaseComponent from '../../../shared/base-component';
 
 export default class BasketProductView extends BaseComponent<'div'> {
+  public plusBtn: HTMLButtonElement;
+  public minusBtn: HTMLButtonElement;
+  public removeBtn: HTMLButtonElement;
+  public quantitySpan: HTMLSpanElement;
+
   constructor(item: LineItem) {
     super({
       tag: 'div',
       className: ['basket-product-container'],
     });
 
-    console.log(item); // не нужно
+    const img = new BaseComponent<'img'>({
+      tag: 'img',
+      className: ['basket-product-img'],
+    });
+    img.getNode().src = item.variant.images?.[0]?.url || '';
+    img.getNode().alt = item.name['en-US'] || '';
+
+    const title = new BaseComponent<'div'>({
+      tag: 'div',
+      className: ['basket-product-title'],
+      content: item.name['en-US'] || '',
+    });
+
+    const price = new BaseComponent<'div'>({
+      tag: 'div',
+      className: ['basket-product-price'],
+      content: `${(item.price.value.centAmount / 100).toFixed(2)} ${item.price.value.currencyCode}`,
+    });
+
+    this.quantitySpan = new BaseComponent<'span'>({
+      tag: 'span',
+      className: ['basket-product-quantity'],
+      content: String(item.quantity),
+    }).getNode();
+
+    this.plusBtn = new BaseComponent<'button'>({
+      tag: 'button',
+      className: ['basket-product-plus'],
+      content: '+',
+    }).getNode();
+
+    this.minusBtn = new BaseComponent<'button'>({
+      tag: 'button',
+      className: ['basket-product-minus'],
+      content: '−',
+    }).getNode();
+
+    this.removeBtn = new BaseComponent<'button'>({
+      tag: 'button',
+      className: ['basket-product-remove'],
+      content: 'Remove',
+    }).getNode();
+
+    const controls = new BaseComponent<'div'>({
+      tag: 'div',
+      className: ['basket-product-controls'],
+    });
+    controls
+      .getNode()
+      .append(this.minusBtn, this.quantitySpan, this.plusBtn, this.removeBtn);
+
+    this.getNode().append(
+      img.getNode(),
+      title.getNode(),
+      price.getNode(),
+      controls.getNode()
+    );
   }
 }
