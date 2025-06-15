@@ -42,8 +42,10 @@ export const createAnonymousCart = async (): Promise<Cart> => {
       })
       .execute();
     console.log('Anonymous cart created:', response.body);
-    const cartState = CartState.getInstance();
-    cartState.setCartId(response.body.id);
+    // const cartState = CartState.getInstance();
+    // cartState.setCartId(response.body.id);
+    CartState.getInstance().setCart(response.body);
+
     return response.body;
   } catch (error) {
     console.error('Error creating anonymous cart:', error);
@@ -65,14 +67,34 @@ export const createAuthorizedCart = async (): Promise<Cart> => {
         body: { currency: 'USD' },
       })
       .execute();
-    const cartState = CartState.getInstance();
-    cartState.setCartId(response.body.id);
+    // const cartState = CartState.getInstance();
+    // cartState.setCartId(response.body.id);
+    CartState.getInstance().setCart(response.body);
+
     console.log('Authorized cart created:', response.body);
     return response.body;
   } catch (error) {
     console.error('Error creating authorized cart:', error);
     throw new Error('Failed to create authorized cart.');
   }
+};
+
+export const deleteCart = async (cartId: string): Promise<void> => {
+  const cartState = CartState.getInstance();
+  const cartVersion = cartState.getCartVersion();
+  if (!cartId || cartVersion === undefined)
+    throw new Error('Cart not initialized');
+  const commerceToolsClient = CommerceToolsClient.getInstance();
+  const client = commerceToolsClient.getClient();
+  const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+    projectKey: 'bookworms',
+  });
+  await apiRoot
+    .carts()
+    .withId({ ID: cartId })
+    .delete({ queryArgs: { version: cartVersion } })
+    .execute();
+  cartState.clearCartId();
 };
 
 export const getAuthorizedCart = async (): Promise<Cart | null> => {
@@ -89,7 +111,8 @@ export const getAuthorizedCart = async (): Promise<Cart | null> => {
   }
   try {
     const response = await apiRoot.me().activeCart().get().execute();
-    cartState.setCartId(response.body.id);
+    // cartState.setCartId(response.body.id);
+    cartState.setCart(response.body);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart:', error);
@@ -141,8 +164,10 @@ export const addProductToCart = async (
       })
       .execute();
     console.log('Product added to cart successfully:', response.body);
-    const cartState = CartState.getInstance();
-    cartState.setCartId(response.body.id);
+    // const cartState = CartState.getInstance();
+    // cartState.setCartId(response.body.id);
+    CartState.getInstance().setCart(response.body);
+
     return response.body;
   } catch {
     throw new Error('Failed to add product to cart.');
@@ -167,6 +192,7 @@ export const getAnonymousCart = async (): Promise<Cart | null> => {
       .withId({ ID: cartId })
       .get()
       .execute();
+    cartState.setCart(response.body);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart by ID:', error);
@@ -233,10 +259,57 @@ export const removeProductFromCart = async (
       })
       .execute();
     console.log('Product removed from cart successfully:', response.body);
-    const cartState = CartState.getInstance();
-    cartState.setCartId(response.body.id);
+    // const cartState = CartState.getInstance();
+    // cartState.setCartId(response.body.id);
+    CartState.getInstance().setCart(response.body);
     return response.body;
   } catch {
     throw new Error('Failed to remove product from cart.');
+  }
+};
+
+export const changeLineItemQuantity = async (
+  lineItemId: string,
+  quantity: number
+): Promise<Cart> => {
+  try {
+    const cartState = CartState.getInstance();
+    const cartId = cartState.getCartId();
+    const cartVersion = cartState.getCartVersion();
+    if (!cartId || cartVersion === undefined) {
+      throw new Error('Cart not initialized');
+    }
+
+    const commerceToolsClient = CommerceToolsClient.getInstance();
+    const client = commerceToolsClient.getClient();
+    const apiRoot = createApiBuilderFromCtpClient(client).withProjectKey({
+      projectKey: 'bookworms',
+    });
+
+    const response = await apiRoot
+      .carts()
+      .withId({ ID: cartId })
+      .post({
+        body: {
+          version: cartVersion,
+          actions: [
+            {
+              action: 'changeLineItemQuantity',
+              lineItemId,
+              quantity,
+            },
+          ],
+        },
+      })
+      .execute();
+
+    // cartState.setCart(response.body);
+    cartState.setCart(response.body);
+    console.log('Line item quantity changed:', response.body);
+
+    return response.body;
+  } catch (error) {
+    console.error('Error changing line item quantity:', error);
+    throw new Error('Failed to change line item quantity.');
   }
 };
