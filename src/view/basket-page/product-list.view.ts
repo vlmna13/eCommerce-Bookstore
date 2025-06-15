@@ -1,8 +1,7 @@
 import type { LineItem } from '@commercetools/platform-sdk';
 import BaseComponent from '../../shared/base-component';
-import BasketProductView from './basket-product/basket-product.view';
-
-const currencySymbol = '$';
+import BasketProductsListView from './basket-product-list.view';
+import BasketTotalView from './basket-total.view';
 
 type ProductListViewCallbacks = {
   onPlus: (item: LineItem) => void;
@@ -12,8 +11,8 @@ type ProductListViewCallbacks = {
 };
 
 export default class ProductListView extends BaseComponent<'div'> {
-  private productsContainer: BaseComponent<'div'>;
-  private totalSumDiv: BaseComponent<'div'>;
+  private productsListView: BasketProductsListView;
+  private totalView: BasketTotalView;
   private clearBtn: BaseComponent<'button'>;
 
   constructor(products: LineItem[], callbacks: ProductListViewCallbacks) {
@@ -22,15 +21,9 @@ export default class ProductListView extends BaseComponent<'div'> {
       className: ['basket'],
     });
 
-    this.productsContainer = new BaseComponent<'div'>({
-      tag: 'div',
-      className: ['basket-products-list'],
-    });
+    this.productsListView = new BasketProductsListView(products, callbacks);
 
-    this.totalSumDiv = new BaseComponent<'div'>({
-      tag: 'div',
-      className: ['basket-total-sum'],
-    });
+    this.totalView = new BasketTotalView();
 
     this.clearBtn = new BaseComponent<'button'>({
       tag: 'button',
@@ -41,76 +34,22 @@ export default class ProductListView extends BaseComponent<'div'> {
     this.clearBtn.getNode().addEventListener('click', callbacks.onClear);
 
     this.getNode().append(
-      this.productsContainer.getNode(),
-      this.totalSumDiv.getNode(),
+      this.productsListView.getNode(),
+      this.totalView.getNode(),
       this.clearBtn.getNode()
-    );
-
-    this.renderProducts(
-      products,
-      callbacks.onPlus,
-      callbacks.onMinus,
-      callbacks.onRemove
     );
   }
 
-  public renderProducts(
-    products: LineItem[],
-    onPlus: (item: LineItem) => void,
-    onMinus: (item: LineItem) => void,
-    onRemove: (item: LineItem) => void
-  ): void {
-    const container = this.productsContainer.getNode();
-    while (container.firstChild) {
-      container.firstChild.remove();
-    }
-
-    products.forEach((item) => {
-      const productView = new BasketProductView(
-        item,
-        () => onPlus(item),
-        () => onMinus(item),
-        () => onRemove(item)
-      );
-      container.append(productView.getNode());
-    });
+  public updateProduct(item: LineItem): void {
+    this.productsListView.updateProduct(item);
   }
 
   public setTotalSum(sum: number, currency: string): void {
-    const node = this.totalSumDiv.getNode();
-    node.textContent = '';
-    const label = new BaseComponent<'span'>({
-      tag: 'span',
-      className: ['basket-total-label'],
-      content: 'Total: ',
-    });
-    const value = new BaseComponent<'span'>({
-      tag: 'span',
-      className: ['basket-total-value'],
-      content: `${sum.toFixed(2)} ${currency}`,
-    });
-    node.append(label.getNode(), value.getNode());
+    this.totalView.setTotal(sum, currency);
   }
 
   public setDiscountedTotalSum(newSum: number, oldSum: number): void {
-    const node = this.totalSumDiv.getNode();
-    node.textContent = '';
-    const label = new BaseComponent<'span'>({
-      tag: 'span',
-      className: ['basket-total-label'],
-      content: 'Total: ',
-    });
-    const oldPrice = new BaseComponent<'span'>({
-      tag: 'span',
-      className: ['basket-old-price'],
-      content: `${oldSum.toFixed(2)} ${currencySymbol}`,
-    });
-    const newPrice = new BaseComponent<'span'>({
-      tag: 'span',
-      className: ['basket-discounted-price'],
-      content: `${newSum.toFixed(2)} ${currencySymbol}`,
-    });
-    node.append(label.getNode(), oldPrice.getNode(), newPrice.getNode());
+    this.totalView.setDiscountedTotal(newSum, oldSum);
   }
 
   public destroy(): void {

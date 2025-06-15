@@ -11,6 +11,7 @@ export default class BasketProductView extends BaseComponent<'div'> {
   public minusBtn: HTMLButtonElement;
   public removeBtn: HTMLButtonElement;
   public quantitySpan: HTMLSpanElement;
+  public priceView: BasketPriceView;
 
   constructor(
     item: LineItem,
@@ -27,7 +28,7 @@ export default class BasketProductView extends BaseComponent<'div'> {
       globalThis.location.hash = `/product/${item.productKey}`;
     });
 
-    const priceView = new BasketPriceView(item);
+    this.priceView = new BasketPriceView(item);
 
     this.quantitySpan = new BaseComponent<'span'>({
       tag: 'span',
@@ -53,8 +54,13 @@ export default class BasketProductView extends BaseComponent<'div'> {
 
     this.getNode().append(
       infoView.getNode(),
-      priceView.getNode(),
+      this.priceView.getNode(),
       controls.getNode()
     );
+  }
+
+  public update(item: LineItem): void {
+    this.quantitySpan.textContent = String(item.quantity);
+    this.priceView.update(item);
   }
 }
