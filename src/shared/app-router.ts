@@ -8,6 +8,7 @@ import { APP_ROUTES } from './enum';
 import CatalogComponent from '../pages/catalog.page';
 import ProductPage from '../pages/product.page';
 import BasketPage from '../pages/basket.page';
+import AboutPage from '../pages/about.page';
 
 type Routes = {
   '/main': MainPage;
@@ -16,6 +17,7 @@ type Routes = {
   '/catalog': CatalogComponent;
   '/user': UserProfilePage;
   '/basket': BasketPage;
+  '/about': AboutPage;
   '/404': ErrorPage;
 };
 
@@ -25,7 +27,8 @@ type RouteKey =
   | '/registration'
   | '/user'
   | '/catalog'
-  | '/basket';
+  | '/basket'
+  | '/about';
 
 type Pages =
   | MainPage
@@ -35,7 +38,8 @@ type Pages =
   | UserProfilePage
   | CatalogComponent
   | ProductPage
-  | BasketPage;
+  | BasketPage
+  | AboutPage;
 
 export default class AppRouter {
   private static currentPage: Pages;
@@ -46,6 +50,7 @@ export default class AppRouter {
     '/user': new UserProfilePage(),
     '/catalog': new CatalogComponent(),
     '/basket': new BasketPage(),
+    '/about': new AboutPage(),
     '/404': new ErrorPage(),
   };
 
@@ -71,7 +76,6 @@ export default class AppRouter {
 
     if (hash.startsWith('/product/')) {
       const productKey = hash.split('/')[2];
-      console.log(`Product ID: ${productKey}`);
       route = new ProductPage(productKey);
     } else if (hash.startsWith('/catalog')) {
       route = this.routes['/catalog'];
@@ -115,6 +119,7 @@ export default class AppRouter {
       '/registration',
       '/user',
       '/catalog',
+      '/about',
       '/product',
       '/basket',
     ].includes(hashKey);

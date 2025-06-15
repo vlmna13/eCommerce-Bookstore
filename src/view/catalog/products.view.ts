@@ -11,12 +11,9 @@ export default class ProductsView extends BaseComponent<'div'> {
     });
   }
 
-  public setProducts(products: ProductProjection[], message?: string): void {
-    console.log('ProductsView', products);
+  public setProducts(products: ProductProjection[]): void {
     this.clearProducts();
-    if (message) {
-      this.showSuggestionMessage(message);
-    }
+
     products.forEach((product) => {
       const productElement = new ProductView(product);
       this.addProduct(productElement.getNode());
@@ -32,15 +29,6 @@ export default class ProductsView extends BaseComponent<'div'> {
     while (node.firstChild) {
       node.firstChild.remove();
     }
-  }
-
-  public showSuggestionMessage(message: string): void {
-    const messageElement = new BaseComponent({
-      tag: 'div',
-      className: ['catalog-products-suggestion-message'],
-      content: message,
-    });
-    this.getNode().append(messageElement.getNode());
   }
 
   public showError(message: string): void {

@@ -14,14 +14,14 @@ const RECOMMENDATIONS: Record<string, Recommendation> = {
         author: 'Dzmitry',
         text: "Honestly, I haven't read it and this is the first time I've heard of it",
       },
-      { author: 'Natalia', text: 'Great book, I like it too' },
+      { author: 'Natallia', text: 'Great book, I like it too' },
     ],
   },
   the_wind_up_bird_chronicle: {
-    author: 'Dmitry',
+    author: 'Dzmitry',
     quote: "I don't understand anything, but it's very interesting",
     reviews: [
-      { author: 'Natalia', text: "Haven't heard of it, need to check it out" },
+      { author: 'Natallia', text: "Haven't heard of it, need to check it out" },
       {
         author: 'Alina',
         text: "I've read the reviews, will read it when no one is watching",
@@ -29,11 +29,11 @@ const RECOMMENDATIONS: Record<string, Recommendation> = {
     ],
   },
   the_count_of_monte_cristo: {
-    author: 'Natalia',
+    author: 'Natallia',
     quote:
       'A gripping story about resilience, justice, and the search for meaning in life.',
     reviews: [
-      { author: 'Dmitry', text: 'Good choice' },
+      { author: 'Dzmitry', text: 'Good choice' },
       { author: 'Alina', text: 'My favorite book about injustice' },
     ],
   },
@@ -42,8 +42,6 @@ const RECOMMENDATIONS: Record<string, Recommendation> = {
 export default class RecommendedCardView extends BaseComponent<'div'> {
   constructor(product: ProductProjection) {
     super({ tag: 'div', className: ['recommended-card'] });
-
-    // Картинка книги
     const imageUrl = product.masterVariant.images?.[0]?.url ?? '';
     const img = new BaseComponent<'img'>({
       tag: 'img',
