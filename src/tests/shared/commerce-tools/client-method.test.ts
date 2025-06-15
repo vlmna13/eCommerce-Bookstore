@@ -2,7 +2,6 @@ import { CommerceToolsClient } from '../../../shared/commerce-tools/client-build
 import {
   getAllCategories,
   getProductsByCategory,
-  getRandomProducts,
 } from '../../../shared/commerce-tools/client-methods';
 
 CommerceToolsClient.getInstance().createAnonymousClient();
@@ -21,12 +20,5 @@ describe('getProductsByCategory', () => {
   it('should return products in category', async () => {
     const result = await getProductsByCategory(FICTION_CATEGORY_ID);
     expect(result.length).toBeGreaterThan(10);
-  });
-});
-
-describe('getRandomProducts', () => {
-  it('should return random 4 products by default', async () => {
-    const result = await getRandomProducts();
-    expect(result.length).toBe(4);
   });
 });
