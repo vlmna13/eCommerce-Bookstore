@@ -71,6 +71,8 @@
 }
 
 .bag {
+  position: relative;
+
   order: 3;
 
   width: 40px;
@@ -88,6 +90,10 @@
 
 .logout-btn {
   order: 1;
+}
+
+.indicator {
+  font-size: 0.6rem;
 }
 
 .login-btn:hover,
