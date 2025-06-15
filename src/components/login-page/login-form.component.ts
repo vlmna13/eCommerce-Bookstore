@@ -12,6 +12,7 @@ import { loginUser } from '../../shared/commerce-tools/client-methods';
 import User from '../../shared/commerce-tools/user';
 import NavigationView from '../../view/main/header/navigation.view';
 import { CommerceToolsClient } from '../../shared/commerce-tools/client-builder';
+import { BasketService } from '../../service/basket-page/basket.service';
 
 export class LoginFormComponent extends BaseComponent<'form'> {
   private emailInput: InputFieldView;
@@ -104,6 +105,7 @@ export class LoginFormComponent extends BaseComponent<'form'> {
       console.log('User login successful!');
       CommerceToolsClient.getInstance().createAuthorizedClient(email, password);
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
+      await BasketService.getCart(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {
       this.handleLoginError(error);
