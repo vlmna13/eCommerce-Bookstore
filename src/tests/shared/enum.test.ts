@@ -16,10 +16,13 @@ describe('Enums', () => {
 
   it('should have correct APP_ROUTES values', () => {
     expect(APP_ROUTES).toEqual({
+      about: 'about',
       main: 'main',
       login: 'login',
       registration: 'registration',
       error: '404',
+      catalog: 'catalog',
+      user: 'user',
     });
   });
 });

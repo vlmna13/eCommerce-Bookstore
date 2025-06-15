@@ -1,3 +1,5 @@
+import { basketIndicator } from './basket-indicator.view';
+
 export default class BagView {
   private node: SVGElement;
 
@@ -8,6 +10,7 @@ export default class BagView {
     this.node.setAttribute('fill', 'currentColor');
     this.node.setAttribute('viewBox', '0 0 16 16');
     this.node.classList.add('bag');
+    this.node.append(basketIndicator.getNode());
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute(

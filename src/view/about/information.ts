@@ -3,16 +3,16 @@ export const developers = [
     name: 'Dzmitry Stadnichenka',
     role: 'Lead Developer',
     gitHub: 'https://github.com/aehmeve',
-    biography: 'Lives in Baranovichi. Genius, playboy, philanthropist',
+    biography: `Lives in Baranovichy. When laziness doesn't him he prefers to spend time learning japanese language and reading ranobe/manga. In future plans to learn chinese and become fullfledged fullstack developer.`,
     quote:
-      "I don't see any point in buying and reading books after I've read the primer. They're deceiving us - they swap letters and sell them as something new.",
+      'My conscience wants vegetarianism to win over the world. And my subconscious is yearning for a piece of juicy meat. But what do I want?',
     books: [
       'Roadside Picnic',
       'Crime and Punishment',
       'The Legend of Drizzt series',
       'Myth Adventures series',
     ],
-    img: './dm.jpeg',
+    img: '/dm.jpeg',
   },
   {
     name: 'Natallia Katsuba',
@@ -28,7 +28,7 @@ export const developers = [
       'Pride and Prejudice',
       'Les Miserables',
     ],
-    img: './nat.png',
+    img: '/nat.png',
   },
   {
     name: 'Alina Stepanenko',
@@ -44,6 +44,6 @@ export const developers = [
       'Pride and Prejudice',
       'The Witcher',
     ],
-    img: './al.jpeg',
+    img: '/al.jpeg',
   },
 ];

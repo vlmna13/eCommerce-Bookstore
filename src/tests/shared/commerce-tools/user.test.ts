@@ -21,8 +21,10 @@ describe('User', () => {
       lastModifiedAt: '24.12.2024',
       authenticationMode: 'simple',
       stores: ['book-shop'],
+      birthday: '2000-01-01',
       addresses: [
         {
+          id: 'some-id',
           streetName: 'Goofy',
           city: 'Boocity',
           postalCode: '123456',

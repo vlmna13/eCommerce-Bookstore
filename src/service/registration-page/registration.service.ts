@@ -2,6 +2,11 @@ import RegistrationDataComponent from '../../components/registration-page/regist
 import RegistrationComponent from '../../components/registration-page/registration.component';
 import AppRouter from '../../shared/app-router';
 import { registerUser } from '../../shared/commerce-tools/client-methods';
+import {
+  addProductToCart,
+  BOOK_ID,
+  removeProductFromCart,
+} from '../../shared/commerce-tools/product-methods';
 import User from '../../shared/commerce-tools/user';
 import { APP_ROUTES } from '../../shared/enum';
 import { InputFieldView } from '../../shared/input-field.view';
@@ -239,6 +244,7 @@ export default class RegistrationService {
       if (!response || !response.body || !response.body.customer) {
         throw new Error('Invalid response from server');
       }
+
       const user = User.getInstance();
       user.createUser({
         email: response.body.customer.email,
@@ -261,6 +267,9 @@ export default class RegistrationService {
         })),
         birthday: response.body.customer.dateOfBirth || '',
       });
+
+      await addProductToCart(BOOK_ID, 1);
+      await removeProductFromCart(BOOK_ID);
       NavigationView.getInstance().toggleBtnsForAuthorizedUser(true);
       AppRouter.routeTo(APP_ROUTES.main);
     } catch (error) {
