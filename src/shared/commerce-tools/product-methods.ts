@@ -7,6 +7,8 @@ import type {
 import { CommerceToolsClient } from './client-builder';
 import { CartState } from './cart';
 
+export const BOOK_ID = 'b5187ceb-e5df-4598-89e2-9b22e236b638';
+
 export const fetchProductByKey = async (
   productKey: string
 ): Promise<ProductProjection | undefined> => {
@@ -74,7 +76,7 @@ export const createAuthorizedCart = async (): Promise<Cart> => {
     console.log('Authorized cart created:', response.body);
     return response.body;
   } catch (error) {
-    console.error('Error creating authorized cart:', error);
+    console.log('Error creating authorized cart:', error);
     throw new Error('Failed to create authorized cart.');
   }
 };
@@ -115,7 +117,7 @@ export const getAuthorizedCart = async (): Promise<Cart | null> => {
     cartState.setCart(response.body);
     return response.body;
   } catch (error) {
-    console.error('Error fetching cart:', error);
+    console.log('Error fetching cart:', error);
     return null;
   }
 };
