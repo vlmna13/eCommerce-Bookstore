@@ -6,6 +6,7 @@ import type {
 } from '@commercetools/platform-sdk';
 import { CommerceToolsClient } from './client-builder';
 import { CartState } from './cart';
+import { basketIndicator } from '../../view/main/header/basket-indicator.view';
 
 export const BOOK_ID = 'b5187ceb-e5df-4598-89e2-9b22e236b638';
 
@@ -115,6 +116,7 @@ export const getAuthorizedCart = async (): Promise<Cart | null> => {
     const response = await apiRoot.me().activeCart().get().execute();
     // cartState.setCartId(response.body.id);
     cartState.setCart(response.body);
+    basketIndicator.updateIndicator(response.body.lineItems);
     return response.body;
   } catch (error) {
     console.log('Error fetching cart:', error);
@@ -166,6 +168,7 @@ export const addProductToCart = async (
       })
       .execute();
     console.log('Product added to cart successfully:', response.body);
+    basketIndicator.updateIndicator(response.body.lineItems);
     // const cartState = CartState.getInstance();
     // cartState.setCartId(response.body.id);
     CartState.getInstance().setCart(response.body);
@@ -195,6 +198,7 @@ export const getAnonymousCart = async (): Promise<Cart | null> => {
       .get()
       .execute();
     cartState.setCart(response.body);
+    basketIndicator.updateIndicator(response.body.lineItems);
     return response.body;
   } catch (error) {
     console.error('Error fetching cart by ID:', error);
@@ -264,6 +268,7 @@ export const removeProductFromCart = async (
     // const cartState = CartState.getInstance();
     // cartState.setCartId(response.body.id);
     CartState.getInstance().setCart(response.body);
+    basketIndicator.updateIndicator(response.body.lineItems);
     return response.body;
   } catch {
     throw new Error('Failed to remove product from cart.');
@@ -309,6 +314,7 @@ export const changeLineItemQuantity = async (
     cartState.setCart(response.body);
     console.log('Line item quantity changed:', response.body);
 
+    basketIndicator.updateIndicator(response.body.lineItems);
     return response.body;
   } catch (error) {
     console.error('Error changing line item quantity:', error);
